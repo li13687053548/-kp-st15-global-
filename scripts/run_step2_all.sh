@@ -1,29 +1,29 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# One-command runner for Step 2 (2a -> 2b -> 2c) on Linux HPC with conda/mamba
+# One-command runner for Step 2 (2a -> 2b -> 2c) using 4 conflict-free isolated conda envs
 # Usage:
-#   conda activate kp_st15_core
+#   bash scripts/setup_envs.sh      # once
 #   THREADS=32 bash scripts/run_step2_all.sh
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
 export THREADS="${THREADS:-16}"
+ENV_BASE="$HOME/.conda/envs"
 LOG_FILE="results/summary/step2_run_log.txt"
 mkdir -p results/summary
 
-# Preflight check: verify kp_st15_core tools are on PATH
-MISSING_TOOLS=()
-for cmd in kleborate abricate snippy snp-dists run_gubbins.py iqtree2 plink nucmer bcftools parallel; do
-  if ! command -v "$cmd" >/dev/null 2>&1; then
-    MISSING_TOOLS+=("$cmd")
+# Preflight check for the 4 isolated conda envs
+MISSING_ENVS=()
+for e in kp_kleborate kp_abricate kp_snippy kp_gubbins; do
+  if [ ! -d "${ENV_BASE}/${e}/bin" ]; then
+    MISSING_ENVS+=("$e")
   fi
 done
-if [ "${#MISSING_TOOLS[@]}" -gt 0 ]; then
-  echo "[ERROR] Missing required tools on PATH: ${MISSING_TOOLS[*]}"
-  echo "[ERROR] Please activate the conda environment first: conda activate kp_st15_core"
-  echo "[ERROR] If not created yet: mamba env create -f envs/kp_st15_core.yml"
+if [ "${#MISSING_ENVS[@]}" -gt 0 ]; then
+  echo "[ERROR] Missing isolated conda envs under ${ENV_BASE}: ${MISSING_ENVS[*]}"
+  echo "[ERROR] Run once first: bash scripts/setup_envs.sh"
   exit 1
 fi
 

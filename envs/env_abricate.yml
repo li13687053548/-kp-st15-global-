@@ -1,0 +1,6 @@
+name: kp_abricate
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - abricate

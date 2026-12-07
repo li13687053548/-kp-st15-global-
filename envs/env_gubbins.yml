@@ -1,0 +1,8 @@
+name: kp_gubbins
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - gubbins
+  - iqtree
+  - snp-dists

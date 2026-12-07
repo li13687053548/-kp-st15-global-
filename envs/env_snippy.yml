@@ -1,0 +1,10 @@
+name: kp_snippy
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - snippy
+  - parallel
+  - bcftools
+  - plink
+  - mummer4
