@@ -32,16 +32,16 @@ if echo "$BWA_INFO" | grep -q "0.7.19"; then
   "$MM" install -y -p "${ENV_BASE}/kp_snippy" -c bioconda -c conda-forge "bwa=0.7.17"
 fi
 
-# Belt-and-suspenders: also ensure snippy uses escaped \\t in -R '@RG...' just in case
+# Revert any prior @RG string replacement so snippy perl script stays stock (bwa=0.7.17 handles stock snippy natively)
 python3 - "${SNIPPY_BIN}/snippy" <<'PY'
 import sys
 p = sys.argv[1]
 txt = open(p, encoding="utf-8").read()
-new = txt.replace(r'"@RG\tID:$rgid\tSM:$rgid"', r"'@RG\\tID:'.$rgid.'\\tSM:'.$rgid")
-new = new.replace(r"'\@RG\tID:$rgid\tSM:$rgid'", r"'@RG\\tID:'.$rgid.'\\tSM:'.$rgid")
-if new != txt:
-    open(p, "w", encoding="utf-8").write(new)
-    print("[Step 2c] Patched snippy @RG tab escaping.")
+bad = r"'@RG\\tID:'.$rgid.'\\tSM:'.$rgid"
+if bad in txt:
+    txt = txt.replace(bad, r"'\@RG\tID:$rgid\tSM:$rgid'")
+    open(p, "w", encoding="utf-8").write(txt)
+    print("[Step 2c] Restored stock snippy script for bwa=0.7.17.")
 PY
 
 # Clean any prior failed snippy sample directories that lack snps.aligned.fa
@@ -69,8 +69,9 @@ run_one_snippy() {
 export -f run_one_snippy
 export REF
 
-# 1-genome smoke test before launching full 862-genome parallel batch
-FIRST_GENOME=$(find data/genomes -maxdepth 1 -name "*.fna" | sort | head -n 1)
+# 1-genome smoke test using pure bash array (no pipe -> no SIGPIPE under pipefail!)
+GENOMES=(data/genomes/*.fna)
+FIRST_GENOME="${GENOMES[0]}"
 FIRST_SAMPLE=$(basename "$FIRST_GENOME" .fna)
 echo "[Step 2c] Smoke-testing Snippy on ${FIRST_SAMPLE}..."
 run_one_snippy "$FIRST_GENOME"
@@ -80,7 +81,7 @@ if [ ! -f "work/snippy/${FIRST_SAMPLE}/snps.aligned.fa" ]; then
 fi
 echo "[Step 2c] Smoke test PASSED! Launching full parallel Snippy batch..."
 
-find data/genomes -maxdepth 1 -name "*.fna" | sort | parallel -j "$JOBS" run_one_snippy {}
+printf '%s\n' "${GENOMES[@]}" | parallel -j "$JOBS" run_one_snippy {}
 
 # 2. Snippy-core alignment + clean full alignment for Gubbins
 if [ ! -f "work/snippy/clean.full.aln" ]; then
