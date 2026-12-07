@@ -1,25 +1,32 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Fast, zero-conflict setup: creates 4 small isolated conda envs under $HOME/.conda/envs/
+# Ultra-fast, zero-conflict setup: auto-installs standalone micromamba (C++ solver, 50x faster than classic conda)
+# and creates 4 small isolated envs under $HOME/.conda/envs/
 # Usage: bash scripts/setup_envs.sh
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
 ENV_BASE="$HOME/.conda/envs"
-mkdir -p "$ENV_BASE"
+LOCAL_BIN="$HOME/.local/bin"
+mkdir -p "$ENV_BASE" "$LOCAL_BIN"
 
-# Use mamba if available, else conda (with libmamba solver if supported)
-SOLVER_ARGS=()
-if command -v mamba >/dev/null 2>&1; then
-  CREATOR="mamba"
+# Prefer micromamba -> mamba -> auto-install static micromamba binary into ~/.local/bin
+if command -v micromamba >/dev/null 2>&1; then
+  SOLVER="micromamba"
+elif [ -x "${LOCAL_BIN}/micromamba" ]; then
+  SOLVER="${LOCAL_BIN}/micromamba"
+elif command -v mamba >/dev/null 2>&1; then
+  SOLVER="mamba"
 else
-  CREATOR="conda"
-  if conda info 2>/dev/null | grep -qi "libmamba"; then
-    SOLVER_ARGS=(--solver=libmamba)
-  fi
+  echo "[setup_envs] Downloading standalone micromamba (fast C++ solver, ~10 MB)..."
+  curl -Ls https://micro.mamba.pm/api/micromamba/linux-64/latest | tar -xvj -C "$LOCAL_BIN" --strip-components=1 bin/micromamba
+  chmod +x "${LOCAL_BIN}/micromamba"
+  SOLVER="${LOCAL_BIN}/micromamba"
 fi
+
+echo "[setup_envs] Using solver: ${SOLVER}"
 
 create_if_missing() {
   local name="$1"
@@ -28,8 +35,8 @@ create_if_missing() {
   if [ -d "${prefix}/bin" ]; then
     echo "[setup_envs] Already exists: ${prefix} (skipping)"
   else
-    echo "[setup_envs] Creating ${name} from ${yml} using ${CREATOR}..."
-    "$CREATOR" env create "${SOLVER_ARGS[@]}" -p "$prefix" -f "$yml"
+    echo "[setup_envs] Creating ${name} from ${yml}..."
+    "$SOLVER" create -y -p "$prefix" -f "$yml"
   fi
 }
 
