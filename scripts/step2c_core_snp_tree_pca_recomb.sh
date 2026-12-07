@@ -89,6 +89,45 @@ with open(fasta_index_file, "r", encoding="utf-8") as f:
 PY
 chmod +x "${SNIPPY_BIN}/fasta_generate_regions.py"
 
+# Replace legacy Python2 vcffirstheader (hardcoded #!/usr/bin/python, absent on RHEL9/Rocky9) with clean Python3
+for vf in "${ENV_BASE}/kp_snippy/binaries/noarch/vcffirstheader" "${SNIPPY_BIN}/vcffirstheader"; do
+  if [ -e "$vf" ]; then
+    cat > "$vf" <<'PY'
+#!/usr/bin/env python3
+import sys
+
+header_done = False
+for line in sys.stdin:
+    if line.startswith("#"):
+        if not header_done:
+            sys.stdout.write(line)
+            if line.startswith("#CHROM"):
+                header_done = True
+    else:
+        header_done = True
+        sys.stdout.write(line)
+PY
+    chmod +x "$vf"
+  fi
+done
+
+# Patch any remaining #!/usr/bin/python shebangs inside kp_snippy/binaries/noarch/
+python3 - "${ENV_BASE}/kp_snippy/binaries/noarch" <<'PY'
+import glob, os, sys
+d = sys.argv[1]
+if os.path.isdir(d):
+    for p in glob.glob(os.path.join(d, "*")):
+        if os.path.isfile(p):
+            try:
+                raw = open(p, "rb").read()
+                if raw.startswith(b"#!/usr/bin/python\n") or raw.startswith(b"#!/usr/bin/python "):
+                    raw = b"#!/usr/bin/env python3\n" + raw.split(b"\n", 1)[1]
+                    open(p, "wb").write(raw)
+                    print("[Step 2c] Patched shebang to python3:", os.path.basename(p))
+            except Exception:
+                pass
+PY
+
 # Clean any prior failed snippy sample directories that lack snps.aligned.fa
 for d in work/snippy/SAM*; do
   if [ -d "$d" ] && [ ! -f "$d/snps.aligned.fa" ]; then
