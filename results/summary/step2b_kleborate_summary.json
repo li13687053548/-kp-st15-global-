@@ -1,0 +1,596 @@
+{
+  "kleborate_source_file": "work/kleborate/klebsiella_pneumo_complex_output.txt",
+  "n_genomes": 862,
+  "overall": {
+    "N": 862,
+    "ST_top": [
+      [
+        "ST15",
+        857
+      ],
+      [
+        "ST15-1LV",
+        3
+      ],
+      [
+        "ST15-2LV",
+        1
+      ],
+      [
+        "ST3622",
+        1
+      ]
+    ],
+    "K_locus_top": [
+      [
+        "KL112",
+        286
+      ],
+      [
+        "KL24",
+        264
+      ],
+      [
+        "KL19",
+        124
+      ],
+      [
+        "KL10",
+        67
+      ],
+      [
+        "KL28",
+        24
+      ],
+      [
+        "KL48",
+        21
+      ],
+      [
+        "KL39",
+        11
+      ],
+      [
+        "KL62",
+        9
+      ]
+    ],
+    "O_locus_top": [
+      [
+        "OL2α.1",
+        703
+      ],
+      [
+        "OL2α.2",
+        150
+      ],
+      [
+        "OL12",
+        3
+      ],
+      [
+        "OL4",
+        3
+      ],
+      [
+        "OL13",
+        1
+      ]
+    ],
+    "virulence_score": {
+      "0": 329,
+      "1": 419,
+      "2": 33,
+      "3": 51,
+      "4": 30
+    },
+    "resistance_score": {
+      "0": 66,
+      "1": 328,
+      "2": 434,
+      "3": 34
+    },
+    "ybt_pos": 481,
+    "clb_pos": 33,
+    "iuc_pos": 81,
+    "iro_pos": 1,
+    "rmpADC_pos": 2,
+    "rmpA2_pos": 64,
+    "carbapenemase_pos": 468,
+    "carbapenemase_top": [
+      [
+        "-",
+        394
+      ],
+      [
+        "KPC-2;KPC-2",
+        164
+      ],
+      [
+        "NDM-1;NDM-1",
+        56
+      ],
+      [
+        "OXA-48",
+        36
+      ],
+      [
+        "OXA-48;OXA-48",
+        26
+      ],
+      [
+        "KPC-3;KPC-3",
+        25
+      ],
+      [
+        "NDM-1",
+        22
+      ],
+      [
+        "KPC-3",
+        22
+      ],
+      [
+        "VIM-4",
+        20
+      ],
+      [
+        "NDM-4;NDM-4",
+        16
+      ]
+    ]
+  },
+  "by_KL": {
+    "KL112": {
+      "N": 286,
+      "ST_top": [
+        [
+          "ST15",
+          283
+        ],
+        [
+          "ST15-1LV",
+          2
+        ],
+        [
+          "ST3622",
+          1
+        ]
+      ],
+      "K_locus_top": [
+        [
+          "KL112",
+          286
+        ]
+      ],
+      "O_locus_top": [
+        [
+          "OL2α.1",
+          284
+        ],
+        [
+          "OL2α.2",
+          2
+        ]
+      ],
+      "virulence_score": {
+        "0": 128,
+        "1": 108,
+        "2": 33,
+        "3": 3,
+        "4": 14
+      },
+      "resistance_score": {
+        "0": 6,
+        "1": 103,
+        "2": 165,
+        "3": 12
+      },
+      "ybt_pos": 154,
+      "clb_pos": 33,
+      "iuc_pos": 17,
+      "iro_pos": 0,
+      "rmpADC_pos": 1,
+      "rmpA2_pos": 15,
+      "carbapenemase_pos": 177,
+      "carbapenemase_top": [
+        [
+          "-",
+          109
+        ],
+        [
+          "KPC-2;KPC-2",
+          27
+        ],
+        [
+          "NDM-1;NDM-1",
+          24
+        ],
+        [
+          "VIM-4",
+          19
+        ],
+        [
+          "KPC-3",
+          16
+        ],
+        [
+          "NDM-1",
+          13
+        ],
+        [
+          "OXA-232;OXA-232",
+          12
+        ],
+        [
+          "OXA-48",
+          11
+        ],
+        [
+          "OXA-48;OXA-48",
+          9
+        ],
+        [
+          "KPC-2",
+          9
+        ]
+      ]
+    },
+    "KL24": {
+      "N": 264,
+      "ST_top": [
+        [
+          "ST15",
+          262
+        ],
+        [
+          "ST15-2LV",
+          1
+        ],
+        [
+          "ST15-1LV",
+          1
+        ]
+      ],
+      "K_locus_top": [
+        [
+          "KL24",
+          264
+        ]
+      ],
+      "O_locus_top": [
+        [
+          "OL2α.1",
+          264
+        ]
+      ],
+      "virulence_score": {
+        "0": 75,
+        "1": 180,
+        "3": 1,
+        "4": 8
+      },
+      "resistance_score": {
+        "0": 33,
+        "1": 149,
+        "2": 76,
+        "3": 6
+      },
+      "ybt_pos": 188,
+      "clb_pos": 0,
+      "iuc_pos": 9,
+      "iro_pos": 0,
+      "rmpADC_pos": 0,
+      "rmpA2_pos": 9,
+      "carbapenemase_pos": 82,
+      "carbapenemase_top": [
+        [
+          "-",
+          182
+        ],
+        [
+          "OXA-48",
+          15
+        ],
+        [
+          "NDM-1;NDM-1",
+          15
+        ],
+        [
+          "OXA-48;OXA-48",
+          13
+        ],
+        [
+          "KPC-3;KPC-3",
+          12
+        ],
+        [
+          "KPC-2;KPC-2",
+          8
+        ],
+        [
+          "KPC-3",
+          5
+        ],
+        [
+          "NDM-1",
+          4
+        ],
+        [
+          "VIM-1",
+          2
+        ],
+        [
+          "NDM-5;NDM-5",
+          2
+        ]
+      ]
+    },
+    "KL19": {
+      "N": 124,
+      "ST_top": [
+        [
+          "ST15",
+          124
+        ]
+      ],
+      "K_locus_top": [
+        [
+          "KL19",
+          124
+        ]
+      ],
+      "O_locus_top": [
+        [
+          "OL2α.2",
+          124
+        ]
+      ],
+      "virulence_score": {
+        "0": 40,
+        "1": 77,
+        "3": 1,
+        "4": 6
+      },
+      "resistance_score": {
+        "0": 6,
+        "1": 22,
+        "2": 95,
+        "3": 1
+      },
+      "ybt_pos": 83,
+      "clb_pos": 0,
+      "iuc_pos": 7,
+      "iro_pos": 0,
+      "rmpADC_pos": 0,
+      "rmpA2_pos": 4,
+      "carbapenemase_pos": 96,
+      "carbapenemase_top": [
+        [
+          "KPC-2;KPC-2",
+          71
+        ],
+        [
+          "-",
+          28
+        ],
+        [
+          "IMP-1;IMP-1",
+          8
+        ],
+        [
+          "OXA-48",
+          5
+        ],
+        [
+          "KPC-3;KPC-3",
+          4
+        ],
+        [
+          "NDM-1;NDM-1",
+          2
+        ],
+        [
+          "NDM-5;NDM-1*",
+          1
+        ],
+        [
+          "NDM-1;NDM-1;NDM-1*;NDM-1*;NDM-1*",
+          1
+        ],
+        [
+          "NDM-1",
+          1
+        ],
+        [
+          "KPC-2",
+          1
+        ]
+      ]
+    },
+    "KL10": {
+      "N": 67,
+      "ST_top": [
+        [
+          "ST15",
+          67
+        ]
+      ],
+      "K_locus_top": [
+        [
+          "KL10",
+          67
+        ]
+      ],
+      "O_locus_top": [
+        [
+          "OL2α.1",
+          67
+        ]
+      ],
+      "virulence_score": {
+        "0": 10,
+        "1": 14,
+        "3": 43
+      },
+      "resistance_score": {
+        "0": 5,
+        "1": 1,
+        "2": 54,
+        "3": 7
+      },
+      "ybt_pos": 14,
+      "clb_pos": 0,
+      "iuc_pos": 43,
+      "iro_pos": 0,
+      "rmpADC_pos": 0,
+      "rmpA2_pos": 35,
+      "carbapenemase_pos": 61,
+      "carbapenemase_top": [
+        [
+          "KPC-2;KPC-2",
+          52
+        ],
+        [
+          "-",
+          6
+        ],
+        [
+          "NDM-4;NDM-4",
+          6
+        ],
+        [
+          "NDM-1;NDM-1",
+          2
+        ],
+        [
+          "KPC-2;KPC-2;KPC-2*",
+          1
+        ]
+      ]
+    },
+    "KL48": {
+      "N": 21,
+      "ST_top": [
+        [
+          "ST15",
+          21
+        ]
+      ],
+      "K_locus_top": [
+        [
+          "KL48",
+          21
+        ]
+      ],
+      "O_locus_top": [
+        [
+          "OL2α.1",
+          21
+        ]
+      ],
+      "virulence_score": {
+        "0": 13,
+        "1": 7,
+        "3": 1
+      },
+      "resistance_score": {
+        "0": 1,
+        "1": 13,
+        "2": 7
+      },
+      "ybt_pos": 7,
+      "clb_pos": 0,
+      "iuc_pos": 1,
+      "iro_pos": 0,
+      "rmpADC_pos": 1,
+      "rmpA2_pos": 0,
+      "carbapenemase_pos": 7,
+      "carbapenemase_top": [
+        [
+          "-",
+          14
+        ],
+        [
+          "NDM-1;NDM-1",
+          3
+        ],
+        [
+          "NDM-1",
+          1
+        ],
+        [
+          "NDM-1;NDM-1;OXA-48;OXA-48",
+          1
+        ],
+        [
+          "OXA-181",
+          1
+        ],
+        [
+          "NDM-5;NDM-5",
+          1
+        ]
+      ]
+    },
+    "KL28": {
+      "N": 24,
+      "ST_top": [
+        [
+          "ST15",
+          24
+        ]
+      ],
+      "K_locus_top": [
+        [
+          "KL28",
+          24
+        ]
+      ],
+      "O_locus_top": [
+        [
+          "OL2α.1",
+          24
+        ]
+      ],
+      "virulence_score": {
+        "0": 1,
+        "1": 23
+      },
+      "resistance_score": {
+        "0": 2,
+        "1": 7,
+        "2": 15
+      },
+      "ybt_pos": 23,
+      "clb_pos": 0,
+      "iuc_pos": 0,
+      "iro_pos": 0,
+      "rmpADC_pos": 0,
+      "rmpA2_pos": 0,
+      "carbapenemase_pos": 15,
+      "carbapenemase_top": [
+        [
+          "NDM-4;NDM-4",
+          10
+        ],
+        [
+          "-",
+          9
+        ],
+        [
+          "NDM-1",
+          2
+        ],
+        [
+          "KPC-2;KPC-2",
+          2
+        ],
+        [
+          "NDM-1;NDM-4;NDM-4",
+          1
+        ]
+      ]
+    }
+  }
+}

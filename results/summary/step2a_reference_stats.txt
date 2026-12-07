@@ -1,0 +1,2 @@
+EXISTS data/ref/ST15_ref_SAMN22024781_chr.fna (5418682 bytes)
+EXISTS data/ref/ST15_KL19_SAMN16770105_chr.fna (5449432 bytes)
