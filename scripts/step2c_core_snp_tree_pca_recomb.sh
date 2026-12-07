@@ -54,11 +54,40 @@ if changed:
     open(p, "w", encoding="utf-8").writelines(lines)
 PY
 
-# Ensure kp_snippy/bin/python exists (needed by freebayes helper fasta_generate_regions.py)
+# Ensure kp_snippy/bin/python exists and replace legacy Python2 fasta_generate_regions.py with Python3 equivalent
 if [ ! -x "${SNIPPY_BIN}/python" ]; then
   ln -sf "$(command -v python3)" "${SNIPPY_BIN}/python"
   echo "[Step 2c] Linked ${SNIPPY_BIN}/python -> $(command -v python3)"
 fi
+cat > "${SNIPPY_BIN}/fasta_generate_regions.py" <<'PY'
+#!/usr/bin/env python3
+import sys
+
+if len(sys.argv) != 3:
+    print("usage:", sys.argv[0], "<fasta file or index file> <region size>")
+    sys.exit(1)
+
+fasta_index_file = sys.argv[1]
+if not fasta_index_file.endswith(".fai"):
+    fasta_index_file = fasta_index_file + ".fai"
+
+region_size = int(sys.argv[2])
+
+with open(fasta_index_file, "r", encoding="utf-8") as f:
+    for line in f:
+        fields = line.strip().split("\t")
+        if len(fields) < 2:
+            continue
+        chrom_name = fields[0]
+        chrom_length = int(fields[1])
+        region_start = 0
+        while region_start < chrom_length:
+            start = region_start
+            end = min(region_start + region_size, chrom_length)
+            print(f"{chrom_name}:{start}-{end}")
+            region_start = end
+PY
+chmod +x "${SNIPPY_BIN}/fasta_generate_regions.py"
 
 # Clean any prior failed snippy sample directories that lack snps.aligned.fa
 for d in work/snippy/SAM*; do
