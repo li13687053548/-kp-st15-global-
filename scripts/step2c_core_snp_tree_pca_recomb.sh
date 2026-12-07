@@ -54,6 +54,12 @@ if changed:
     open(p, "w", encoding="utf-8").writelines(lines)
 PY
 
+# Ensure kp_snippy/bin/python exists (needed by freebayes helper fasta_generate_regions.py)
+if [ ! -x "${SNIPPY_BIN}/python" ]; then
+  ln -sf "$(command -v python3)" "${SNIPPY_BIN}/python"
+  echo "[Step 2c] Linked ${SNIPPY_BIN}/python -> $(command -v python3)"
+fi
+
 # Clean any prior failed snippy sample directories that lack snps.aligned.fa
 for d in work/snippy/SAM*; do
   if [ -d "$d" ] && [ ! -f "$d/snps.aligned.fa" ]; then
