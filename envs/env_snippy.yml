@@ -4,6 +4,7 @@ channels:
   - bioconda
 dependencies:
   - snippy
+  - bwa=0.7.17
   - parallel
   - bcftools
   - plink

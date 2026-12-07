@@ -22,6 +22,21 @@ if [ ! -f "$REF" ]; then
   exit 1
 fi
 
+# 0. Fix known bioconda bug: bwa 0.7.19 breaks snippy 4.6.0 (@RG literal tab error); ensure bwa=0.7.17
+if "${SNIPPY_BIN}/bwa" 2>&1 | grep -q "0.7.19"; then
+  echo "[Step 2c] Detected bwa 0.7.19 (incompatible with snippy 4.6.0); pinning bwa=0.7.17..."
+  MM="$HOME/.local/bin/micromamba"
+  [ -x "$MM" ] || MM="micromamba"
+  "$MM" install -y -p "${ENV_BASE}/kp_snippy" -c bioconda -c conda-forge "bwa=0.7.17"
+fi
+
+# Clean any prior failed snippy sample directories that lack snps.aligned.fa
+for d in work/snippy/SAM*; do
+  if [ -d "$d" ] && [ ! -f "$d/snps.aligned.fa" ]; then
+    rm -rf "$d"
+  fi
+done
+
 # 1. Parallel Snippy mapping of all assemblies to ST15-KL24 ancestral complete chromosome
 JOBS=$(( THREADS / 4 ))
 [ "$JOBS" -lt 1 ] && JOBS=1
