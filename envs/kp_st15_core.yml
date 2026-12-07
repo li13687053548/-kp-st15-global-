@@ -1,0 +1,26 @@
+name: kp_st15_core
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - python>=3.10,<3.12
+  - pandas
+  - numpy
+  - scipy
+  - biopython
+  - ncbi-datasets-cli
+  - kleborate>=3.0
+  - abricate>=1.0.1
+  - snippy>=4.6.0
+  - snp-dists>=0.8.2
+  - gubbins>=3.3
+  - iqtree>=2.2
+  - plink>=1.90
+  - mummer4
+  - bcftools
+  - seqkit
+  - parallel
+  - pigz
+  - unzip
+  - curl

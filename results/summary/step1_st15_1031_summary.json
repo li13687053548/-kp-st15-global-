@@ -1,0 +1,500 @@
+{
+  "cohort_N": 1031,
+  "reports_parsed": 1031,
+  "overall": {
+    "N": 1031,
+    "ncbi_assembly_available": 862,
+    "ncbi_complete_genome": 20,
+    "carbapenemase_any": 589,
+    "carbapenemase_breakdown": {
+      "None": 345,
+      "KPC": 279,
+      "NDM": 121,
+      "Porin_only": 97,
+      "OXA-48": 75,
+      "NDM+OXA-181": 35,
+      "VIM": 31,
+      "IMP": 13,
+      "OXA-232": 13,
+      "NDM+OXA-48": 8
+    },
+    "esbl_ceph3": 783,
+    "colistin_det": 127,
+    "virulence_score_dist": {
+      "0": 378,
+      "1": 527,
+      "2": 37,
+      "3": 54,
+      "4": 35
+    },
+    "ybt_pos": 599,
+    "iuc_pos": 89,
+    "iro_pos": 1,
+    "rmp_pos": 0,
+    "convergent_cpase_plus_iuc": 77,
+    "top_plasmid_inc": [
+      [
+        "IncFIB(K)",
+        596
+      ],
+      [
+        "repB(R1701)",
+        427
+      ],
+      [
+        "IncFII(K)",
+        425
+      ],
+      [
+        "ColpVC",
+        381
+      ],
+      [
+        "IncR",
+        361
+      ],
+      [
+        "Col(pHAD28)",
+        326
+      ],
+      [
+        "ColRNAI",
+        259
+      ],
+      [
+        "IncHI1B(pNDM-MAR)",
+        251
+      ],
+      [
+        "IncFIB(pKPHS1)",
+        235
+      ],
+      [
+        "Col440I",
+        222
+      ]
+    ],
+    "top_lin_prefix5": []
+  },
+  "by_top_KL": {
+    "KL112": {
+      "N": 373,
+      "ncbi_assembly_available": 286,
+      "ncbi_complete_genome": 5,
+      "carbapenemase_any": 249,
+      "carbapenemase_breakdown": {
+        "None": 108,
+        "KPC": 86,
+        "NDM": 49,
+        "NDM+OXA-181": 34,
+        "VIM": 24,
+        "OXA-48": 23,
+        "Porin_only": 16,
+        "OXA-232": 13,
+        "NDM+OXA-232": 6,
+        "NDM+OXA-48": 6
+      },
+      "esbl_ceph3": 328,
+      "colistin_det": 17,
+      "virulence_score_dist": {
+        "0": 138,
+        "1": 176,
+        "2": 36,
+        "3": 4,
+        "4": 19
+      },
+      "ybt_pos": 231,
+      "iuc_pos": 23,
+      "iro_pos": 0,
+      "rmp_pos": 0,
+      "convergent_cpase_plus_iuc": 17,
+      "top_plasmid_inc": [
+        [
+          "IncFIB(K)",
+          255
+        ],
+        [
+          "repB(R1701)",
+          175
+        ],
+        [
+          "Col(pHAD28)",
+          172
+        ],
+        [
+          "ColpVC",
+          171
+        ],
+        [
+          "IncFIB(pKPHS1)",
+          146
+        ],
+        [
+          "IncR",
+          143
+        ],
+        [
+          "IncFII(pKP91)",
+          137
+        ],
+        [
+          "IncFII(K)",
+          133
+        ],
+        [
+          "IncFIA(HI1)",
+          108
+        ],
+        [
+          "ColRNAI",
+          96
+        ]
+      ],
+      "top_lin_prefix5": []
+    },
+    "KL24": {
+      "N": 310,
+      "ncbi_assembly_available": 264,
+      "ncbi_complete_genome": 10,
+      "carbapenemase_any": 108,
+      "carbapenemase_breakdown": {
+        "None": 152,
+        "Porin_only": 50,
+        "KPC": 38,
+        "OXA-48": 37,
+        "NDM": 25,
+        "VIM": 5,
+        "NDM+OXA-48": 1,
+        "KPC+IMP": 1,
+        "GES": 1
+      },
+      "esbl_ceph3": 228,
+      "colistin_det": 40,
+      "virulence_score_dist": {
+        "0": 98,
+        "1": 201,
+        "3": 3,
+        "4": 8
+      },
+      "ybt_pos": 209,
+      "iuc_pos": 11,
+      "iro_pos": 0,
+      "rmp_pos": 0,
+      "convergent_cpase_plus_iuc": 6,
+      "top_plasmid_inc": [
+        [
+          "IncFII(K)",
+          174
+        ],
+        [
+          "IncFIB(K)",
+          167
+        ],
+        [
+          "ColpVC",
+          136
+        ],
+        [
+          "IncR",
+          128
+        ],
+        [
+          "Col440I",
+          117
+        ],
+        [
+          "IncHI1B(pNDM-MAR)",
+          88
+        ],
+        [
+          "repB(R1701)",
+          48
+        ],
+        [
+          "ColRNAI",
+          45
+        ],
+        [
+          "IncL",
+          40
+        ],
+        [
+          "IncFIB(pKPHS1)",
+          39
+        ]
+      ],
+      "top_lin_prefix5": []
+    },
+    "KL19": {
+      "N": 128,
+      "ncbi_assembly_available": 124,
+      "ncbi_complete_genome": 2,
+      "carbapenemase_any": 98,
+      "carbapenemase_breakdown": {
+        "KPC": 79,
+        "None": 20,
+        "Porin_only": 10,
+        "IMP": 8,
+        "OXA-48": 6,
+        "NDM": 5
+      },
+      "esbl_ceph3": 105,
+      "colistin_det": 6,
+      "virulence_score_dist": {
+        "0": 42,
+        "1": 79,
+        "3": 1,
+        "4": 6
+      },
+      "ybt_pos": 85,
+      "iuc_pos": 7,
+      "iro_pos": 0,
+      "rmp_pos": 0,
+      "convergent_cpase_plus_iuc": 6,
+      "top_plasmid_inc": [
+        [
+          "repB(R1701)",
+          97
+        ],
+        [
+          "IncFIB(K)",
+          90
+        ],
+        [
+          "IncFII(pSDP9R)",
+          41
+        ],
+        [
+          "IncHI1B(pNDM-MAR)",
+          30
+        ],
+        [
+          "IncFII(K)",
+          29
+        ],
+        [
+          "ColRNAI",
+          23
+        ],
+        [
+          "IncFIB(K)(pCAV1099-114)",
+          20
+        ],
+        [
+          "repFIB",
+          20
+        ],
+        [
+          "IncFIA(HI1)",
+          19
+        ],
+        [
+          "IncR",
+          19
+        ]
+      ],
+      "top_lin_prefix5": []
+    },
+    "KL10": {
+      "N": 67,
+      "ncbi_assembly_available": 67,
+      "ncbi_complete_genome": 0,
+      "carbapenemase_any": 61,
+      "carbapenemase_breakdown": {
+        "KPC": 53,
+        "NDM": 8,
+        "None": 6
+      },
+      "esbl_ceph3": 17,
+      "colistin_det": 53,
+      "virulence_score_dist": {
+        "0": 10,
+        "1": 14,
+        "3": 43
+      },
+      "ybt_pos": 14,
+      "iuc_pos": 43,
+      "iro_pos": 0,
+      "rmp_pos": 0,
+      "convergent_cpase_plus_iuc": 43,
+      "top_plasmid_inc": [
+        [
+          "repB(R1701)",
+          61
+        ],
+        [
+          "ColRNAI",
+          59
+        ],
+        [
+          "IncN",
+          54
+        ],
+        [
+          "IncC",
+          53
+        ],
+        [
+          "Col(pHAD28)/Col440II",
+          50
+        ],
+        [
+          "IncFII(pHN7A8)",
+          50
+        ],
+        [
+          "IncHI1B(pNDM-MAR)",
+          50
+        ],
+        [
+          "IncFIB(pNDM-Mar)",
+          48
+        ],
+        [
+          "Col(pHAD28)",
+          43
+        ],
+        [
+          "Col(pHAD28)/Col(pHAD28)",
+          19
+        ]
+      ],
+      "top_lin_prefix5": []
+    },
+    "KL48": {
+      "N": 27,
+      "ncbi_assembly_available": 21,
+      "ncbi_complete_genome": 0,
+      "carbapenemase_any": 9,
+      "carbapenemase_breakdown": {
+        "None": 18,
+        "NDM": 5,
+        "OXA-181": 2,
+        "KPC": 1,
+        "NDM+OXA-48": 1
+      },
+      "esbl_ceph3": 23,
+      "colistin_det": 0,
+      "virulence_score_dist": {
+        "0": 16,
+        "1": 10,
+        "3": 1
+      },
+      "ybt_pos": 10,
+      "iuc_pos": 1,
+      "iro_pos": 0,
+      "rmp_pos": 0,
+      "convergent_cpase_plus_iuc": 1,
+      "top_plasmid_inc": [
+        [
+          "IncFII(K)",
+          16
+        ],
+        [
+          "IncFIB(K)",
+          16
+        ],
+        [
+          "IncR",
+          7
+        ],
+        [
+          "Col(pHAD28)",
+          6
+        ],
+        [
+          "repB(R1701)",
+          5
+        ],
+        [
+          "Col440I",
+          4
+        ],
+        [
+          "IncFIB(pKPHS1)",
+          4
+        ],
+        [
+          "IncHI1B(pNDM-MAR)",
+          4
+        ],
+        [
+          "IncFIA(HI1)",
+          3
+        ],
+        [
+          "IncFIB(pNDM-Mar)",
+          3
+        ]
+      ],
+      "top_lin_prefix5": []
+    },
+    "KL28": {
+      "N": 25,
+      "ncbi_assembly_available": 24,
+      "ncbi_complete_genome": 0,
+      "carbapenemase_any": 16,
+      "carbapenemase_breakdown": {
+        "NDM": 14,
+        "None": 5,
+        "Porin_only": 4,
+        "KPC": 2
+      },
+      "esbl_ceph3": 22,
+      "colistin_det": 0,
+      "virulence_score_dist": {
+        "0": 1,
+        "1": 24
+      },
+      "ybt_pos": 24,
+      "iuc_pos": 0,
+      "iro_pos": 0,
+      "rmp_pos": 0,
+      "convergent_cpase_plus_iuc": 0,
+      "top_plasmid_inc": [
+        [
+          "ColpVC",
+          23
+        ],
+        [
+          "IncFII(K)",
+          19
+        ],
+        [
+          "ColRNAI",
+          18
+        ],
+        [
+          "Col(pHAD28)",
+          17
+        ],
+        [
+          "Col440I",
+          12
+        ],
+        [
+          "repB(R1701)",
+          12
+        ],
+        [
+          "Col(CriePir75)",
+          11
+        ],
+        [
+          "IncFIB(K)",
+          8
+        ],
+        [
+          "Col(CriePir75)/Col(pHAD28)",
+          8
+        ],
+        [
+          "IncR",
+          7
+        ]
+      ],
+      "top_lin_prefix5": []
+    }
+  },
+  "lin_code_nonempty": 0
+}

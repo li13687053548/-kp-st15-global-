@@ -1,0 +1,19 @@
+# Large genomic data & intermediate bioinformatics files (keep on HPC, never commit to GitHub)
+data/genomes/
+data/raw/
+work/
+tmp/
+*.fasta
+*.fna
+*.fa
+*.fastq
+*.fq
+*.gz
+*.bam
+*.bai
+*.vcf
+*.aln
+*.jsonl
+__pycache__/
+*.pyc
+.DS_Store

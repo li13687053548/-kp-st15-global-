@@ -1,0 +1,11 @@
+name: kp_st15_pangenome
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - python>=3.10,<3.12
+  - prokka>=1.14.6
+  - panaroo>=1.5.0
+  - parallel
+  - pigz
