@@ -32,16 +32,26 @@ if echo "$BWA_INFO" | grep -q "0.7.19"; then
   "$MM" install -y -p "${ENV_BASE}/kp_snippy" -c bioconda -c conda-forge "bwa=0.7.17"
 fi
 
-# Revert any prior @RG string replacement so snippy perl script stays stock (bwa=0.7.17 handles stock snippy natively)
+# Fix snippy @RG literal-tab bug: in Perl double-quoted strings, \t emits a literal TAB (0x09) which bwa rejects;
+# double-escaping to \\t emits literal '\t' characters required by bwa mem -R.
 python3 - "${SNIPPY_BIN}/snippy" <<'PY'
-import sys
+import re, sys
 p = sys.argv[1]
-txt = open(p, encoding="utf-8").read()
-bad = r"'@RG\\tID:'.$rgid.'\\tSM:'.$rgid"
-if bad in txt:
-    txt = txt.replace(bad, r"'\@RG\tID:$rgid\tSM:$rgid'")
-    open(p, "w", encoding="utf-8").write(txt)
-    print("[Step 2c] Restored stock snippy script for bwa=0.7.17.")
+lines = open(p, encoding="utf-8").readlines()
+changed = False
+for i, line in enumerate(lines):
+    if "@RG" in line and "ID:" in line and "SM:" in line:
+        print("[Step 2c] snippy @RG BEFORE:", line.strip())
+        # First normalize any previous broken patch or literal tab or single \t -> exactly \\t
+        s = line.replace("'@RG\\\\tID:'.$rgid.'\\\\tSM:'.$rgid", r"'\@RG\\tID:$rgid\\tSM:$rgid'")
+        s = re.sub(r"(@RG)(?:\t|(?<!\\)\\t)(ID:)", r"\1\\\\t\2", s)
+        s = re.sub(r"(ID:[^\s'\"\\]+)(?:\t|(?<!\\)\\t)(SM:)", r"\1\\\\t\2", s)
+        if s != line:
+            lines[i] = s
+            changed = True
+        print("[Step 2c] snippy @RG AFTER: ", lines[i].strip())
+if changed:
+    open(p, "w", encoding="utf-8").writelines(lines)
 PY
 
 # Clean any prior failed snippy sample directories that lack snps.aligned.fa
