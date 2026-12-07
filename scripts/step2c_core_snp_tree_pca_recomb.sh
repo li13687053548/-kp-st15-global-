@@ -22,13 +22,27 @@ if [ ! -f "$REF" ]; then
   exit 1
 fi
 
-# 0. Fix known bioconda bug: bwa 0.7.19 breaks snippy 4.6.0 (@RG literal tab error); ensure bwa=0.7.17
-if "${SNIPPY_BIN}/bwa" 2>&1 | grep -q "0.7.19"; then
+# 0. Fix known bioconda bug: bwa 0.7.19 breaks snippy 4.6.0 (@RG literal tab error)
+# Note: `bwa` with no args exits 1, so capture output with `|| true` to avoid pipefail false-negative!
+BWA_INFO="$("${SNIPPY_BIN}/bwa" 2>&1 || true)"
+if echo "$BWA_INFO" | grep -q "0.7.19"; then
   echo "[Step 2c] Detected bwa 0.7.19 (incompatible with snippy 4.6.0); pinning bwa=0.7.17..."
   MM="$HOME/.local/bin/micromamba"
   [ -x "$MM" ] || MM="micromamba"
   "$MM" install -y -p "${ENV_BASE}/kp_snippy" -c bioconda -c conda-forge "bwa=0.7.17"
 fi
+
+# Belt-and-suspenders: also ensure snippy uses escaped \\t in -R '@RG...' just in case
+python3 - "${SNIPPY_BIN}/snippy" <<'PY'
+import sys
+p = sys.argv[1]
+txt = open(p, encoding="utf-8").read()
+new = txt.replace(r'"@RG\tID:$rgid\tSM:$rgid"', r"'@RG\\tID:'.$rgid.'\\tSM:'.$rgid")
+new = new.replace(r"'\@RG\tID:$rgid\tSM:$rgid'", r"'@RG\\tID:'.$rgid.'\\tSM:'.$rgid")
+if new != txt:
+    open(p, "w", encoding="utf-8").write(new)
+    print("[Step 2c] Patched snippy @RG tab escaping.")
+PY
 
 # Clean any prior failed snippy sample directories that lack snps.aligned.fa
 for d in work/snippy/SAM*; do
@@ -54,6 +68,17 @@ run_one_snippy() {
 }
 export -f run_one_snippy
 export REF
+
+# 1-genome smoke test before launching full 862-genome parallel batch
+FIRST_GENOME=$(find data/genomes -maxdepth 1 -name "*.fna" | sort | head -n 1)
+FIRST_SAMPLE=$(basename "$FIRST_GENOME" .fna)
+echo "[Step 2c] Smoke-testing Snippy on ${FIRST_SAMPLE}..."
+run_one_snippy "$FIRST_GENOME"
+if [ ! -f "work/snippy/${FIRST_SAMPLE}/snps.aligned.fa" ]; then
+  echo "[Step 2c] FATAL: Snippy smoke test failed! Check work/snippy/${FIRST_SAMPLE}/snps.log"
+  exit 1
+fi
+echo "[Step 2c] Smoke test PASSED! Launching full parallel Snippy batch..."
 
 find data/genomes -maxdepth 1 -name "*.fna" | sort | parallel -j "$JOBS" run_one_snippy {}
 
