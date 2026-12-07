@@ -17,16 +17,23 @@ echo "[Step 2a] Checking existing downloaded genomes..."
 EXISTING=$(find data/genomes -maxdepth 1 -name "*.fna" | wc -l)
 echo "[Step 2a] Currently present in data/genomes/: ${EXISTING}"
 
-if [ ! -f "$ZIP_FILE" ] && [ "$EXISTING" -lt 850 ]; then
-  echo "[Step 2a] Downloading $(wc -l < "$ACC_FILE") NCBI assemblies via ncbi-datasets-cli..."
-  datasets download genome accession \
-    --inputfile "$ACC_FILE" \
-    --include genome \
-    --dehydrated \
-    --filename "$ZIP_FILE"
-
-  unzip -qo "$ZIP_FILE" -d work/ncbi_dl/pkg
-  datasets rehydrate --directory work/ncbi_dl/pkg --max-workers "${THREADS:-16}"
+if [ "$EXISTING" -lt 850 ]; then
+  if [ ! -f "$ZIP_FILE" ]; then
+    echo "[Step 2a] Downloading $(wc -l < "$ACC_FILE") NCBI assemblies via ncbi-datasets-cli..."
+    datasets download genome accession \
+      --inputfile "$ACC_FILE" \
+      --include genome \
+      --dehydrated \
+      --filename "$ZIP_FILE"
+  fi
+  mkdir -p work/ncbi_dl/pkg
+  if [ ! -f "work/ncbi_dl/pkg/ncbi_dataset/fetch.txt" ]; then
+    unzip -qo "$ZIP_FILE" -d work/ncbi_dl/pkg
+  fi
+  REHYDRATE_WORKERS="${THREADS:-16}"
+  if [ "$REHYDRATE_WORKERS" -gt 20 ]; then REHYDRATE_WORKERS=20; fi
+  echo "[Step 2a] Rehydrating NCBI package with ${REHYDRATE_WORKERS} workers (NCBI max=30)..."
+  datasets rehydrate --directory work/ncbi_dl/pkg --max-workers "$REHYDRATE_WORKERS"
 fi
 
 echo "[Step 2a] Standardizing filenames to data/genomes/<sampleAccession>.fna ..."
