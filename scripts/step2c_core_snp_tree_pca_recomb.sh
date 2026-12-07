@@ -75,14 +75,13 @@ if [ -f "$KL19_CHR" ] && [ ! -f "work/mummer/kl19_vs_kl24.snps" ]; then
   show-snps -ClrT work/mummer/kl19_vs_kl24.1delta > work/mummer/kl19_vs_kl24.snps
 fi
 
-# 5. Gubbins + snp-dists + IQ-TREE2 (inside kp_gubbins env)
+# 5. Gubbins (fasttree for fast recombination iterations; final ML tree is still built by full IQ-TREE2 GTR+G -B 1000)
 if [ ! -f "work/gubbins/st15.filtered_polymorphic_sites.fasta" ]; then
-  echo "[Step 2c] Running Gubbins (threads=${THREADS})..."
+  echo "[Step 2c] Running Gubbins (threads=${THREADS}, tree-builder=fasttree)..."
   PATH="${GUBBINS_BIN}:${PATH}" run_gubbins.py \
     --prefix work/gubbins/st15 \
     --threads "$THREADS" \
-    --tree-builder iqtree \
-    --model GTRGAMMA \
+    --tree-builder fasttree \
     work/snippy/clean.full.aln
 fi
 
