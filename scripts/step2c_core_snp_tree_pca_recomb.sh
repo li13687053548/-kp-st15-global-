@@ -128,6 +128,25 @@ if os.path.isdir(d):
                 pass
 PY
 
+# Fix Perl Vcf.pm @INC mismatch for vcf-consensus (or fallback cleanly to bcftools consensus)
+VCF_PM=$(find "${ENV_BASE}/kp_snippy" -name "Vcf.pm" 2>/dev/null | head -n 1 || true)
+if [ -n "$VCF_PM" ]; then
+  export PERL5LIB="$(dirname "$VCF_PM"):${PERL5LIB:-}"
+  echo "[Step 2c] Added Vcf.pm dir to PERL5LIB: $(dirname "$VCF_PM")"
+fi
+if ! "${SNIPPY_BIN}/perl" -MVcf -e 1 >/dev/null 2>&1; then
+  echo "[Step 2c] Vcf.pm unavailable in perl @INC; wrapping vcf-consensus via bcftools consensus..."
+  cat > "${SNIPPY_BIN}/vcf-consensus" <<'SH'
+#!/usr/bin/env bash
+set -euo pipefail
+TMPREF=$(mktemp)
+trap 'rm -f "$TMPREF"' EXIT
+cat > "$TMPREF"
+exec bcftools consensus -f "$TMPREF" "$@"
+SH
+  chmod +x "${SNIPPY_BIN}/vcf-consensus"
+fi
+
 # Clean any prior failed snippy sample directories that lack snps.aligned.fa
 for d in work/snippy/SAM*; do
   if [ -d "$d" ] && [ ! -f "$d/snps.aligned.fa" ]; then
