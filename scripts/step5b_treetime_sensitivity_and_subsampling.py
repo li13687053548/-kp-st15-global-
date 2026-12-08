@@ -311,11 +311,10 @@ def main():
 
     tt_sens_dir = os.path.join(WORK_DIR, "treetime_no_norway2")
     if not os.path.exists(os.path.join(tt_sens_dir, "timetree.nexus")):
-        print("[Test A] Running TreeTime dating (no 2 Norway basal outliers)...", flush=True)
+        print("[Test A] Running fast TreeTime dating directly on ML branch lengths (no --aln, ~10s)...", flush=True)
         subprocess.run([
             "treetime",
             "--tree", clean_nwk,
-            "--aln", clean_aln,
             "--dates", meta_csv,
             "--sequence-length", str(CHR_LEN),
             "--reroot", "least-squares",
