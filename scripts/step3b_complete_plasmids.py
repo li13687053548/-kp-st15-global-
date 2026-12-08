@@ -61,13 +61,17 @@ with open(combined_fa, "w", encoding="utf-8") as out_fa:
 print(f"[Step 3b] Extracted {len(plasmid_records)} complete plasmid contigs -> {combined_fa}")
 
 # Annotate each closed plasmid using Abricate (plasmidfinder, resfinder, vfdb)
-abri = os.path.expanduser("~/.conda/envs/kp_abricate/bin/abricate")
+# Prepend kp_abricate/bin to PATH so abricate finds blastn & any2fasta cleanly!
+abri_bin = os.path.expanduser("~/.conda/envs/kp_abricate/bin")
+abri = os.path.join(abri_bin, "abricate")
+abri_env = os.environ.copy()
+abri_env["PATH"] = f"{abri_bin}:{abri_env.get('PATH', '')}"
 hits = {db: defaultdict(list) for db in ("plasmidfinder", "resfinder", "vfdb")}
 if os.path.exists(abri) and plasmid_records:
     for db in ("plasmidfinder", "resfinder", "vfdb"):
         out_raw = f"work/complete_plasmids/abricate_{db}.tsv"
         res = subprocess.run([abri, "--db", db, "--minid", "90", "--mincov", "80", combined_fa],
-                             capture_output=True, text=True, check=True)
+                             capture_output=True, text=True, check=True, env=abri_env)
         open(out_raw, "w", encoding="utf-8").write(res.stdout)
         for line in res.stdout.splitlines()[1:]:
             parts = line.split("\t")
