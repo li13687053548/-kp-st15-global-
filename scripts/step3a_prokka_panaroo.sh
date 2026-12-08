@@ -43,11 +43,13 @@ N_GFF=$(wc -l < work/panaroo/gff_list.txt)
 echo "[Step 3a] Completed Prokka GFFs: ${N_GFF}"
 
 if [ ! -f "work/panaroo/out/gene_presence_absence.Rtab" ]; then
-  echo "[Step 3a] Running Panaroo (--clean-mode strict, threads=${THREADS})..."
+  echo "[Step 3a] Running Panaroo (--clean-mode strict --merge_paralogs, threads=${THREADS})..."
+  rm -rf work/panaroo/out
   PATH="${PANAROO_BIN}:${PATH}" panaroo \
     -i work/panaroo/gff_list.txt \
     -o work/panaroo/out \
     --clean-mode strict \
+    --merge_paralogs \
     --remove-invalid-genes \
     -t "$THREADS"
 fi
