@@ -483,11 +483,45 @@ def verify_candidates_kleborate(avail):
     if not cands:
         return {}
     if not (os.path.exists(tsv_path) and os.path.getsize(tsv_path) > 200):
-        print(f"[Stage 2] Running Kleborate v3 verification on {len(cands)} candidate assemblies...")
+        n_workers = min(16, max(4, THREADS))
+        chunk_size = max(1, (len(cands) + n_workers - 1) // n_workers)
+        chunks = [cands[i:i + chunk_size] for i in range(0, len(cands), chunk_size)]
+        print(f"[Stage 2] Running parallel Kleborate v3 on {len(cands)} candidates ({len(chunks)} chunks x {n_workers} workers)...", flush=True)
         env = os.environ.copy()
         env["PATH"] = f"{KLEBORATE_BIN}:{env.get('PATH', '')}"
-        cmd = [KLEBORATE, "-p", "kpsc", "-o", kleb_out, "-a"] + [x["fasta_path"] for x in cands]
-        subprocess.run(cmd, env=env, check=True)
+
+        def run_chunk(idx, chunk):
+            cdir = os.path.join(KLEB_DIR, f"chunk_{idx:02d}")
+            ctsv = os.path.join(cdir, "klebsiella_pneumo_complex_output.txt")
+            if not (os.path.exists(ctsv) and os.path.getsize(ctsv) > 100):
+                if os.path.exists(cdir):
+                    shutil.rmtree(cdir)
+                cmd = [KLEBORATE, "-p", "kpsc", "-o", cdir, "-a"] + [x["fasta_path"] for x in chunk]
+                subprocess.run(cmd, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+            return ctsv
+
+        chunk_tsvs = []
+        with concurrent.futures.ThreadPoolExecutor(max_workers=n_workers) as ex:
+            futs = [ex.submit(run_chunk, idx, ch) for idx, ch in enumerate(chunks)]
+            for fut in concurrent.futures.as_completed(futs):
+                chunk_tsvs.append(fut.result())
+
+        os.makedirs(kleb_out, exist_ok=True)
+        header = None
+        all_lines = []
+        for p in sorted(chunk_tsvs):
+            if os.path.exists(p):
+                with open(p, encoding="utf-8") as f:
+                    lines = f.readlines()
+                if lines:
+                    if header is None:
+                        header = lines[0]
+                    all_lines.extend(lines[1:])
+        if header:
+            with open(tsv_path, "w", encoding="utf-8") as fout:
+                fout.write(header)
+                fout.writelines(all_lines)
+        print(f"[Stage 2] Parallel Kleborate v3 finished: {len(all_lines)} verified rows", flush=True)
 
     verified = {}
     if os.path.exists(tsv_path):
