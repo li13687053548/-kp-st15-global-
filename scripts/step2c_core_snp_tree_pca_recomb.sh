@@ -187,10 +187,47 @@ echo "[Step 2c] Smoke test PASSED! Launching full parallel Snippy batch..."
 printf '%s\n' "${GENOMES[@]}" | parallel -j "$JOBS" run_one_snippy {}
 
 # 2. Snippy-core alignment + clean full alignment for Gubbins
+# Collect only completed Snippy directories containing snps.aligned.fa
+SNIPPY_DIRS=()
+for d in work/snippy/SAM*; do
+  if [ -f "${d}/snps.aligned.fa" ]; then
+    SNIPPY_DIRS+=("$d")
+  fi
+done
+echo "[Step 2c] Completed Snippy directories: ${#SNIPPY_DIRS[@]} / ${#GENOMES[@]}"
+if [ "${#SNIPPY_DIRS[@]}" -lt 10 ]; then
+  echo "[Step 2c] FATAL: Too few completed Snippy outputs (${#SNIPPY_DIRS[@]})"
+  exit 1
+fi
+
+if [ ! -f "work/snippy/core.full.aln" ]; then
+  echo "[Step 2c] Running snippy-core on ${#SNIPPY_DIRS[@]} genomes..."
+  if snippy-core --help 2>&1 | grep -q -- "--ref"; then
+    snippy-core --ref "$REF" --prefix work/snippy/core "${SNIPPY_DIRS[@]}"
+  else
+    # Earlier snippy-core reads reference automatically from the snippy dirs and has no --ref flag
+    snippy-core --prefix work/snippy/core "${SNIPPY_DIRS[@]}"
+  fi
+fi
+
 if [ ! -f "work/snippy/clean.full.aln" ]; then
-  echo "[Step 2c] Running snippy-core + snippy-clean_full_aln..."
-  snippy-core --ref "$REF" --prefix work/snippy/core work/snippy/SAM*
-  snippy-clean_full_aln work/snippy/core.full.aln > work/snippy/clean.full.aln
+  echo "[Step 2c] Cleaning core.full.aln for Gubbins..."
+  if command -v snippy-clean_full_aln >/dev/null 2>&1; then
+    snippy-clean_full_aln work/snippy/core.full.aln > work/snippy/clean.full.aln
+  else
+    python3 - <<'PY'
+import re
+pat = re.compile(r"[^ACGTN]")
+with open("work/snippy/core.full.aln", encoding="utf-8") as fin, \
+     open("work/snippy/clean.full.aln", "w", encoding="utf-8") as fout:
+    for line in fin:
+        if line.startswith(">"):
+            fout.write(line)
+        else:
+            fout.write(pat.sub("N", line.strip().upper()) + "\n")
+print("[Step 2c] Cleaned core.full.aln -> clean.full.aln via Python3.")
+PY
+  fi
 fi
 
 # 3. LD-pruned PCA with PLINK (MAF >= 0.02, LD pruning r^2 > 0.2 — exact Nat Commun 2026 params)
