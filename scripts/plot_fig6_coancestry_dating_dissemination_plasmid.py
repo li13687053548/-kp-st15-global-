@@ -106,13 +106,15 @@ for i in range(len(grp_arr)):
 fold_enrich = float(np.mean(within_vals) / max(1e-12, np.mean(between_vals)))
 print(f"ChromoPainter co-ancestry enrichment (within vs between sublineage): {fold_enrich:.1f}x")
 
-fig = plt.figure(figsize=(17.2, 13.0))
-gs = gridspec.GridSpec(2, 2, figure=fig, width_ratios=[1.12, 1.0], height_ratios=[1.15, 1.0], wspace=0.30, hspace=0.38)
+fig = plt.figure(figsize=(17.6, 13.2))
+gs_outer = gridspec.GridSpec(2, 1, figure=fig, height_ratios=[1.15, 1.0], hspace=0.38)
+gs_top = gridspec.GridSpecFromSubplotSpec(1, 2, subplot_spec=gs_outer[0], width_ratios=[1.08, 1.0], wspace=0.42)
+gs_bot = gridspec.GridSpecFromSubplotSpec(1, 2, subplot_spec=gs_outer[1], width_ratios=[1.02, 1.06], wspace=0.36)
 
 # ==============================================================================
-# Panel A: ChromoPainter 245x245 Co-Ancestry Matrix (Nat Commun 2026 Fig. 2A counterpart)
+# Panel A: ChromoPainter 245x245 Co-Ancestry Matrix (Stage 1 unlinked chunkcounts)
 # ==============================================================================
-axA = fig.add_subplot(gs[0, 0])
+axA = fig.add_subplot(gs_top[0, 0])
 cmap_cp = LinearSegmentedColormap.from_list("cp_heat", ["#F7FAFC", "#FEEBC8", "#F6AD55", "#DD6B20", "#C53030", "#742A2A", "#1A202C"])
 N = M_vis.shape[0]
 imA = axA.imshow(M_vis, cmap=cmap_cp, vmin=-3.8, vmax=-1.1, aspect="equal", interpolation="nearest")
@@ -129,7 +131,8 @@ for g, s, e in grp_spans:
     axA.add_patch(plt.Rectangle((s - 0.5, -bar_thick - 2), e - s, bar_thick, facecolor=GRP_COLORS[g], edgecolor="none", clip_on=False))
     mid = 0.5 * (s + e)
     axA.text(-bar_thick - 5, mid, GRP_LABELS[g], ha="right", va="center", fontsize=7.6, fontweight="bold", color=GRP_COLORS[g])
-    axA.text(mid, -bar_thick - 4, GRP_LABELS[g], ha="center", va="bottom", fontsize=7.3, fontweight="bold", color=GRP_COLORS[g], rotation=38)
+    top_x = mid - 2 if g == "KL28" else (mid + 3 if g == "KL48" else mid)
+    axA.text(top_x, -bar_thick - 4, GRP_LABELS[g], ha="left", va="bottom", fontsize=7.3, fontweight="bold", color=GRP_COLORS[g], rotation=42)
 
 axA.set_xlim(-0.5, N - 0.5)
 axA.set_ylim(N - 0.5, -0.5)
@@ -139,12 +142,12 @@ for sp in axA.spines.values():
     sp.set_visible(False)
 cbA = fig.colorbar(imA, ax=axA, fraction=0.042, pad=0.03)
 cbA.set_label("log10(relative co-ancestry)", fontsize=8.0)
-axA.set_title(f"A   ChromoPainter Co-Ancestry Matrix (n = 245; {fold_enrich:.1f}× within-clade enrichment)", loc="left", pad=46)
+axA.set_title(f"A   ChromoPainter Co-Ancestry (Stage 1 unlinked; n = 245, {fold_enrich:.1f}× within-clade)", loc="left", pad=48)
 
 # ==============================================================================
 # Panel B: TreeTime Dated Sublineage Radiation Timeline (1985–2023)
 # ==============================================================================
-axB = fig.add_subplot(gs[0, 1])
+axB = fig.add_subplot(gs_top[0, 1])
 timeline = [
     ("ST15-KL112\n(n=281, Europe)",        1988.9, 2004, 2023, "#2B6CB0"),
     ("ST15-KL19 (all)\n(n=124, Asia)",     1990.1, 2007, 2023, "#E53E3E"),
@@ -188,7 +191,7 @@ axB.legend(handles=leg_b, frameon=False, ncol=3, loc="upper center", bbox_to_anc
 # ==============================================================================
 # Panel C: Global Intercontinental Transmission Matrix (TreeTime Mugration, n=166)
 # ==============================================================================
-axC = fig.add_subplot(gs[1, 0])
+axC = fig.add_subplot(gs_bot[0, 0])
 regs = ["Asia", "Europe", "Americas", "Oceania", "Africa"]
 tmat = np.zeros((5, 5), dtype=int)
 for r in csv.DictReader(open("results/summary/step4a_mugration_region_transitions.tsv", encoding="utf-8"), delimiter="\t"):
@@ -203,7 +206,7 @@ for i in range(5):
             axC.text(j, i, "—", ha="center", va="center", color="#CBD5E0", fontsize=10)
         else:
             v = tmat[i, j]
-            tc = "white" if v >= 22 else "#1A202C"
+            tc = "white" if v >= 22 else ("#A0AEC0" if v == 0 else "#1A202C")
             axC.text(j, i, str(v), ha="center", va="center", fontsize=9.2, fontweight="bold" if v >= 10 else "normal", color=tc)
 
 row_tot = tmat.sum(axis=1)
@@ -212,7 +215,7 @@ axC.set_yticks(np.arange(5))
 axC.set_yticklabels([f"{r}\n(out={row_tot[i]})" for i, r in enumerate(regs)], fontweight="bold")
 axC.set_xticks(np.arange(5))
 axC.set_xticklabels([f"{r}\n(in={col_tot[i]})" for i, r in enumerate(regs)], fontweight="bold")
-axC.set_xlabel("Destination continent (TreeTime mugration, total = 166 intercontinental events)")
+axC.set_xlabel("Destination continent (TreeTime mugration across 859 genomes; total = 166 events)")
 axC.set_ylabel("Source continent")
 axC.set_title("C   Global Intercontinental Dissemination Matrix (Asia = 60.2% of Exports)", loc="left", pad=10)
 cbC = fig.colorbar(imC, ax=axC, fraction=0.042, pad=0.03)
@@ -221,7 +224,7 @@ cbC.set_label("Inferred transitions", fontsize=8.0)
 # ==============================================================================
 # Panel D: Virulence Plasmid Structural Alignment vs pSGH10 (231.6 kb, Nat Commun 2026 Fig. 4)
 # ==============================================================================
-axD = fig.add_subplot(gs[1, 1])
+axD = fig.add_subplot(gs_bot[0, 1])
 coords = list(csv.DictReader(open("results/summary/step4b_plasmid_vs_pSGH10_coords.tsv", encoding="utf-8"), delimiter="\t"))
 s4b = json.load(open("results/summary/step4b_summary.json", encoding="utf-8"))
 pl_meta = s4b["virulence_plasmid_vs_pSGH10"]
@@ -262,14 +265,15 @@ for kl in ["KL10", "KL19", "KL112", "KL24"]:
              fontsize=7.8, fontweight="bold", color=kl_bar_col[kl])
     cur_y += cnt
 
-# Top landmark labels on pSGH10 (cleanly separated horizontally, zero collision!)
-axD.text(35.5, -1.3, "sil/pco\n(KL10 del.)", ha="center", va="bottom", fontsize=7.0, fontweight="bold", color="#975A16")
-axD.text(106.0, -1.3, "iroBCDN / peg-344 / rmpA\n(CONVERGENT DELETION)", ha="center", va="bottom", fontsize=6.9, fontweight="bold", color="#9B2C2C")
-axD.text(151.0, -1.3, "iucABCD\n(kept)", ha="center", va="bottom", fontsize=7.0, fontweight="bold", color="#22543D")
-axD.text(188.0, -1.3, "ter\n(kept)", ha="center", va="bottom", fontsize=7.0, fontweight="bold", color="#2A4365")
+# Top landmark labels on pSGH10 (aligned cleanly over exact shaded bands, staggered to avoid crowding!)
+axD.text(35.5, -1.2, "sil/pco\n(KL10 del.)", ha="center", va="bottom", fontsize=7.0, fontweight="bold", color="#975A16")
+axD.text(115.0, -3.1, "iroBCDN / peg-344 / rmpA\n(CONVERGENT DELETION)", ha="center", va="bottom", fontsize=6.9, fontweight="bold", color="#9B2C2C")
+axD.plot([115.0, 115.0], [-2.9, -0.7], color="#9B2C2C", lw=0.8, alpha=0.8)
+axD.text(145.5, -1.2, "iucABCD\n(kept)", ha="center", va="bottom", fontsize=7.0, fontweight="bold", color="#22543D")
+axD.text(183.0, -1.2, "ter\n(kept)", ha="center", va="bottom", fontsize=7.0, fontweight="bold", color="#2A4365")
 
 axD.set_xlim(0, 232)
-axD.set_ylim(n_pl - 0.3, -4.6)
+axD.set_ylim(n_pl - 0.3, -5.8)
 axD.set_yticks([])
 axD.spines["left"].set_visible(False)
 axD.set_xlabel("Reference virulence plasmid pSGH10 (CP025081.1, 231.6 kb) coordinate (kb)")
