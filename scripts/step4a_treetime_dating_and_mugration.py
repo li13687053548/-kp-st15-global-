@@ -3,9 +3,36 @@ import json
 import os
 import re
 import subprocess
+import sys
 from collections import Counter, defaultdict
 import numpy as np
 from Bio import Phylo
+
+sys.setrecursionlimit(20000)
+
+
+def write_clean_newick_iterative(tree_obj, out_path):
+    """Non-recursive clean Newick writer (immune to Python recursion limits and NEXUS comment bugs)."""
+    # Iterative postorder serialization
+    stack = [(tree_obj.root, False)]
+    parts = {}
+    while stack:
+        node, visited = stack.pop()
+        if not node.clades:
+            nm = node.name or ""
+            bl = node.branch_length if node.branch_length is not None else 0.0
+            parts[id(node)] = f"{nm}:{bl:.6f}"
+        elif visited:
+            ch_str = ",".join(parts[id(c)] for c in node.clades)
+            nm = node.name or ""
+            bl = f":{node.branch_length:.6f}" if node.branch_length is not None else ""
+            parts[id(node)] = f"({ch_str}){nm}{bl}"
+        else:
+            stack.append((node, True))
+            for c in reversed(node.clades):
+                stack.append((c, False))
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(parts[id(tree_obj.root)] + ";\n")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
@@ -33,7 +60,7 @@ kept_tips = {t.name for t in tree.get_terminals()}
 print(f"[Step 4a] Tree tips after pruning Reference & 3 extreme outliers: {len(kept_tips)}")
 
 CLEAN_TREE = "work/treetime/st15_clean.nwk"
-Phylo.write(tree, CLEAN_TREE, "newick")
+write_clean_newick_iterative(tree, CLEAN_TREE)
 
 # Filter polymorphic alignment to exact kept_tips
 CLEAN_ALN = "work/treetime/st15_clean_poly.fasta"
@@ -77,10 +104,9 @@ if not os.path.exists(os.path.join(TT_DATE_DIR, "timetree.nexus")):
 
 # 3. Run TreeTime mugration on Region (5 continents) and Country (55 countries)
 DATED_NWK = os.path.join(TT_DATE_DIR, "timetree.nwk")
-# TreeTime outputs timetree.nexus; convert to clean Newick if timetree.nwk missing
 if not os.path.exists(DATED_NWK):
     t_nex = Phylo.read(os.path.join(TT_DATE_DIR, "timetree.nexus"), "nexus")
-    Phylo.write(t_nex, DATED_NWK, "newick")
+    write_clean_newick_iterative(t_nex, DATED_NWK)
 
 for attr in ("region", "country"):
     mdir = f"work/treetime/mugration_{attr}"
@@ -237,7 +263,7 @@ tt_summary["top_15_region_transitions"] = [[s, d, c] for (s, d), c in reg_top]
 tt_summary["top_15_country_transitions"] = [[s, d, c] for (s, d), c in ctry_top]
 
 # Export dated tree + root-to-tip table for plotting
-Phylo.write(t_dated, "results/summary/step4a_treetime_dated.nwk", "newick")
+write_clean_newick_iterative(t_dated, "results/summary/step4a_treetime_dated.nwk")
 if os.path.exists(os.path.join(TT_DATE_DIR, "root_to_tip_regression.tsv")):
     import shutil
     shutil.copyfile(os.path.join(TT_DATE_DIR, "root_to_tip_regression.tsv"), "results/summary/step4a_root_to_tip.tsv")
