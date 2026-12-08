@@ -68,6 +68,27 @@ BIOSAMPLE_RE = re.compile(r"^(SAM[END][A-Z]?\d+)$")
 PRIORITY_STS = {"29", "967", "1161", "16", "859", "340", "1440", "1", "11", "13", "17", "2237"}
 
 
+def get_json(url, timeout=45):
+    delay = 1.0
+    for attempt in range(6):
+        req = urllib.request.Request(
+            url,
+            headers={
+                "Accept": "application/json",
+                "User-Agent": "AcademicResearch/1.0",
+            },
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except Exception as e:
+            if attempt == 5:
+                raise
+            print(f"  [WARN] GET {url[:90]}... failed ({e}), retrying in {delay:.1f}s...", flush=True)
+            time.sleep(delay)
+            delay = min(delay * 2.0, 20.0)
+
+
 def post_json(url, payload, timeout=45):
     data = json.dumps(payload).encode("utf-8")
     delay = 1.0
@@ -243,21 +264,23 @@ def deduplicate_and_census(pw_data):
 
 
 def query_ncbi_assemblies(biosamples):
-    """Batch-query NCBI Datasets v2 REST API to map BioSamples -> best Assembly accession."""
+    """Batch-query NCBI Datasets v2 GET REST API to map BioSamples -> best Assembly accession."""
     cache_path = os.path.join(WORK_DIR, "ncbi_biosample_map.json")
-    result = json.load(open(cache_path, encoding="utf-8")) if os.path.exists(cache_path) else {}
+    raw_cache = json.load(open(cache_path, encoding="utf-8")) if os.path.exists(cache_path) else {}
+    # Only keep entries from successful prior queries (ignore empty/all-None caches from failed runs)
+    result = {k: v for k, v in raw_cache.items() if v is not None} if any(v is not None for v in raw_cache.values()) else {}
     todo = [b for b in sorted(set(biosamples)) if b and b not in result]
     if todo:
-        print(f"[Stage 1] Querying NCBI Datasets v2 API for {len(todo)} candidate BioSamples...")
-        url = "https://api.ncbi.nlm.nih.gov/datasets/v2/genome/biosample/dataset_report"
-        for i in range(0, len(todo), 100):
-            batch = todo[i:i + 100]
+        print(f"[Stage 1] Querying NCBI Datasets v2 GET API for {len(todo)} candidate BioSamples (batch=40)...", flush=True)
+        for i in range(0, len(todo), 40):
+            batch = todo[i:i + 40]
+            bs_csv = ",".join(batch)
+            url = f"https://api.ncbi.nlm.nih.gov/datasets/v2/genome/biosample/{bs_csv}/dataset_report?page_size=500"
             try:
-                data = post_json(url, {"accessions": batch, "page_size": 1000})
+                data = get_json(url)
             except Exception as e:
-                print(f"  [WARN] NCBI batch {i} failed: {e}")
+                print(f"  [WARN] NCBI batch {i} failed: {e}", flush=True)
                 continue
-            seen = set()
             for rep in data.get("reports", []):
                 acc = rep.get("accession", "")
                 info = rep.get("assembly_info", {})
@@ -267,7 +290,6 @@ def query_ncbi_assemblies(biosamples):
                 n50 = stats.get("contig_n50", 0)
                 n_contigs = stats.get("number_of_contigs", 9999)
                 if bs and acc:
-                    seen.add(bs)
                     rank_new = (
                         1 if lvl == "Complete Genome" else 0,
                         1 if acc.startswith("GCF_") else 0,
@@ -287,6 +309,8 @@ def query_ncbi_assemblies(biosamples):
                 if bs not in result:
                     result[bs] = None
             time.sleep(0.25)
+        n_found = sum(1 for v in result.values() if v is not None)
+        print(f"[Stage 1] NCBI assemblies mapped: {n_found}/{len(result)} BioSamples", flush=True)
         json.dump(result, open(cache_path, "w", encoding="utf-8"), indent=2)
     return result
 
@@ -689,11 +713,11 @@ def build_tract_phylogeny(ref_seq, t_start, t_end, results):
     tract_ref = ref_seq[t_start - 1:t_end]
     L = len(tract_ref)
 
-    # Keep all ST15 controls + candidates with >= 80% coverage across the full recombinant tract
+    # Keep all ST15 controls + candidates with >= 65% coverage across the full recombinant tract
     kept = []
     for r in results:
         m = r["metrics"]
-        if m["role"] != "candidate" or m["tract_cov_pct"] >= 80.0:
+        if m["role"] != "candidate" or m["tract_cov_pct"] >= 65.0:
             kept.append(r)
 
     if len(kept) < 4:
@@ -742,15 +766,14 @@ def build_tract_phylogeny(ref_seq, t_start, t_end, results):
 
     out_prefix = os.path.join(TREE_DIR, "recomb_tract_ml")
     treefile = f"{out_prefix}.treefile"
-    if not (os.path.exists(treefile) and os.path.getsize(treefile) > 50):
-        env = os.environ.copy()
-        env["PATH"] = f"{GUBBINS_BIN}:{env.get('PATH', '')}"
-        nt = str(min(16, max(4, THREADS)))
-        cmd = [
-            IQTREE2, "-s", aln_path, "-m", "GTR+G", "-B", "1000",
-            "-T", nt, "--prefix", out_prefix, "-redo",
-        ]
-        subprocess.run(cmd, env=env, check=True)
+    env = os.environ.copy()
+    env["PATH"] = f"{GUBBINS_BIN}:{env.get('PATH', '')}"
+    nt = str(min(16, max(4, THREADS)))
+    cmd = [
+        IQTREE2, "-s", aln_path, "-m", "GTR+G", "-B", "1000",
+        "-T", nt, "--prefix", out_prefix, "-redo",
+    ]
+    subprocess.run(cmd, env=env, check=True)
 
     dst_nwk = "results/summary/step5_recomb_tract_ml.nwk"
     shutil.copyfile(treefile, dst_nwk)
@@ -759,6 +782,8 @@ def build_tract_phylogeny(ref_seq, t_start, t_end, results):
 
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(line_buffering=True)
     if not os.path.exists(REF_KL19) or not os.path.exists(REF_KL24):
         sys.exit(f"ERROR: Reference chromosomes not found ({REF_KL19}, {REF_KL24}). Run Step 2a first.")
 
