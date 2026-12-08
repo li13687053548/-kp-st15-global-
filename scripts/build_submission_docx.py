@@ -466,6 +466,12 @@ def main():
     sec.right_margin = Inches(1.0)
     sec.different_first_page_header_footer = True
 
+    # Enable continuous line numbering (Nature Communications reviewer-friendly standard)
+    ln_num = OxmlElement("w:lnNumType")
+    ln_num.set(qn("w:countBy"), "1")
+    ln_num.set(qn("w:restart"), "continuous")
+    sec._sectPr.append(ln_num)
+
     # Running header (pages 2+)
     hp = sec.header.paragraphs[0]
     hp.alignment = WD_ALIGN_PARAGRAPH.RIGHT
@@ -521,7 +527,7 @@ def main():
 
     # ==================== MAIN TEXT ====================
     doc.add_page_break()
-    for sec_name in ("Introduction", "Results", "Discussion", "Methods", "Data and Code Availability"):
+    for sec_name in ("Introduction", "Results", "Discussion", "Methods", "Data availability", "Code availability"):
         if sec_name in sec_map:
             add_section_heading(doc, sec_name, level=1)
             render_markdown_block(doc, sec_map[sec_name])
@@ -542,6 +548,12 @@ def main():
             p.paragraph_format.space_after = Pt(3.5)
             p.paragraph_format.line_spacing = 1.08
             add_formatted_runs(p, s, base_size=9.5, base_color=BLACK, parse_citations=False)
+
+    # ==================== MANDATORY NATURE COMMUNICATIONS DECLARATIONS ====================
+    for sec_name in ("Acknowledgements", "Author contributions", "Competing interests"):
+        if sec_name in sec_map:
+            add_section_heading(doc, sec_name, level=1)
+            render_markdown_block(doc, sec_map[sec_name])
 
     # ==================== TABLE 1 ====================
     build_table1(doc)
