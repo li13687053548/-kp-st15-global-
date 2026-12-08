@@ -875,3 +875,91 @@
 [tbl2asn-forever] Correcting dates in work/prokka/SAMN22442190/SAMN22442190.gbf
 [tbl2asn-forever] Correcting dates in work/prokka/SAMN22442190/SAMN22442190.sqn
 [tbl2asn-forever] Dates changed from 01-JAN-2019 to 08-DEC-2026
+[tbl2asn-forever] Found Prokka input, correcting dates in .gbf|.sqn files.
+[tbl2asn-forever] Correcting dates in work/prokka/SAMN23011928/SAMN23011928.gbf
+[tbl2asn-forever] Correcting dates in work/prokka/SAMN23011928/SAMN23011928.sqn
+[tbl2asn-forever] Dates changed from 01-JAN-2019 to 08-DEC-2026
+[tbl2asn-forever] Found Prokka input, correcting dates in .gbf|.sqn files.
+[tbl2asn-forever] Correcting dates in work/prokka/SAMN24059713/SAMN24059713.gbf
+[tbl2asn-forever] Correcting dates in work/prokka/SAMN24059713/SAMN24059713.sqn
+[tbl2asn-forever] Dates changed from 01-JAN-2019 to 08-DEC-2026
+[tbl2asn-forever] Found Prokka input, correcting dates in .gbf|.sqn files.
+[tbl2asn-forever] Correcting dates in work/prokka/SAMN24059723/SAMN24059723.gbf
+[tbl2asn-forever] Correcting dates in work/prokka/SAMN24059723/SAMN24059723.sqn
+[tbl2asn-forever] Dates changed from 01-JAN-2019 to 08-DEC-2026
+[tbl2asn-forever] Found Prokka input, correcting dates in .gbf|.sqn files.
+[tbl2asn-forever] Correcting dates in work/prokka/SAMN24144980/SAMN24144980.gbf
+[tbl2asn-forever] Correcting dates in work/prokka/SAMN24144980/SAMN24144980.sqn
+[tbl2asn-forever] Dates changed from 01-JAN-2019 to 08-DEC-2026
+[tbl2asn-forever] Found Prokka input, correcting dates in .gbf|.sqn files.
+[tbl2asn-forever] Correcting dates in work/prokka/SAMN24144985/SAMN24144985.gbf
+[tbl2asn-forever] Correcting dates in work/prokka/SAMN24144985/SAMN24144985.sqn
+[tbl2asn-forever] Dates changed from 01-JAN-2019 to 08-DEC-2026
+[tbl2asn-forever] Found Prokka input, correcting dates in .gbf|.sqn files.
+[tbl2asn-forever] Correcting dates in work/prokka/SAMN24144981/SAMN24144981.gbf
+[tbl2asn-forever] Correcting dates in work/prokka/SAMN24144981/SAMN24144981.sqn
+[tbl2asn-forever] Dates changed from 01-JAN-2019 to 08-DEC-2026
+[tbl2asn-forever] Found Prokka input, correcting dates in .gbf|.sqn files.
+[tbl2asn-forever] Correcting dates in work/prokka/SAMN24523857/SAMN24523857.gbf
+[tbl2asn-forever] Correcting dates in work/prokka/SAMN24523857/SAMN24523857.sqn
+[tbl2asn-forever] Dates changed from 01-JAN-2019 to 08-DEC-2026
+[tbl2asn-forever] Found Prokka input, correcting dates in .gbf|.sqn files.
+[tbl2asn-forever] Correcting dates in work/prokka/SAMN24145041/SAMN24145041.gbf
+[tbl2asn-forever] Correcting dates in work/prokka/SAMN24145041/SAMN24145041.sqn
+[tbl2asn-forever] Dates changed from 01-JAN-2019 to 08-DEC-2026
+[tbl2asn-forever] Found Prokka input, correcting dates in .gbf|.sqn files.
+[tbl2asn-forever] Correcting dates in work/prokka/SAMN24847781/SAMN24847781.gbf
+[tbl2asn-forever] Correcting dates in work/prokka/SAMN24847781/SAMN24847781.sqn
+[tbl2asn-forever] Dates changed from 01-JAN-2019 to 08-DEC-2026
+[tbl2asn-forever] Found Prokka input, correcting dates in .gbf|.sqn files.
+[tbl2asn-forever] Correcting dates in work/prokka/SAMN24979416/SAMN24979416.gbf
+[tbl2asn-forever] Correcting dates in work/prokka/SAMN24979416/SAMN24979416.sqn
+[tbl2asn-forever] Dates changed from 01-JAN-2019 to 08-DEC-2026
+[tbl2asn-forever] Found Prokka input, correcting dates in .gbf|.sqn files.
+[tbl2asn-forever] Correcting dates in work/prokka/SAMN24979417/SAMN24979417.gbf
+[tbl2asn-forever] Correcting dates in work/prokka/SAMN24979417/SAMN24979417.sqn
+[tbl2asn-forever] Dates changed from 01-JAN-2019 to 08-DEC-2026
+[tbl2asn-forever] Found Prokka input, correcting dates in .gbf|.sqn files.
+[tbl2asn-forever] Correcting dates in work/prokka/SAMN24979418/SAMN24979418.gbf
+[tbl2asn-forever] Correcting dates in work/prokka/SAMN24979418/SAMN24979418.sqn
+[tbl2asn-forever] Dates changed from 01-JAN-2019 to 08-DEC-2026
+[tbl2asn-forever] Found Prokka input, correcting dates in .gbf|.sqn files.
+[tbl2asn-forever] Correcting dates in work/prokka/SAMN25184606/SAMN25184606.gbf
+[tbl2asn-forever] Correcting dates in work/prokka/SAMN25184606/SAMN25184606.sqn
+[tbl2asn-forever] Dates changed from 01-JAN-2019 to 08-DEC-2026
+[tbl2asn-forever] Found Prokka input, correcting dates in .gbf|.sqn files.
+[tbl2asn-forever] Correcting dates in work/prokka/SAMN25184620/SAMN25184620.gbf
+[tbl2asn-forever] Correcting dates in work/prokka/SAMN25184620/SAMN25184620.sqn
+[tbl2asn-forever] Dates changed from 01-JAN-2019 to 08-DEC-2026
+[tbl2asn-forever] Found Prokka input, correcting dates in .gbf|.sqn files.
+[tbl2asn-forever] Correcting dates in work/prokka/SAMN25244080/SAMN25244080.gbf
+[tbl2asn-forever] Correcting dates in work/prokka/SAMN25244080/SAMN25244080.sqn
+[tbl2asn-forever] Dates changed from 01-JAN-2019 to 08-DEC-2026
+[tbl2asn-forever] Found Prokka input, correcting dates in .gbf|.sqn files.
+[tbl2asn-forever] Correcting dates in work/prokka/SAMN25226680/SAMN25226680.gbf
+[tbl2asn-forever] Correcting dates in work/prokka/SAMN25226680/SAMN25226680.sqn
+[tbl2asn-forever] Dates changed from 01-JAN-2019 to 08-DEC-2026
+[tbl2asn-forever] Found Prokka input, correcting dates in .gbf|.sqn files.
+[tbl2asn-forever] Correcting dates in work/prokka/SAMN25413066/SAMN25413066.gbf
+[tbl2asn-forever] Correcting dates in work/prokka/SAMN25413066/SAMN25413066.sqn
+[tbl2asn-forever] Dates changed from 01-JAN-2019 to 08-DEC-2026
+[tbl2asn-forever] Found Prokka input, correcting dates in .gbf|.sqn files.
+[tbl2asn-forever] Correcting dates in work/prokka/SAMN25413105/SAMN25413105.gbf
+[tbl2asn-forever] Correcting dates in work/prokka/SAMN25413105/SAMN25413105.sqn
+[tbl2asn-forever] Dates changed from 01-JAN-2019 to 08-DEC-2026
+[tbl2asn-forever] Found Prokka input, correcting dates in .gbf|.sqn files.
+[tbl2asn-forever] Correcting dates in work/prokka/SAMN25413127/SAMN25413127.gbf
+[tbl2asn-forever] Correcting dates in work/prokka/SAMN25413127/SAMN25413127.sqn
+[tbl2asn-forever] Dates changed from 01-JAN-2019 to 08-DEC-2026
+[tbl2asn-forever] Found Prokka input, correcting dates in .gbf|.sqn files.
+[tbl2asn-forever] Correcting dates in work/prokka/SAMN25649349/SAMN25649349.gbf
+[tbl2asn-forever] Correcting dates in work/prokka/SAMN25649349/SAMN25649349.sqn
+[tbl2asn-forever] Dates changed from 01-JAN-2019 to 08-DEC-2026
+[tbl2asn-forever] Found Prokka input, correcting dates in .gbf|.sqn files.
+[tbl2asn-forever] Correcting dates in work/prokka/SAMN25649716/SAMN25649716.gbf
+[tbl2asn-forever] Correcting dates in work/prokka/SAMN25649716/SAMN25649716.sqn
+[tbl2asn-forever] Dates changed from 01-JAN-2019 to 08-DEC-2026
+[tbl2asn-forever] Found Prokka input, correcting dates in .gbf|.sqn files.
+[tbl2asn-forever] Correcting dates in work/prokka/SAMN25649708/SAMN25649708.gbf
+[tbl2asn-forever] Correcting dates in work/prokka/SAMN25649708/SAMN25649708.sqn
+[tbl2asn-forever] Dates changed from 01-JAN-2019 to 08-DEC-2026
