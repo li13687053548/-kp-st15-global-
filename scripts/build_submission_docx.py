@@ -74,12 +74,13 @@ def is_cli_token(tok):
     )
 
 
-def add_formatted_runs(p, text, base_size=11, base_color=BLACK, base_bold=False):
-    """Parse `code`, **bold** (allowing nested *italic*), and *italic* markdown spans cleanly."""
+def add_formatted_runs(p, text, base_size=11, base_color=BLACK, base_bold=False, parse_citations=True):
+    """Parse `code`, **bold** (allowing nested *italic*), *italic*, and Nature-style [1,2] superscript citations."""
     text = clean_latex_math(text)
-    # Match `code` first (handles literal * inside alleles like `rmpA2_4*-34%`),
-    # then **bold** (allowing nested *italic* inside bold), then *italic*.
-    pattern = re.compile(r"(`[^`]+`|\*\*(?:(?!\*\*).)+\*\*|\*[^*\n]+\*)")
+    if parse_citations:
+        pattern = re.compile(r"(`[^`]+`|\*\*(?:(?!\*\*).)+\*\*|\*[^*\n]+\*|\s?\[\d+(?:[–\-]\d+)?(?:,\s*\d+(?:[–\-]\d+)?)*\])")
+    else:
+        pattern = re.compile(r"(`[^`]+`|\*\*(?:(?!\*\*).)+\*\*|\*[^*\n]+\*)")
     pos = 0
     for m in pattern.finditer(text):
         if m.start() > pos:
@@ -91,8 +92,7 @@ def add_formatted_runs(p, text, base_size=11, base_color=BLACK, base_bold=False)
         tok = m.group(0)
         if tok.startswith("**") and tok.endswith("**"):
             inner = tok[2:-2]
-            # Handle nested `code` or *italic* inside **bold**
-            add_formatted_runs(p, inner, base_size=base_size, base_color=base_color, base_bold=True)
+            add_formatted_runs(p, inner, base_size=base_size, base_color=base_color, base_bold=True, parse_citations=parse_citations)
         elif tok.startswith("*") and tok.endswith("*"):
             r = p.add_run(tok[1:-1])
             r.font.name = "Times New Roman"
@@ -114,6 +114,13 @@ def add_formatted_runs(p, text, base_size=11, base_color=BLACK, base_bold=False)
                 if is_gene_token(inner):
                     r.italic = True
             r.bold = base_bold
+        elif parse_citations and "[" in tok and tok.endswith("]"):
+            cite_nums = tok.strip()[1:-1]
+            r = p.add_run(cite_nums)
+            r.font.name = "Times New Roman"
+            r.font.size = Pt(base_size)
+            r.font.color.rgb = base_color
+            r.font.superscript = True
         pos = m.end()
     if pos < len(text):
         r = p.add_run(text[pos:])
@@ -519,18 +526,36 @@ def main():
             add_section_heading(doc, sec_name, level=1)
             render_markdown_block(doc, sec_map[sec_name])
 
+    # ==================== REFERENCES ====================
+    if "References" in sec_map:
+        doc.add_page_break()
+        add_section_heading(doc, "References", level=1)
+        for line in sec_map["References"]:
+            s = line.strip()
+            if not s:
+                continue
+            p = doc.add_paragraph()
+            p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+            p.paragraph_format.left_indent = Inches(0.30)
+            p.paragraph_format.first_line_indent = Inches(-0.30)
+            p.paragraph_format.space_before = Pt(0)
+            p.paragraph_format.space_after = Pt(3.5)
+            p.paragraph_format.line_spacing = 1.08
+            add_formatted_runs(p, s, base_size=9.5, base_color=BLACK, parse_citations=False)
+
     # ==================== TABLE 1 ====================
     build_table1(doc)
 
-    # ==================== FIGURES 1-6 + SUPPLEMENTARY FIGURE S1 ====================
+    # ==================== FIGURES 1-7 ====================
     legends = parse_figure_legends(sec_map.get("Figure Legends", []))
     add_figure_pages(doc, legends)
 
     # ==================== SUPPLEMENTARY TABLES DIRECTORY ====================
-    if "Supplementary Tables Directory" in sec_map:
+    supp_key = next((k for k in sec_map if k.startswith("Supplementary Tables Directory")), None)
+    if supp_key:
         doc.add_page_break()
-        add_section_heading(doc, "Supplementary Tables Directory", level=1)
-        render_markdown_block(doc, sec_map["Supplementary Tables Directory"])
+        add_section_heading(doc, "Supplementary Tables Directory (Supplementary_Data_1.xlsx)", level=1)
+        render_markdown_block(doc, sec_map[supp_key])
 
     doc.save(OUT_DOCX)
     sz_mb = os.path.getsize(OUT_DOCX) / (1024 * 1024)
