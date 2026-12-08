@@ -39,13 +39,15 @@ KL_COLORS = {
     "KL10":  "#2F855A",
 }
 
-fig = plt.figure(figsize=(16.8, 12.2))
-gs = gridspec.GridSpec(2, 2, figure=fig, width_ratios=[1.05, 1.05], height_ratios=[0.95, 1.15], wspace=0.30, hspace=0.38)
+fig = plt.figure(figsize=(17.2, 12.6))
+gs_outer = gridspec.GridSpec(2, 1, figure=fig, height_ratios=[0.92, 1.15], hspace=0.34)
+gs_top = gridspec.GridSpecFromSubplotSpec(1, 2, subplot_spec=gs_outer[0], width_ratios=[1.05, 1.05], wspace=0.26)
+gs_bot = gridspec.GridSpecFromSubplotSpec(1, 2, subplot_spec=gs_outer[1], width_ratios=[0.88, 1.12], wspace=0.62)
 
 # ==============================================================================
 # Panel A: Pan-genome & Core-genome Rarefaction Curves (All ST15 + 4 Major Sublineages)
 # ==============================================================================
-axA = fig.add_subplot(gs[0, 0])
+axA = fig.add_subplot(gs_top[0, 0])
 for key in ["ALL", "KL112", "KL24", "KL19", "KL10"]:
     if key not in curves:
         continue
@@ -67,7 +69,7 @@ axA.legend(frameon=True, facecolor="white", framealpha=0.9, edgecolor="#E2E8F0",
 # ==============================================================================
 # Panel B: Core / Soft-Core / Accessory Composition & Heaps' Law Openness
 # ==============================================================================
-axB = fig.add_subplot(gs[0, 1])
+axB = fig.add_subplot(gs_top[0, 1])
 x_b = np.arange(len(MAJOR_KLS))
 core99 = np.array([curves[k]["strict_core_99pct"] for k in MAJOR_KLS])
 soft_only = np.array([curves[k]["soft_core_95pct"] - curves[k]["strict_core_99pct"] for k in MAJOR_KLS])
@@ -97,7 +99,7 @@ axB.legend(frameon=False, loc="upper right")
 # Panel C: Sublineage-Specific Enriched Accessory Gene Counts (BH-FDR q < 0.01, Δ ≥ 30%)
 #          Categorized by Functional Theme (annotated vs hypothetical)
 # ==============================================================================
-axC = fig.add_subplot(gs[1, 0])
+axC = fig.add_subplot(gs_bot[0, 0])
 
 def func_cat(ann, gene):
     a = (ann + " " + gene).lower()
@@ -150,17 +152,26 @@ for i, k in enumerate(MAJOR_KLS):
 axC.set_yticks(y_c)
 axC.set_yticklabels([f"ST15-{k}" for k in MAJOR_KLS], fontweight="bold")
 axC.invert_yaxis()
-axC.set_xlim(0, left_c.max() * 1.22 if left_c.max() > 0 else 10)
+axC.set_xlim(0, left_c.max() * 1.24 if left_c.max() > 0 else 10)
 axC.set_xlabel("Sublineage-enriched accessory genes (Fisher BH-FDR q < 0.01, Δ ≥ 30%)")
 axC.set_title("C   Functional Composition of Sublineage-Specific Accessory Genes", loc="left", pad=10)
 axC.grid(axis="x", linestyle="--", alpha=0.28)
 axC.set_axisbelow(True)
-axC.legend(frameon=False, ncol=2, loc="upper center", bbox_to_anchor=(0.48, -0.17), fontsize=7.5)
+axC.legend(frameon=False, ncol=2, loc="upper center", bbox_to_anchor=(0.48, -0.15), fontsize=7.6)
 
 # ==============================================================================
 # Panel D: Top Annotated Sublineage-Specific Marker Genes (Top 4 named genes per KL)
 # ==============================================================================
-axD = fig.add_subplot(gs[1, 1])
+axD = fig.add_subplot(gs_bot[0, 1])
+
+def clean_gene_symbol(raw):
+    parts = []
+    for p in raw.split("~~~"):
+        base = p.split("_")[0]
+        if base not in parts:
+            parts.append(base)
+    return "/".join(parts[:2])
+
 top_markers = []
 for k in MAJOR_KLS:
     sub = [r for r in enr_rows if r["sublineage"] == k and r.get("annotation", "") and "hypothetical" not in r.get("annotation", "").lower()]
@@ -171,12 +182,16 @@ for k in MAJOR_KLS:
     for r in sub:
         ann = r["annotation"].split(";")[0].strip()
         gname = r["gene"]
-        short = ann if len(ann) <= 34 else ann[:32] + "…"
+        short = ann if len(ann) <= 28 else ann[:26].rstrip() + "…"
         key_id = short.lower()
         if key_id in seen_ann:
             continue
         seen_ann.add(key_id)
-        lbl = f"[{k}] {gname}: {short}" if not gname.startswith("group_") else f"[{k}] {short}"
+        if gname.startswith("group_"):
+            lbl = f"[{k}] {short}"
+        else:
+            gsym = clean_gene_symbol(gname)
+            lbl = f"[{k}] {gsym}: {short}"
         top_markers.append((k, lbl, float(r["in_pct"]), float(r["out_pct"]), float(r["diff_pct"])))
         picked += 1
         if picked >= 4:
@@ -185,11 +200,11 @@ for k in MAJOR_KLS:
 y_d = np.arange(len(top_markers))
 for i, (k, lbl, p_in, p_out, diff) in enumerate(top_markers):
     axD.barh(i, p_in, height=0.62, color=KL_COLORS[k], alpha=0.88, edgecolor="white")
-    axD.scatter([p_out], [i], color="#1A202C", s=18, zorder=4, label="Other 3 KLs (%)" if i == 0 else None)
-    axD.text(p_in + 1.5, i, f"{p_in:.0f}% vs {p_out:.0f}%", va="center", ha="left", fontsize=7.4, fontweight="bold", color="#2D3748")
+    axD.scatter([p_out], [i], color="#1A202C", s=20, zorder=4, label="Prevalence in other 3 KLs (%)" if i == 0 else None)
+    axD.text(p_in + 1.5, i, f"{p_in:.0f}% vs {p_out:.0f}%", va="center", ha="left", fontsize=7.6, fontweight="bold", color="#2D3748")
 
 axD.set_yticks(y_d)
-axD.set_yticklabels([x[1] for x in top_markers], fontsize=7.4)
+axD.set_yticklabels([x[1] for x in top_markers], fontsize=7.7)
 axD.invert_yaxis()
 axD.set_xlim(0, 128)
 axD.set_xticks([0, 25, 50, 75, 100])
@@ -197,7 +212,7 @@ axD.set_xlabel("Gene prevalence in target sublineage (%) vs other 3 sublineages 
 axD.set_title("D   Top Annotated Sublineage-Specific Marker Genes", loc="left", pad=10)
 axD.grid(axis="x", linestyle="--", alpha=0.28)
 axD.set_axisbelow(True)
-axD.legend(frameon=False, loc="lower right", fontsize=7.6)
+axD.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.50, -0.15), fontsize=7.8)
 
 fig.suptitle(f"Pan-Genome Dynamics and Lineage-Specific Accessory Repertoire of Global K. pneumoniae ST15 (n = {s3['n_genomes']}, {s3['n_genes_total']:,} Gene Clusters)",
              fontsize=12.2, fontweight="bold", y=0.985)
