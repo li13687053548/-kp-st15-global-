@@ -1,0 +1,21 @@
+{
+  "status": "PENDING_REVIEW",
+  "source": "results/summary/step3a_pangenome_summary.json",
+  "sha256": "80891b2639f94a33140f04f06949ba407f299894e45ae8fdb85faf8ee3f626a1",
+  "git_head": "4cafdb171896aaf3a9d77544bcde199a343b7c8b",
+  "total_genomes": 862,
+  "all_curve_count": 862,
+  "reported_groups": {
+    "KL24": 264,
+    "KL112": 286,
+    "KL19": 124,
+    "KL10": 67
+  },
+  "reported_group_sum": 741,
+  "arithmetic_remainder": 121,
+  "total_pan_genes": 13917,
+  "limitations": [
+    "Group membership and overlap not verified",
+    "No sequence analysis performed"
+  ]
+}
