@@ -1,0 +1,415 @@
+{
+  "full_continent_counts_n857": {
+    "Africa": 7,
+    "Americas": 203,
+    "Asia": 346,
+    "Europe": 257,
+    "Oceania": 44
+  },
+  "original_treetime_n859_reparsed": {
+    "clock_rate_subs_per_site_per_year": 4.802e-07,
+    "clock_rate_snps_per_genome_per_year": 2.57,
+    "root_to_tip_r2": 0.09,
+    "global_root_year": 897.04,
+    "global_root_ci": [
+      897.04,
+      null,
+      null
+    ],
+    "clade_tMRCAs": {
+      "ST15-KL112": {
+        "n_target": 281,
+        "clade_hits": 281,
+        "clade_size": 286,
+        "F1": 0.9912,
+        "mrca_node": "comment_node",
+        "tMRCA_year": 1988.94,
+        "ci_low": null,
+        "ci_high": null
+      },
+      "ST15-KL19_all": {
+        "n_target": 124,
+        "clade_hits": 124,
+        "clade_size": 150,
+        "F1": 0.9051,
+        "mrca_node": "comment_node",
+        "tMRCA_year": 1990.15,
+        "ci_low": null,
+        "ci_high": null
+      },
+      "ST15-KL19_Clade1": {
+        "n_target": 103,
+        "clade_hits": 103,
+        "clade_size": 106,
+        "F1": 0.9856,
+        "mrca_node": "comment_node",
+        "tMRCA_year": 1991.38,
+        "ci_low": null,
+        "ci_high": null
+      },
+      "ST15-KL19_Clade2": {
+        "n_target": 21,
+        "clade_hits": 21,
+        "clade_size": 23,
+        "F1": 0.9545,
+        "mrca_node": "comment_node",
+        "tMRCA_year": 1991.6,
+        "ci_low": null,
+        "ci_high": null
+      },
+      "ST15-KL10": {
+        "n_target": 67,
+        "clade_hits": 67,
+        "clade_size": 67,
+        "F1": 1.0,
+        "mrca_node": "comment_node",
+        "tMRCA_year": 1993.28,
+        "ci_low": null,
+        "ci_high": null
+      },
+      "ST15-KL28": {
+        "n_target": 24,
+        "clade_hits": 23,
+        "clade_size": 23,
+        "F1": 0.9787,
+        "mrca_node": "comment_node",
+        "tMRCA_year": 2001.69,
+        "ci_low": null,
+        "ci_high": null
+      },
+      "ST15-KL48": {
+        "n_target": 21,
+        "clade_hits": 21,
+        "clade_size": 21,
+        "F1": 1.0,
+        "mrca_node": "comment_node",
+        "tMRCA_year": 1990.19,
+        "ci_low": null,
+        "ci_high": null
+      }
+    }
+  },
+  "sensitivity_treetime_no_norway2_n857": {
+    "clock_rate_subs_per_site_per_year": 9.118e-05,
+    "clock_rate_snps_per_genome_per_year": 487.969,
+    "root_to_tip_r2": 0.09,
+    "global_root_year": 556.03,
+    "global_root_ci": [
+      556.03,
+      null,
+      null
+    ],
+    "clade_tMRCAs": {
+      "ST15-KL112": {
+        "n_target": 281,
+        "clade_hits": 281,
+        "clade_size": 286,
+        "F1": 0.9912,
+        "mrca_node": "comment_node",
+        "tMRCA_year": 1986.91,
+        "ci_low": null,
+        "ci_high": null
+      },
+      "ST15-KL19_all": {
+        "n_target": 124,
+        "clade_hits": 124,
+        "clade_size": 129,
+        "F1": 0.9802,
+        "mrca_node": "comment_node",
+        "tMRCA_year": 1987.57,
+        "ci_low": null,
+        "ci_high": null
+      },
+      "ST15-KL19_Clade1": {
+        "n_target": 103,
+        "clade_hits": 103,
+        "clade_size": 106,
+        "F1": 0.9856,
+        "mrca_node": "comment_node",
+        "tMRCA_year": 1989.11,
+        "ci_low": null,
+        "ci_high": null
+      },
+      "ST15-KL19_Clade2": {
+        "n_target": 21,
+        "clade_hits": 21,
+        "clade_size": 23,
+        "F1": 0.9545,
+        "mrca_node": "comment_node",
+        "tMRCA_year": 1989.24,
+        "ci_low": null,
+        "ci_high": null
+      },
+      "ST15-KL10": {
+        "n_target": 67,
+        "clade_hits": 67,
+        "clade_size": 67,
+        "F1": 1.0,
+        "mrca_node": "comment_node",
+        "tMRCA_year": 1991.9,
+        "ci_low": null,
+        "ci_high": null
+      },
+      "ST15-KL28": {
+        "n_target": 24,
+        "clade_hits": 23,
+        "clade_size": 23,
+        "F1": 0.9787,
+        "mrca_node": "comment_node",
+        "tMRCA_year": 1999.87,
+        "ci_low": null,
+        "ci_high": null
+      },
+      "ST15-KL48": {
+        "n_target": 21,
+        "clade_hits": 21,
+        "clade_size": 21,
+        "F1": 1.0,
+        "mrca_node": "comment_node",
+        "tMRCA_year": 1989.08,
+        "ci_low": null,
+        "ci_high": null
+      }
+    },
+    "n_tips": 857,
+    "pruned_tips": [
+      "Reference",
+      "SAMEA113605413",
+      "SAMEA8948247",
+      "SAMN05213496",
+      "SAMN10241275",
+      "SAMN10241276"
+    ]
+  },
+  "balanced_mugration_subsampling": {
+    "equal_3major_n150": {
+      "n_replicates": 20,
+      "n_tips_per_rep": 501,
+      "total_transitions": {
+        "mean": 116.5,
+        "sd": 4.64,
+        "median": 117.0,
+        "iqr": [
+          113.0,
+          118.25
+        ],
+        "min": 109.0,
+        "max": 128.0
+      },
+      "asia_export_pct": {
+        "mean": 40.0,
+        "sd": 19.78,
+        "median": 36.27,
+        "iqr": [
+          23.77,
+          48.07
+        ],
+        "min": 14.16,
+        "max": 81.36
+      },
+      "europe_export_pct": {
+        "mean": 44.94,
+        "sd": 18.83,
+        "median": 48.73,
+        "iqr": [
+          31.64,
+          61.94
+        ],
+        "min": 9.32,
+        "max": 70.8
+      },
+      "americas_export_pct": {
+        "mean": 9.05,
+        "sd": 2.2,
+        "median": 9.13,
+        "iqr": [
+          7.44,
+          10.13
+        ],
+        "min": 5.13,
+        "max": 13.56
+      },
+      "asia_to_europe": {
+        "mean": 14.1,
+        "sd": 10.16,
+        "median": 10.5,
+        "iqr": [
+          6.75,
+          19.5
+        ],
+        "min": 3.0,
+        "max": 34.0
+      },
+      "asia_to_americas": {
+        "mean": 20.1,
+        "sd": 8.63,
+        "median": 18.0,
+        "iqr": [
+          12.75,
+          24.25
+        ],
+        "min": 8.0,
+        "max": 38.0
+      },
+      "europe_to_asia": {
+        "mean": 21.8,
+        "sd": 10.85,
+        "median": 23.5,
+        "iqr": [
+          14.75,
+          30.5
+        ],
+        "min": 4.0,
+        "max": 37.0
+      },
+      "clade_ancestral_region_votes": {
+        "ST15-KL112": {
+          "Europe": 17,
+          "Asia": 3
+        },
+        "ST15-KL19_all": {
+          "Europe": 12,
+          "Asia": 8
+        },
+        "ST15-KL19_Clade1": {
+          "Europe": 12,
+          "Asia": 8
+        },
+        "ST15-KL19_Clade2": {
+          "Europe": 11,
+          "Asia": 9
+        },
+        "ST15-KL10": {
+          "Asia": 19,
+          "Europe": 1
+        },
+        "ST15-KL28": {
+          "Asia": 17,
+          "Oceania": 3
+        },
+        "ST15-KL48": {
+          "Asia": 12,
+          "Europe": 8
+        }
+      }
+    },
+    "equal_4cont_n35": {
+      "n_replicates": 20,
+      "n_tips_per_rep": 147,
+      "total_transitions": {
+        "mean": 59.4,
+        "sd": 3.47,
+        "median": 59.5,
+        "iqr": [
+          56.0,
+          62.0
+        ],
+        "min": 53.0,
+        "max": 65.0
+      },
+      "asia_export_pct": {
+        "mean": 18.16,
+        "sd": 13.56,
+        "median": 11.86,
+        "iqr": [
+          9.24,
+          26.54
+        ],
+        "min": 3.17,
+        "max": 49.21
+      },
+      "europe_export_pct": {
+        "mean": 58.91,
+        "sd": 22.9,
+        "median": 60.33,
+        "iqr": [
+          47.52,
+          78.01
+        ],
+        "min": 14.52,
+        "max": 90.57
+      },
+      "americas_export_pct": {
+        "mean": 14.81,
+        "sd": 17.37,
+        "median": 9.12,
+        "iqr": [
+          4.88,
+          14.81
+        ],
+        "min": 3.23,
+        "max": 72.58
+      },
+      "asia_to_europe": {
+        "mean": 2.25,
+        "sd": 2.77,
+        "median": 1.0,
+        "iqr": [
+          0.75,
+          3.0
+        ],
+        "min": 0.0,
+        "max": 10.0
+      },
+      "asia_to_americas": {
+        "mean": 3.6,
+        "sd": 2.58,
+        "median": 3.5,
+        "iqr": [
+          2.0,
+          5.0
+        ],
+        "min": 0.0,
+        "max": 11.0
+      },
+      "europe_to_asia": {
+        "mean": 10.85,
+        "sd": 5.29,
+        "median": 11.0,
+        "iqr": [
+          8.25,
+          15.25
+        ],
+        "min": 1.0,
+        "max": 19.0
+      },
+      "clade_ancestral_region_votes": {
+        "ST15-KL112": {
+          "Europe": 17,
+          "Americas": 2,
+          "Asia": 1
+        },
+        "ST15-KL19_all": {
+          "Europe": 11,
+          "Asia": 8,
+          "Americas": 1
+        },
+        "ST15-KL19_Clade1": {
+          "Asia": 10,
+          "Europe": 9,
+          "Americas": 1
+        },
+        "ST15-KL19_Clade2": {
+          "Asia": 7,
+          "Europe": 3
+        },
+        "ST15-KL10": {
+          "Asia": 9,
+          "Europe": 8,
+          "Oceania": 2,
+          "Americas": 1
+        },
+        "ST15-KL28": {
+          "Oceania": 12,
+          "Asia": 7,
+          "Europe": 1
+        },
+        "ST15-KL48": {
+          "Europe": 12,
+          "Oceania": 7,
+          "Asia": 1
+        }
+      }
+    }
+  }
+}

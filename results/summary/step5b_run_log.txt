@@ -1,0 +1,176 @@
+=== KP ST15 Step 5b Sensitivity Analyses Started: 2026-12-08T11:34:50Z | THREADS=24 | N_REPS=20 ===
+[Test A] Pruning Reference + 3 prior outliers + 2 Norway basal hyper-recombinants...
+[Test A] Retained tips: 857
+[Test A] Running fast TreeTime dating directly on ML branch lengths (no --aln, ~10s)...
+
+Attempting to parse dates...
+	Using column 'name' as name. This needs match the taxon names in the tree!!
+	Using column 'date' as date.
+
+0.00	-TreeAnc: set-up
+Outside of covariation aware mode TreeTime cannot estimate confidence
+intervals without specified standard deviation of the clock
+rate.Please specify '--clock-std-dev' or rerun with '--covariation'.
+Will proceed without confidence estimation
+
+0.14	TreeTime.reroot: with method or node: least-squares
+
+0.14	TreeTime.reroot: rerooting will ignore covariance and shared ancestry.
+
+0.91	TreeTime.reroot: with method or node: least-squares
+
+0.91	TreeTime.reroot: rerooting will ignore covariance and shared ancestry.
+
+1.56	###TreeTime.run: INITIAL ROUND
+
+32.31	TreeTime.reroot: with method or node: least-squares
+
+32.32	TreeTime.reroot: rerooting will ignore covariance and shared ancestry.
+
+32.97	###TreeTime.run: rerunning timetree after rerooting
+
+63.97	###TreeTime.run: ITERATION 1 out of 2 iterations
+
+63.97	DEPRECATION WARNING. TreeTime.resolve_polytomies: You are resolving
+     	polytomies using the old 'greedy' mode. This is not well suited for large
+     	polytomies. Stochastic resolution will become the default in future
+     	versions. To switch now, rerun with the flag `--stochastic-resolve`. To
+     	keep using the greedy method in the future, run with `--greedy-resolve`
+
+95.04	###TreeTime.run: CONVERGED
+
+95.04	TreeTime: the following tips have been marked as outliers. Their date
+     	constraints were not used. Please remove them from the tree. Their dates
+     	have been reset:
+
+95.04	SAMD00498014, input date: 2019.5, apparent date: 1988.05
+
+95.04	SAMN08399994, input date: 2015.5, apparent date: 2045.19
+
+95.04	SAMN08399999, input date: 2015.5, apparent date: 2045.16
+
+95.04	SAMN08400003, input date: 2015.5, apparent date: 2045.58
+
+95.04	SAMN15355660, input date: 2017.5, apparent date: 2026.74
+
+95.04	SAMN15355773, input date: 2017.5, apparent date: 2026.77
+
+95.04	SAMN15355655, input date: 2017.5, apparent date: 2026.64
+
+95.04	SAMN15355794, input date: 2017.5, apparent date: 2026.64
+
+95.04	SAMN15355723, input date: 2017.5, apparent date: 2027.88
+
+95.04	SAMN15355724, input date: 2017.5, apparent date: 2027.05
+
+95.04	SAMN15355699, input date: 2017.5, apparent date: 2027.45
+
+95.04	SAMN15355707, input date: 2017.5, apparent date: 2027.45
+
+95.04	SAMN15355716, input date: 2017.5, apparent date: 2028.29
+
+95.04	SAMN15355769, input date: 2017.5, apparent date: 2027.45
+
+95.04	SAMN15355656, input date: 2017.5, apparent date: 2027.45
+
+95.04	SAMN15355770, input date: 2017.5, apparent date: 2027.05
+
+95.04	SAMN15355652, input date: 2017.5, apparent date: 2027.90
+
+95.04	SAMN15355712, input date: 2017.5, apparent date: 2028.32
+
+95.04	SAMN15355670, input date: 2017.5, apparent date: 2027.06
+
+95.04	SAMN15355720, input date: 2017.5, apparent date: 2026.63
+
+95.04	SAMN15355728, input date: 2017.5, apparent date: 2027.07
+
+95.04	SAMN15355729, input date: 2017.5, apparent date: 2027.07
+
+95.04	SAMN15355701, input date: 2017.5, apparent date: 2026.24
+
+95.04	SAMN15355793, input date: 2017.5, apparent date: 2027.07
+
+95.04	SAMN15355722, input date: 2017.5, apparent date: 2028.34
+
+95.05	SAMN15355725, input date: 2017.5, apparent date: 2027.08
+
+Inferred sequence evolution model (saved as work/step5b/treetime_no_norway2/sequence_evolution_model.txt):
+Substitution rate (mu): 1.0
+
+Equilibrium frequencies (pi_i):
+  A: 0.2
+  C: 0.2
+  G: 0.2
+  T: 0.2
+  -: 0.2
+
+Symmetrized rates from j->i (W_ij):
+	A	C	G	T	-
+  A	0	1.25	1.25	1.25	1.25
+  C	1.25	0	1.25	1.25	1.25
+  G	1.25	1.25	0	1.25	1.25
+  T	1.25	1.25	1.25	0	1.25
+  -	1.25	1.25	1.25	1.25	0
+
+Actual rates from j->i (Q_ij):
+	A	C	G	T	-
+  A	0	0.25	0.25	0.25	0.25
+  C	0.25	0	0.25	0.25	0.25
+  G	0.25	0.25	0	0.25	0.25
+  T	0.25	0.25	0.25	0	0.25
+  -	0.25	0.25	0.25	0.25	0
+
+
+--- molecular clock model (saved as work/step5b/treetime_no_norway2/molecular_clock.txt):
+
+Root-Tip-Regression:
+ --rate:	9.118e-05
+ --r^2:  	0.09
+
+--- saved tree as 
+	 work/step5b/treetime_no_norway2/timetree.pdf
+
+--- root-to-tip plot saved to  
+	work/step5b/treetime_no_norway2/root_to_tip_regression.pdf
+--- saved divergence times in 
+	 work/step5b/treetime_no_norway2/dates.tsv
+
+--- tree saved in nexus format as  
+	 work/step5b/treetime_no_norway2/timetree.nexus
+
+--- tree saved in auspice json format as  
+	 work/step5b/treetime_no_norway2/auspice_tree.json
+
+--- divergence tree saved in nexus format as  
+	 work/step5b/treetime_no_norway2/divergence_tree.nexus
+
+--- saved detected outliers as work/step5b/treetime_no_norway2/outliers.tsv
+[Test A] Clock rate=9.118e-05 (487.969 SNPs/yr), R^2=0.09, root_year=556.03
+    ST15-KL112        : tMRCA=1986.91 (95% CI: None..None), F1=0.9912
+    ST15-KL19_all     : tMRCA=1987.57 (95% CI: None..None), F1=0.9802
+    ST15-KL19_Clade1  : tMRCA=1989.11 (95% CI: None..None), F1=0.9856
+    ST15-KL19_Clade2  : tMRCA=1989.24 (95% CI: None..None), F1=0.9545
+    ST15-KL10         : tMRCA=1991.9 (95% CI: None..None), F1=1.0
+    ST15-KL28         : tMRCA=1999.87 (95% CI: None..None), F1=0.9787
+    ST15-KL48         : tMRCA=1989.08 (95% CI: None..None), F1=1.0
+
+[Test B] Full dated tree continent counts (n=857): {'Africa': 7, 'Americas': 203, 'Asia': 346, 'Europe': 257, 'Oceania': 44}
+[Test B] Running 40 balanced mugration replicates across 16 workers...
+
+=== Design: equal_3major_n150 (20 reps, n=501 tips) ===
+  Asia export share:     40.0% ± 19.8% (median 36.3%, IQR [23.77, 48.07])
+  Europe export share:   44.9% ± 18.8%
+  Americas export share: 9.1% ± 2.2%
+  Asia->EU vs EU->Asia:  14.1 vs 21.8
+  Clade ancestral votes: {'ST15-KL112': {'Europe': 17, 'Asia': 3}, 'ST15-KL19_all': {'Europe': 12, 'Asia': 8}, 'ST15-KL19_Clade1': {'Europe': 12, 'Asia': 8}, 'ST15-KL19_Clade2': {'Europe': 11, 'Asia': 9}, 'ST15-KL10': {'Asia': 19, 'Europe': 1}, 'ST15-KL28': {'Asia': 17, 'Oceania': 3}, 'ST15-KL48': {'Asia': 12, 'Europe': 8}}
+
+=== Design: equal_4cont_n35 (20 reps, n=147 tips) ===
+  Asia export share:     18.2% ± 13.6% (median 11.9%, IQR [9.24, 26.54])
+  Europe export share:   58.9% ± 22.9%
+  Americas export share: 14.8% ± 17.4%
+  Asia->EU vs EU->Asia:  2.2 vs 10.8
+  Clade ancestral votes: {'ST15-KL112': {'Europe': 17, 'Americas': 2, 'Asia': 1}, 'ST15-KL19_all': {'Europe': 11, 'Asia': 8, 'Americas': 1}, 'ST15-KL19_Clade1': {'Asia': 10, 'Europe': 9, 'Americas': 1}, 'ST15-KL19_Clade2': {'Asia': 7, 'Europe': 3}, 'ST15-KL10': {'Asia': 9, 'Europe': 8, 'Oceania': 2, 'Americas': 1}, 'ST15-KL28': {'Oceania': 12, 'Asia': 7, 'Europe': 1}, 'ST15-KL48': {'Europe': 12, 'Oceania': 7, 'Asia': 1}}
+
+[DONE] Saved results/summary/step5b_treetime_mugration_sensitivity.json
+=== KP ST15 Step 5b Finished: 2026-12-08T11:36:56Z ===
