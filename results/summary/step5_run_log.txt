@@ -1,276 +1,5 @@
-=== KP ST15 Step 5 Comparative Recombination Tract Analysis Started: 2026-12-08T10:50:55Z | THREADS=24 | MAX_PER_ST=8 ===
-IQ-TREE version 3.1.4 for Linux x86 64-bit built Sep 29 2026
-Developed by Bui Quang Minh, Thomas Wong, Nhan Ly-Trong, Huaiyan Ren
-Contributed by Lam-Tung Nguyen, Dominik Schrempf, Chris Bielow,
-Olga Chernomor, Michael Woodhams, Diep Thi Hoang, Heiko Schmidt
-
-Host:    hpc-lkc-bi1 (AVX512, FMA3, 2015 GB RAM)
-Command: /home/cs-ping.li/.conda/envs/kp_gubbins/bin/iqtree -s work/step5/tree/recomb_tract_core90.aln -m GTR+G -B 1000 -T 16 --prefix work/step5/tree/recomb_tract_ml -redo
-Seed:    92491 (Using SPRNG - Scalable Parallel Random Number Generator)
-Time:    Tue Dec  8 18:53:27 2026
-Kernel:  AVX+FMA - 16 threads (160 CPU cores detected)
-
-Reading alignment file work/step5/tree/recomb_tract_core90.aln ... Fasta format detected
-Reading fasta file: done in 0.015362 secs using 92.21% CPU
-Alignment most likely contains DNA/RNA sequences
-Constructing alignment: done in 0.11095 secs using 1465% CPU
-Alignment has 10 sequences with 154073 columns, 75 distinct patterns
-1 parsimony-informative, 1787 singleton sites, 152285 constant sites
-                                 Gap/Ambiguity  Composition  p-value
-Analyzing sequences: done in 6.91414e-06 secs using 86.78% CPU
-   1  REF_ST15_KL19__SAMN16770105        0.00%    passed     36.07%
-   2  ST15_KL19-Clade1__SAMEA3538439     0.35%    passed     55.14%
-   3  ST15_KL19-Clade1__SAMEA29245168    0.00%    passed     35.78%
-   4  ST15_KL19-Clade2__SAMEA2273724     0.00%    passed     36.03%
-   5  ST15_KL19-Clade1__SAMEA4668457     0.00%    passed     35.50%
-   6  ST15_KL19-Clade1__SAMN05960908     0.00%    passed     35.33%
-   7  ST15_KL19-Clade2__SAMN20033589     0.15%    passed     53.33%
-   8  ST15_KL19-Clade2__SAMEA4668435     0.28%    passed     64.20%
-   9  ST15_KL19-Clade2__SAMEA3729822     0.00%    passed     36.03%
-  10  ST15_KL24_REF__SAMN22024781       12.06%    failed      0.00%
-****  TOTAL                              1.28%  1 sequences failed composition chi2 test (p-value<5%; df=3)
-NOTE: minimal branch length is reduced to 0.000000649043 for long alignment
-Checking for duplicate sequences: done in 2.00272e-05 secs using 1388% CPU
-
-Create initial parsimony tree by phylogenetic likelihood library (PLL)... 0.016 seconds
-Generating 1000 samples for ultrafast bootstrap (seed: 92491)...
-
-NOTE: 0 MB RAM (0 GB) is required!
-WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
-Estimate model parameters (epsilon = 0.100)
-1. Initial log-likelihood: -224044.099
-2. Current log-likelihood: -223619.459
-3. Current log-likelihood: -223618.662
-4. Current log-likelihood: -223614.521
-5. Current log-likelihood: -223613.408
-6. Current log-likelihood: -223613.082
-Optimal log-likelihood: -223612.995
-Rate parameters:  A-C: 0.82713  A-G: 3.23110  A-T: 1.30900  C-G: 0.65484  C-T: 3.81312  G-T: 1.00000
-Base frequencies:  A: 0.216  C: 0.271  G: 0.291  T: 0.221
-Gamma shape alpha: 0.162
-Parameters optimization took 6 rounds (0.012 sec)
-Wrote distance file to... 
-Computing ML distances based on estimated model parameters...
-Calculating distance matrix: done in 0.00339222 secs using 445% CPU
-Computing ML distances took 0.003432 sec (of wall-clock time) 0.015666 sec (of CPU time)
-Setting up auxiliary I and S matrices: done in 7.10487e-05 secs using 2660% CPU
-Constructing RapidNJ tree: done in 0.000442028 secs using 178.5% CPU
-Computing RapidNJ tree took 0.000534 sec (of wall-clock time) 0.003047 sec (of CPU time)
-Log-likelihood of RapidNJ tree: -223613.806
---------------------------------------------------------------------
-|             INITIALIZING CANDIDATE TREE SET                      |
---------------------------------------------------------------------
-Generating 98 parsimony trees... 0.032 second
-Computing log-likelihood of 98 initial trees ... 0.020 seconds
-Current best score: -223612.970
-
-Do NNI search on 20 best initial trees
-Estimate model parameters (epsilon = 0.100)
-BETTER TREE FOUND at iteration 1: -223612.883
-Estimate model parameters (epsilon = 0.100)
-BETTER TREE FOUND at iteration 4: -223612.839
-BETTER TREE FOUND at iteration 5: -223612.839
-Iteration 10 / LogL: -223612.938 / Time: 0h:0m:0s
-Iteration 20 / LogL: -223612.889 / Time: 0h:0m:0s
-Finish initializing candidate tree set (17)
-Current best tree score: -223612.839 / CPU time: 0.120
-Number of iterations: 20
---------------------------------------------------------------------
-|               OPTIMIZING CANDIDATE TREE SET                      |
---------------------------------------------------------------------
-BETTER TREE FOUND at iteration 23: -223612.839
-UPDATE BEST LOG-LIKELIHOOD: -223612.839
-Iteration 30 / LogL: -223612.839 / Time: 0h:0m:0s (0h:0m:0s left)
-Iteration 40 / LogL: -223612.839 / Time: 0h:0m:0s (0h:0m:0s left)
-UPDATE BEST LOG-LIKELIHOOD: -223612.839
-Iteration 50 / LogL: -223612.839 / Time: 0h:0m:0s (0h:0m:0s left)
-Log-likelihood cutoff on original alignment: -223627.577
-Iteration 60 / LogL: -223612.839 / Time: 0h:0m:0s (0h:0m:0s left)
-UPDATE BEST LOG-LIKELIHOOD: -223612.839
-Iteration 70 / LogL: -223612.864 / Time: 0h:0m:0s (0h:0m:0s left)
-Iteration 80 / LogL: -223612.864 / Time: 0h:0m:0s (0h:0m:0s left)
-Iteration 90 / LogL: -223612.839 / Time: 0h:0m:0s (0h:0m:0s left)
-Iteration 100 / LogL: -223612.913 / Time: 0h:0m:0s (0h:0m:0s left)
-Log-likelihood cutoff on original alignment: -223627.058
-NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.880
-NOTE: UFBoot does not converge, continue at least 100 more iterations
-UPDATE BEST LOG-LIKELIHOOD: -223612.839
-Iteration 110 / LogL: -223612.842 / Time: 0h:0m:0s (0h:0m:0s left)
-Iteration 120 / LogL: -223612.839 / Time: 0h:0m:0s (0h:0m:0s left)
-Iteration 130 / LogL: -223612.839 / Time: 0h:0m:0s (0h:0m:0s left)
-Iteration 140 / LogL: -223612.839 / Time: 0h:0m:0s (0h:0m:0s left)
-Iteration 150 / LogL: -223612.913 / Time: 0h:0m:0s (0h:0m:0s left)
-Log-likelihood cutoff on original alignment: -223627.409
-Iteration 160 / LogL: -223612.864 / Time: 0h:0m:0s (0h:0m:0s left)
-Iteration 170 / LogL: -223612.839 / Time: 0h:0m:0s (0h:0m:0s left)
-Iteration 180 / LogL: -223612.864 / Time: 0h:0m:0s (0h:0m:0s left)
-Iteration 190 / LogL: -223612.839 / Time: 0h:0m:0s (0h:0m:0s left)
-Iteration 200 / LogL: -223612.839 / Time: 0h:0m:1s (0h:0m:0s left)
-Log-likelihood cutoff on original alignment: -223627.271
-NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.941
-NOTE: UFBoot does not converge, continue at least 100 more iterations
-Iteration 210 / LogL: -223612.864 / Time: 0h:0m:1s (0h:0m:0s left)
-Iteration 220 / LogL: -223612.839 / Time: 0h:0m:1s (0h:0m:0s left)
-Iteration 230 / LogL: -223612.839 / Time: 0h:0m:1s (0h:0m:0s left)
-Iteration 240 / LogL: -223612.842 / Time: 0h:0m:1s (0h:0m:0s left)
-Iteration 250 / LogL: -223612.839 / Time: 0h:0m:1s (0h:0m:0s left)
-Log-likelihood cutoff on original alignment: -223627.271
-Iteration 260 / LogL: -223612.839 / Time: 0h:0m:1s (0h:0m:0s left)
-Iteration 270 / LogL: -223612.842 / Time: 0h:0m:1s (0h:0m:0s left)
-Iteration 280 / LogL: -223612.839 / Time: 0h:0m:1s (0h:0m:0s left)
-Iteration 290 / LogL: -223612.839 / Time: 0h:0m:1s (0h:0m:0s left)
-Iteration 300 / LogL: -223614.433 / Time: 0h:0m:1s (0h:0m:0s left)
-Log-likelihood cutoff on original alignment: -223627.409
-NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.963
-NOTE: UFBoot does not converge, continue at least 100 more iterations
-Iteration 310 / LogL: -223612.839 / Time: 0h:0m:1s (0h:0m:0s left)
-Iteration 320 / LogL: -223613.195 / Time: 0h:0m:1s (0h:0m:0s left)
-Iteration 330 / LogL: -223612.842 / Time: 0h:0m:1s (0h:0m:0s left)
-Iteration 340 / LogL: -223612.839 / Time: 0h:0m:1s (0h:0m:0s left)
-Iteration 350 / LogL: -223612.864 / Time: 0h:0m:1s (0h:0m:0s left)
-Log-likelihood cutoff on original alignment: -223627.409
-Iteration 360 / LogL: -223612.864 / Time: 0h:0m:1s (0h:0m:0s left)
-Iteration 370 / LogL: -223612.839 / Time: 0h:0m:1s (0h:0m:0s left)
-Iteration 380 / LogL: -223612.839 / Time: 0h:0m:1s (0h:0m:0s left)
-Iteration 390 / LogL: -223612.932 / Time: 0h:0m:1s (0h:0m:0s left)
-Iteration 400 / LogL: -223612.839 / Time: 0h:0m:1s (0h:0m:0s left)
-Log-likelihood cutoff on original alignment: -223627.103
-NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.975
-NOTE: UFBoot does not converge, continue at least 100 more iterations
-Iteration 410 / LogL: -223612.839 / Time: 0h:0m:2s (0h:0m:0s left)
-Iteration 420 / LogL: -223612.839 / Time: 0h:0m:2s (0h:0m:0s left)
-Iteration 430 / LogL: -223612.839 / Time: 0h:0m:2s (0h:0m:0s left)
-Iteration 440 / LogL: -223614.437 / Time: 0h:0m:2s (0h:0m:0s left)
-Iteration 450 / LogL: -223612.839 / Time: 0h:0m:2s (0h:0m:0s left)
-Log-likelihood cutoff on original alignment: -223627.409
-Iteration 460 / LogL: -223612.842 / Time: 0h:0m:2s (0h:0m:0s left)
-Iteration 470 / LogL: -223612.839 / Time: 0h:0m:2s (0h:0m:0s left)
-Iteration 480 / LogL: -223612.839 / Time: 0h:0m:2s (0h:0m:0s left)
-Iteration 490 / LogL: -223612.839 / Time: 0h:0m:2s (0h:0m:0s left)
-Iteration 500 / LogL: -223612.864 / Time: 0h:0m:2s (0h:0m:0s left)
-Log-likelihood cutoff on original alignment: -223627.409
-NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.959
-NOTE: UFBoot does not converge, continue at least 100 more iterations
-Iteration 510 / LogL: -223612.839 / Time: 0h:0m:2s (0h:0m:0s left)
-Iteration 520 / LogL: -223612.839 / Time: 0h:0m:2s (0h:0m:0s left)
-Iteration 530 / LogL: -223614.355 / Time: 0h:0m:2s (0h:0m:0s left)
-Iteration 540 / LogL: -223612.839 / Time: 0h:0m:2s (0h:0m:0s left)
-Iteration 550 / LogL: -223614.355 / Time: 0h:0m:2s (0h:0m:0s left)
-Log-likelihood cutoff on original alignment: -223627.303
-Iteration 560 / LogL: -223612.839 / Time: 0h:0m:2s (0h:0m:0s left)
-Iteration 570 / LogL: -223612.839 / Time: 0h:0m:2s (0h:0m:0s left)
-Iteration 580 / LogL: -223612.864 / Time: 0h:0m:2s (0h:0m:0s left)
-Iteration 590 / LogL: -223613.056 / Time: 0h:0m:3s (0h:0m:0s left)
-Iteration 600 / LogL: -223612.839 / Time: 0h:0m:3s (0h:0m:0s left)
-Log-likelihood cutoff on original alignment: -223627.409
-NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.941
-NOTE: UFBoot does not converge, continue at least 100 more iterations
-Iteration 610 / LogL: -223612.839 / Time: 0h:0m:3s (0h:0m:0s left)
-Iteration 620 / LogL: -223612.839 / Time: 0h:0m:3s (0h:0m:0s left)
-Iteration 630 / LogL: -223612.842 / Time: 0h:0m:3s (0h:0m:0s left)
-Iteration 640 / LogL: -223612.842 / Time: 0h:0m:3s (0h:0m:0s left)
-Iteration 650 / LogL: -223613.036 / Time: 0h:0m:3s (0h:0m:0s left)
-Log-likelihood cutoff on original alignment: -223627.291
-Iteration 660 / LogL: -223612.864 / Time: 0h:0m:3s (0h:0m:0s left)
-Iteration 670 / LogL: -223614.351 / Time: 0h:0m:3s (0h:0m:0s left)
-Iteration 680 / LogL: -223612.839 / Time: 0h:0m:3s (0h:0m:0s left)
-Iteration 690 / LogL: -223612.864 / Time: 0h:0m:3s (0h:0m:0s left)
-Iteration 700 / LogL: -223612.839 / Time: 0h:0m:3s (0h:0m:0s left)
-Log-likelihood cutoff on original alignment: -223627.291
-NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.951
-NOTE: UFBoot does not converge, continue at least 100 more iterations
-Iteration 710 / LogL: -223612.839 / Time: 0h:0m:3s (0h:0m:0s left)
-Iteration 720 / LogL: -223612.839 / Time: 0h:0m:3s (0h:0m:0s left)
-Iteration 730 / LogL: -223612.864 / Time: 0h:0m:3s (0h:0m:0s left)
-Iteration 740 / LogL: -223612.839 / Time: 0h:0m:3s (0h:0m:0s left)
-Iteration 750 / LogL: -223612.839 / Time: 0h:0m:3s (0h:0m:0s left)
-Log-likelihood cutoff on original alignment: -223627.231
-Iteration 760 / LogL: -223612.839 / Time: 0h:0m:4s (0h:0m:0s left)
-Iteration 770 / LogL: -223614.356 / Time: 0h:0m:4s (0h:0m:0s left)
-Iteration 780 / LogL: -223612.839 / Time: 0h:0m:4s (0h:0m:0s left)
-Iteration 790 / LogL: -223612.864 / Time: 0h:0m:4s (0h:0m:0s left)
-Iteration 800 / LogL: -223612.839 / Time: 0h:0m:4s (0h:0m:0s left)
-Log-likelihood cutoff on original alignment: -223627.231
-NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.956
-NOTE: UFBoot does not converge, continue at least 100 more iterations
-Iteration 810 / LogL: -223612.839 / Time: 0h:0m:4s (0h:0m:0s left)
-Iteration 820 / LogL: -223612.864 / Time: 0h:0m:4s (0h:0m:0s left)
-Iteration 830 / LogL: -223612.839 / Time: 0h:0m:4s (0h:0m:0s left)
-Iteration 840 / LogL: -223614.462 / Time: 0h:0m:4s (0h:0m:0s left)
-Iteration 850 / LogL: -223612.839 / Time: 0h:0m:4s (0h:0m:0s left)
-Log-likelihood cutoff on original alignment: -223627.231
-Iteration 860 / LogL: -223612.839 / Time: 0h:0m:4s (0h:0m:0s left)
-Iteration 870 / LogL: -223612.839 / Time: 0h:0m:4s (0h:0m:0s left)
-Iteration 880 / LogL: -223612.864 / Time: 0h:0m:4s (0h:0m:0s left)
-Iteration 890 / LogL: -223612.839 / Time: 0h:0m:4s (0h:0m:0s left)
-Iteration 900 / LogL: -223612.948 / Time: 0h:0m:4s (0h:0m:0s left)
-Log-likelihood cutoff on original alignment: -223627.653
-NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.915
-NOTE: UFBoot does not converge, continue at least 100 more iterations
-Iteration 910 / LogL: -223612.842 / Time: 0h:0m:4s (0h:0m:0s left)
-Iteration 920 / LogL: -223612.839 / Time: 0h:0m:4s (0h:0m:0s left)
-Iteration 930 / LogL: -223612.839 / Time: 0h:0m:5s (0h:0m:0s left)
-Iteration 940 / LogL: -223613.227 / Time: 0h:0m:5s (0h:0m:0s left)
-Iteration 950 / LogL: -223612.839 / Time: 0h:0m:5s (0h:0m:0s left)
-Log-likelihood cutoff on original alignment: -223627.653
-Iteration 960 / LogL: -223612.864 / Time: 0h:0m:5s (0h:0m:0s left)
-Iteration 970 / LogL: -223614.354 / Time: 0h:0m:5s (0h:0m:0s left)
-Iteration 980 / LogL: -223612.864 / Time: 0h:0m:5s (0h:0m:0s left)
-Iteration 990 / LogL: -223612.839 / Time: 0h:0m:5s (0h:0m:0s left)
-Iteration 1000 / LogL: -223612.839 / Time: 0h:0m:5s (0h:0m:0s left)
-Log-likelihood cutoff on original alignment: -223627.653
-NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.971
-NOTE: UFBoot does not converge, continue at least 100 more iterations
-WARNING: bootstrap analysis did not converge. You should rerun with higher number of iterations (-nm option)
-TREE SEARCH COMPLETED AFTER 1001 ITERATIONS / Time: 0h:0m:5s
-
---------------------------------------------------------------------
-|                    FINALIZING TREE SEARCH                        |
---------------------------------------------------------------------
-Performs final model parameters optimization
-Estimate model parameters (epsilon = 0.010)
-1. Initial log-likelihood: -223612.839
-2. Current log-likelihood: -223612.804
-3. Current log-likelihood: -223612.761
-4. Current log-likelihood: -223612.722
-Optimal log-likelihood: -223612.714
-Rate parameters:  A-C: 0.84363  A-G: 3.36976  A-T: 1.36351  C-G: 0.70041  C-T: 3.98399  G-T: 1.00000
-Base frequencies:  A: 0.216  C: 0.271  G: 0.291  T: 0.221
-Gamma shape alpha: 0.020
-Parameters optimization took 4 rounds (0.005 sec)
-BEST SCORE FOUND : -223612.714
-Creating bootstrap support values...
-Split supports printed to NEXUS file work/step5/tree/recomb_tract_ml.splits.nex
-Total tree length: 0.014
-
-Total number of iterations: 1001
-CPU time used for tree search: 84.618 sec (0h:1m:24s)
-Wall-clock time used for tree search: 5.378 sec (0h:0m:5s)
-Total CPU time used: 87.249 sec (0h:1m:27s)
-Total wall-clock time used: 5.556 sec (0h:0m:5s)
-
-Computing bootstrap consensus tree...
-Reading input file work/step5/tree/recomb_tract_ml.splits.nex...
-10 taxa and 121 splits.
-Consensus tree written to work/step5/tree/recomb_tract_ml.contree
-Reading input trees file work/step5/tree/recomb_tract_ml.contree
-Log-likelihood of consensus tree: -223613.523
-
-Analysis results written to: 
-  IQ-TREE report:                work/step5/tree/recomb_tract_ml.iqtree
-  Maximum-likelihood tree:       work/step5/tree/recomb_tract_ml.treefile
-  Likelihood distances:          work/step5/tree/recomb_tract_ml.mldist
-
-Ultrafast bootstrap approximation results written to:
-  Split support values:          work/step5/tree/recomb_tract_ml.splits.nex
-  Consensus tree:                work/step5/tree/recomb_tract_ml.contree
-  Screen log file:               work/step5/tree/recomb_tract_ml.log
-
-Date and Time: Tue Dec  8 18:53:32 2026
-[Stage 1] Querying Pathogenwatch API for K. pneumoniae (573) KL19 + OL2α.2...
-  Page 1: fetched 500 (cumulative 500/1285)
-  Page 2: fetched 500 (cumulative 1000/1285)
-  Page 3: fetched 285 (cumulative 1285/1285)
+=== KP ST15 Step 5 Comparative Recombination Tract Analysis Started: 2026-12-08T11:08:04Z | THREADS=24 | MAX_PER_ST=8 ===
+[Stage 1] Loaded cached Pathogenwatch census: 1285 raw records (2026-12-08T10:50:55Z)
 [Stage 1] Raw=1285 -> Dedup=865 | Non-ST15 assigned STs=33
     ST      15: n= 445 (BioSample= 445) | 2004-2025 | CN:215;ES:26;JP:20;PT:18;US:12;BD:10
     ST      29: n= 234 (BioSample= 234) | 2004-2025 | US:37;JP:21;PK:15;IN:13;MW:12;CN:9
@@ -287,41 +16,279 @@ Date and Time: Tue Dec  8 18:53:32 2026
     ST      11: n=   4 (BioSample=   4) | 2019-2019 | CL:2;CN:1
     ST    1271: n=   4 (BioSample=   4) | - | VE:1
     ST     659: n=   3 (BioSample=   3) | 2014-2019 | NL:1;GB:1;US:1
-[Stage 1] Querying NCBI Datasets v2 API for 396 candidate BioSamples...
-  [WARN] POST https://api.ncbi.nlm.nih.gov/datasets/v2/genome/biosample/dataset_report failed (HTTP Error 404: Not Found), retrying in 1.0s...
-  [WARN] POST https://api.ncbi.nlm.nih.gov/datasets/v2/genome/biosample/dataset_report failed (HTTP Error 404: Not Found), retrying in 2.0s...
-  [WARN] POST https://api.ncbi.nlm.nih.gov/datasets/v2/genome/biosample/dataset_report failed (HTTP Error 404: Not Found), retrying in 4.0s...
-  [WARN] POST https://api.ncbi.nlm.nih.gov/datasets/v2/genome/biosample/dataset_report failed (HTTP Error 404: Not Found), retrying in 8.0s...
-  [WARN] POST https://api.ncbi.nlm.nih.gov/datasets/v2/genome/biosample/dataset_report failed (HTTP Error 404: Not Found), retrying in 16.0s...
-  [WARN] NCBI batch 0 failed: HTTP Error 404: Not Found
-  [WARN] POST https://api.ncbi.nlm.nih.gov/datasets/v2/genome/biosample/dataset_report failed (HTTP Error 404: Not Found), retrying in 1.0s...
-  [WARN] POST https://api.ncbi.nlm.nih.gov/datasets/v2/genome/biosample/dataset_report failed (HTTP Error 404: Not Found), retrying in 2.0s...
-  [WARN] POST https://api.ncbi.nlm.nih.gov/datasets/v2/genome/biosample/dataset_report failed (HTTP Error 404: Not Found), retrying in 4.0s...
-  [WARN] POST https://api.ncbi.nlm.nih.gov/datasets/v2/genome/biosample/dataset_report failed (HTTP Error 404: Not Found), retrying in 8.0s...
-  [WARN] POST https://api.ncbi.nlm.nih.gov/datasets/v2/genome/biosample/dataset_report failed (HTTP Error 404: Not Found), retrying in 16.0s...
-  [WARN] NCBI batch 100 failed: HTTP Error 404: Not Found
-  [WARN] POST https://api.ncbi.nlm.nih.gov/datasets/v2/genome/biosample/dataset_report failed (HTTP Error 404: Not Found), retrying in 1.0s...
-  [WARN] POST https://api.ncbi.nlm.nih.gov/datasets/v2/genome/biosample/dataset_report failed (HTTP Error 404: Not Found), retrying in 2.0s...
-  [WARN] POST https://api.ncbi.nlm.nih.gov/datasets/v2/genome/biosample/dataset_report failed (HTTP Error 404: Not Found), retrying in 4.0s...
-  [WARN] POST https://api.ncbi.nlm.nih.gov/datasets/v2/genome/biosample/dataset_report failed (HTTP Error 404: Not Found), retrying in 8.0s...
-  [WARN] POST https://api.ncbi.nlm.nih.gov/datasets/v2/genome/biosample/dataset_report failed (HTTP Error 404: Not Found), retrying in 16.0s...
-  [WARN] NCBI batch 200 failed: HTTP Error 404: Not Found
-  [WARN] POST https://api.ncbi.nlm.nih.gov/datasets/v2/genome/biosample/dataset_report failed (HTTP Error 404: Not Found), retrying in 1.0s...
-  [WARN] POST https://api.ncbi.nlm.nih.gov/datasets/v2/genome/biosample/dataset_report failed (HTTP Error 404: Not Found), retrying in 2.0s...
-  [WARN] POST https://api.ncbi.nlm.nih.gov/datasets/v2/genome/biosample/dataset_report failed (HTTP Error 404: Not Found), retrying in 4.0s...
-  [WARN] POST https://api.ncbi.nlm.nih.gov/datasets/v2/genome/biosample/dataset_report failed (HTTP Error 404: Not Found), retrying in 8.0s...
-  [WARN] POST https://api.ncbi.nlm.nih.gov/datasets/v2/genome/biosample/dataset_report failed (HTTP Error 404: Not Found), retrying in 16.0s...
-  [WARN] NCBI batch 300 failed: HTTP Error 404: Not Found
-[Stage 1] Selected 9 total genomes (0 non-ST15 candidates across 0 STs + controls)
-[Stage 2] Available genomes ready for analysis: 9/9
+[Stage 1] Querying NCBI Datasets v2 GET API for 165 candidate BioSamples (batch=40)...
+[Stage 1] NCBI assemblies mapped: 231/396 BioSamples
+[Stage 1] Selected 95 total genomes (86 non-ST15 candidates across 14 STs + controls)
+[Stage 2] Available genomes ready for analysis: 95/95
+[Stage 2] Running parallel Kleborate v3 on 86 candidates (15 chunks x 16 workers)...
+[Stage 2] Parallel Kleborate v3 finished: 86 verified rows
 [Stage 3] Exact recombinant tract on SAMN16770105 chr (5,382,058 bp): 1,659,001..1,866,000 (207.0 kb) | 2208/3098 SNPs (71.3%)
-[Stage 3] Running parallel MUMmer4 analysis on 9 genomes using 24 workers...
-[Stage 4] Building recombinant-tract consensus alignment across 10 sequences (207,000 bp)...
-[Stage 4] Core90 tract alignment: 10 taxa x 154,073 sites (1,788 polymorphic)
+[Stage 3] Running parallel MUMmer4 analysis on 95 genomes using 24 workers...
+[Stage 4] Building recombinant-tract consensus alignment across 96 sequences (207,000 bp)...
+[Stage 4] Core90 tract alignment: 96 taxa x 156,931 sites (4,783 polymorphic)
+IQ-TREE version 3.1.4 for Linux x86 64-bit built Sep 29 2026
+Developed by Bui Quang Minh, Thomas Wong, Nhan Ly-Trong, Huaiyan Ren
+Contributed by Lam-Tung Nguyen, Dominik Schrempf, Chris Bielow,
+Olga Chernomor, Michael Woodhams, Diep Thi Hoang, Heiko Schmidt
+
+Host:    hpc-lkc-bi1 (AVX512, FMA3, 2015 GB RAM)
+Command: /home/cs-ping.li/.conda/envs/kp_gubbins/bin/iqtree -s work/step5/tree/recomb_tract_core90.aln -m GTR+G -B 1000 -T 16 --prefix work/step5/tree/recomb_tract_ml -redo
+Seed:    885412 (Using SPRNG - Scalable Parallel Random Number Generator)
+Time:    Tue Dec  8 19:11:50 2026
+Kernel:  AVX+FMA - 16 threads (160 CPU cores detected)
+
+Reading alignment file work/step5/tree/recomb_tract_core90.aln ... Fasta format detected
+Reading fasta file: done in 0.143219 secs using 94.76% CPU
+Alignment most likely contains DNA/RNA sequences
+Constructing alignment: done in 0.170009 secs using 1493% CPU
+Alignment has 96 sequences with 156931 columns, 2623 distinct patterns
+3617 parsimony-informative, 1166 singleton sites, 152148 constant sites
+                                 Gap/Ambiguity  Composition  p-value
+Analyzing sequences: done in 4.69685e-05 secs using 166.1% CPU
+   1  REF_ST15_KL19__SAMN16770105        0.00%    passed     88.57%
+   2  ST2237__SAMN19015837               8.51%    failed      0.00%
+   3  ST15_KL19-Clade1__SAMEA3538439     0.34%    passed     97.16%
+   4  ST15_KL19-Clade1__SAMEA29245168    0.64%    passed     86.73%
+   5  ST15_KL19-Clade2__SAMEA2273724     0.00%    passed     88.58%
+   6  ST15_KL19-Clade1__SAMEA4668457     0.20%    passed     98.68%
+   7  ST2237__SAMN49664586               0.00%    passed     88.16%
+   8  ST2237__SAMN49664585               0.00%    passed     88.16%
+   9  ST2237__SAMN49664584               0.00%    passed     88.16%
+  10  ST2237__SAMN49664587               0.00%    passed     88.16%
+  11  ST2237__SAMN49664583               0.00%    passed     88.16%
+  12  ST15_KL19-Clade1__SAMN05960908     0.07%    passed     87.40%
+  13  ST15_KL19-Clade2__SAMN20033589     1.49%    passed     10.14%
+  14  ST2237__SAMN19073635               0.00%    passed     88.53%
+  15  ST15_KL19-Clade2__SAMEA4668435     0.51%    passed     99.92%
+  16  ST1161__SAMN29188336               0.00%    passed     88.22%
+  17  ST1161__SAMN29188326               0.00%    passed     88.22%
+  18  ST1161__SAMN04014948               0.00%    passed     88.27%
+  19  ST967__SAMEA7077359                0.00%    passed     87.46%
+  20  ST967__SAMN31098445                0.00%    passed     87.46%
+  21  ST967__SAMEA5232561                8.19%    failed      0.00%
+  22  ST2237__SAMN46829746               0.00%    passed     88.02%
+  23  ST1161__SAMN21590774               0.00%    passed     87.67%
+  24  ST967__SAMN19016007                0.00%    passed     87.26%
+  25  ST967__SAMN12732059                0.00%    passed     87.39%
+  26  ST967__SAMN53415862                0.00%    passed     87.35%
+  27  ST29__SAMN42353899                 0.00%    passed     89.61%
+  28  ST967__SAMN20834159                0.00%    passed     87.46%
+  29  ST967__SAMN20834158                0.00%    passed     87.46%
+  30  ST11__SAMN46529601                 2.92%    failed      0.48%
+  31  ST11__SAMN46529595                 2.92%    failed      0.48%
+  32  ST16__SAMEA4532093                 0.00%    passed     84.38%
+  33  ST16__SAMEA4532117                 0.00%    passed     84.38%
+  34  ST16__SAMEA4532091                 0.00%    passed     84.98%
+  35  ST16__SAMEA4532187                 0.35%    passed     95.75%
+  36  ST29__SAMEA2073507                 0.00%    passed     89.71%
+  37  ST29__SAMN48599353                 0.00%    passed     89.93%
+  38  ST29__SAMEA3727598                 0.00%    passed     88.84%
+  39  ST1161__SAMEA120090855             0.00%    passed     88.43%
+  40  ST1161__SAMEA120090859             0.00%    passed     88.43%
+  41  ST1161__SAMEA120090864             0.00%    passed     88.43%
+  42  ST1161__SAMEA120090843             0.00%    passed     87.85%
+  43  ST29__SAMN28174060                 0.00%    passed     89.35%
+  44  ST29__SAMEA3531827                 0.00%    passed     88.96%
+  45  ST29__SAMN29188349                 0.00%    passed     89.07%
+  46  ST29__SAMN04357435                 0.00%    passed     89.14%
+  47  ST16__SAMEA4532090                 0.00%    passed     84.38%
+  48  ST859__SAMN25166420                0.00%    passed     78.87%
+  49  ST859__SAMN25166421                0.00%    passed     79.04%
+  50  ST859__SAMN25166419                0.00%    passed     78.87%
+  51  ST859__SAMN25166423                0.00%    passed     79.04%
+  52  ST859__SAMN44516003                0.00%    passed     79.40%
+  53  ST340__SAMN29188277                0.00%    passed     87.81%
+  54  ST340__SAMN08358844                1.23%    passed     41.36%
+  55  ST340__SAMN08358882                2.04%    failed      0.46%
+  56  ST340__SAMN08359331                2.11%    failed      1.22%
+  57  ST15_KL19-Clade2__SAMEA3729822     0.00%    passed     88.55%
+  58  ST1__SAMEA3673003                  0.06%    passed     79.47%
+  59  ST1__SAMEA4532089                  0.06%    passed     79.34%
+  60  ST1__SAMN49815534                  0.00%    passed     78.51%
+  61  ST1__SAMEA112746551                0.00%    passed     78.51%
+  62  ST1__SAMN24297395                  0.00%    passed     79.00%
+  63  ST1__SAMN48677919                  0.35%    passed     63.98%
+  64  ST1__SAMN07682665                  0.00%    passed     78.06%
+  65  ST1__SAMEA111504742                0.40%    passed     98.38%
+  66  ST340__SAMN07312489                0.00%    passed     87.58%
+  67  ST340__SAMN07312490                0.00%    passed     87.58%
+  68  ST340__SAMN24018790                0.00%    passed     87.62%
+  69  ST340__SAMN18872746                0.35%    passed     98.88%
+  70  ST11__SAMN22136685                 0.06%    passed     84.13%
+  71  ST1440__SAMN56512604               0.00%    passed     84.72%
+  72  ST1440__SAMN06438714               0.09%    passed     83.58%
+  73  ST1440__SAMEA117985985             0.06%    passed     85.07%
+  74  ST1271__SAMEA120090887             0.00%    passed     79.88%
+  75  ST1440__SAMN38765467               0.00%    passed     84.55%
+  76  ST1440__SAMN06437960               0.24%    passed     79.84%
+  77  ST1440__SAMN17016749               0.00%    passed     84.37%
+  78  ST1440__SAMN18874712               0.00%    passed     84.19%
+  79  ST1440__SAMN06437962               0.54%    passed     98.19%
+  80  ST17__SAMN26764932                 0.11%    passed     80.18%
+  81  ST17__SAMN07450607                 0.16%    passed     79.23%
+  82  ST17__SAMN32778091                 0.11%    passed     79.93%
+  83  ST17__SAMEA115720038               0.11%    passed     80.90%
+  84  ST659__SAMN24020512                0.22%    passed     82.15%
+  85  ST659__SAMN26101459                0.03%    passed     79.37%
+  86  ST13__SAMN25041876                 4.56%    failed      0.00%
+  87  ST13__SAMN50093821                 0.01%    passed     74.63%
+  88  ST13__SAMN07525447                 0.43%    passed     94.99%
+  89  ST13__SAMEA117982238               0.01%    passed     74.12%
+  90  ST13__SAMN43800977                 0.01%    passed     74.12%
+  91  ST13__SAMEA120565873               0.01%    passed     73.36%
+  92  ST17__SAMN36700978                 0.00%    passed     80.98%
+  93  ST17__SAMN36700975                 0.00%    passed     80.98%
+  94  ST17__SAMN36700968                 0.00%    passed     80.98%
+  95  ST17__SAMN36700970                 0.00%    passed     80.68%
+  96  ST15_KL24_REF__SAMN22024781       13.74%    failed      0.00%
+****  TOTAL                              0.55%  8 sequences failed composition chi2 test (p-value<5%; df=3)
+NOTE: minimal branch length is reduced to 0.000000637223 for long alignment
+NOTE: ST2237__SAMN49664585 is identical to ST2237__SAMN49664586 but kept for subsequent analysis
+NOTE: ST1161__SAMN29188326 is identical to ST1161__SAMN29188336 but kept for subsequent analysis
+NOTE: ST967__SAMN31098445 is identical to ST967__SAMEA7077359 but kept for subsequent analysis
+NOTE: ST11__SAMN46529595 is identical to ST11__SAMN46529601 but kept for subsequent analysis
+NOTE: ST16__SAMEA4532117 is identical to ST16__SAMEA4532093 but kept for subsequent analysis
+NOTE: ST1161__SAMEA120090859 is identical to ST1161__SAMEA120090855 but kept for subsequent analysis
+NOTE: ST859__SAMN25166419 is identical to ST859__SAMN25166420 but kept for subsequent analysis
+NOTE: ST859__SAMN25166423 is identical to ST859__SAMN25166421 but kept for subsequent analysis
+NOTE: ST340__SAMN07312490 is identical to ST340__SAMN07312489 but kept for subsequent analysis
+NOTE: ST13__SAMN43800977 is identical to ST13__SAMEA117982238 but kept for subsequent analysis
+NOTE: ST17__SAMN36700975 is identical to ST17__SAMN36700978 but kept for subsequent analysis
+Checking for duplicate sequences: done in 0.00103712 secs using 1525% CPU
+Identifying sites to remove: done in 0.0678918 secs using 1564% CPU
+NOTE: 8 identical sequences (see below) will be ignored for subsequent analysis
+NOTE: ST2237__SAMN49664584 (identical to ST2237__SAMN49664586) is ignored but added at the end
+NOTE: ST2237__SAMN49664587 (identical to ST2237__SAMN49664586) is ignored but added at the end
+NOTE: ST2237__SAMN49664583 (identical to ST2237__SAMN49664586) is ignored but added at the end
+NOTE: ST967__SAMN20834159 (identical to ST967__SAMEA7077359) is ignored but added at the end
+NOTE: ST967__SAMN20834158 (identical to ST967__SAMEA7077359) is ignored but added at the end
+NOTE: ST16__SAMEA4532090 (identical to ST16__SAMEA4532093) is ignored but added at the end
+NOTE: ST1161__SAMEA120090864 (identical to ST1161__SAMEA120090855) is ignored but added at the end
+NOTE: ST17__SAMN36700968 (identical to ST17__SAMN36700978) is ignored but added at the end
+Alignment was printed to work/step5/tree/recomb_tract_ml.uniqueseq.phy
+
+For your convenience alignment with unique sequences printed to work/step5/tree/recomb_tract_ml.uniqueseq.phy
+
+Create initial parsimony tree by phylogenetic likelihood library (PLL)... 0.033 seconds
+Generating 1000 samples for ultrafast bootstrap (seed: 885412)...
+
+NOTE: 40 MB RAM (0 GB) is required!
+Estimate model parameters (epsilon = 0.100)
+1. Initial log-likelihood: -281092.991
+2. Current log-likelihood: -276247.432
+3. Current log-likelihood: -276230.625
+4. Current log-likelihood: -276230.474
+Optimal log-likelihood: -276230.412
+Rate parameters:  A-C: 0.99198  A-G: 4.34339  A-T: 1.02064  C-G: 1.00840  C-T: 4.92307  G-T: 1.00000
+Base frequencies:  A: 0.219  C: 0.268  G: 0.288  T: 0.225
+Gamma shape alpha: 0.020
+Parameters optimization took 4 rounds (0.168 sec)
+Wrote distance file to... 
+Computing ML distances based on estimated model parameters...
+Calculating distance matrix: done in 0.00395393 secs using 1591% CPU
+Computing ML distances took 0.004097 sec (of wall-clock time) 0.064437 sec (of CPU time)
+Setting up auxiliary I and S matrices: done in 0.000115871 secs using 2090% CPU
+Constructing RapidNJ tree: done in 0.00592399 secs using 1448% CPU
+Computing RapidNJ tree took 0.006064 sec (of wall-clock time) 0.088600 sec (of CPU time)
+Log-likelihood of RapidNJ tree: -276622.948
+--------------------------------------------------------------------
+|             INITIALIZING CANDIDATE TREE SET                      |
+--------------------------------------------------------------------
+Generating 98 parsimony trees... 2.835 second
+Computing log-likelihood of 98 initial trees ... 0.616 seconds
+Current best score: -276228.854
+
+Do NNI search on 20 best initial trees
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 1: -276202.585
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 2: -276201.981
+Iteration 10 / LogL: -276202.233 / Time: 0h:0m:5s
+Iteration 20 / LogL: -276202.140 / Time: 0h:0m:6s
+Finish initializing candidate tree set (20)
+Current best tree score: -276201.981 / CPU time: 6.067
+Number of iterations: 20
+--------------------------------------------------------------------
+|               OPTIMIZING CANDIDATE TREE SET                      |
+--------------------------------------------------------------------
+Iteration 30 / LogL: -277819.252 / Time: 0h:0m:8s (0h:0m:21s left)
+Iteration 40 / LogL: -276204.578 / Time: 0h:0m:10s (0h:0m:16s left)
+Iteration 50 / LogL: -276205.199 / Time: 0h:0m:12s (0h:0m:13s left)
+Log-likelihood cutoff on original alignment: -276297.486
+Iteration 60 / LogL: -276202.894 / Time: 0h:0m:15s (0h:0m:10s left)
+Iteration 70 / LogL: -276203.846 / Time: 0h:0m:17s (0h:0m:8s left)
+Iteration 80 / LogL: -276215.027 / Time: 0h:0m:19s (0h:0m:5s left)
+Iteration 90 / LogL: -276205.198 / Time: 0h:0m:21s (0h:0m:2s left)
+Iteration 100 / LogL: -276204.311 / Time: 0h:0m:24s (0h:0m:0s left)
+Log-likelihood cutoff on original alignment: -276297.691
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.993
+TREE SEARCH COMPLETED AFTER 103 ITERATIONS / Time: 0h:0m:24s
+
+--------------------------------------------------------------------
+|                    FINALIZING TREE SEARCH                        |
+--------------------------------------------------------------------
+Performs final model parameters optimization
+Estimate model parameters (epsilon = 0.010)
+1. Initial log-likelihood: -276201.981
+2. Current log-likelihood: -276201.902
+3. Current log-likelihood: -276201.868
+4. Current log-likelihood: -276201.806
+5. Current log-likelihood: -276201.782
+6. Current log-likelihood: -276201.734
+7. Current log-likelihood: -276201.717
+8. Current log-likelihood: -276201.681
+9. Current log-likelihood: -276201.670
+10. Current log-likelihood: -276201.641
+Optimal log-likelihood: -276201.632
+Rate parameters:  A-C: 1.02383  A-G: 4.48655  A-T: 1.04027  C-G: 1.04584  C-T: 5.08319  G-T: 1.00000
+Base frequencies:  A: 0.219  C: 0.268  G: 0.288  T: 0.225
+Gamma shape alpha: 0.020
+Parameters optimization took 10 rounds (0.308 sec)
+BEST SCORE FOUND : -276201.632
+Creating bootstrap support values...
+Split supports printed to NEXUS file work/step5/tree/recomb_tract_ml.splits.nex
+Total tree length: 0.058
+
+Total number of iterations: 103
+CPU time used for tree search: 350.071 sec (0h:5m:50s)
+Wall-clock time used for tree search: 24.453 sec (0h:0m:24s)
+Total CPU time used: 364.745 sec (0h:6m:4s)
+Total wall-clock time used: 25.451 sec (0h:0m:25s)
+
+Computing bootstrap consensus tree...
+Reading input file work/step5/tree/recomb_tract_ml.splits.nex...
+88 taxa and 580 splits.
+Consensus tree written to work/step5/tree/recomb_tract_ml.contree
+Reading input trees file work/step5/tree/recomb_tract_ml.contree
+Log-likelihood of consensus tree: -276208.817
+
+Analysis results written to: 
+  IQ-TREE report:                work/step5/tree/recomb_tract_ml.iqtree
+  Maximum-likelihood tree:       work/step5/tree/recomb_tract_ml.treefile
+  Likelihood distances:          work/step5/tree/recomb_tract_ml.mldist
+
+Ultrafast bootstrap approximation results written to:
+  Split support values:          work/step5/tree/recomb_tract_ml.splits.nex
+  Consensus tree:                work/step5/tree/recomb_tract_ml.contree
+  Screen log file:               work/step5/tree/recomb_tract_ml.log
+
+Date and Time: Tue Dec  8 19:12:17 2026
 [Stage 4] Wrote ML phylogeny -> results/summary/step5_recomb_tract_ml.nwk
 
 === Step 5 Top Non-CG15 Candidate Ranking (Full Recombinant Tract) ===
+  [EXT      ] ST1161           (n= 8) | tract= 75.9% cov,   12 SNPs ( 0.08/kb, 99.860%) | up=0.11 dn=0.02 | outL=  4.8 outR=  0.0 | bg=99.32% (6.4/kb)
+  [EXT      ] ST967            (n= 8) | tract= 75.9% cov,   13 SNPs ( 0.08/kb, 99.870%) | up=0.13 dn=0.00 | outL=  5.0 outR=  0.0 | bg=99.28% (6.8/kb)
+  [EXT      ] ST29             (n= 8) | tract= 75.9% cov,   30 SNPs ( 0.19/kb, 99.860%) | up=0.23 dn=0.11 | outL=  4.8 outR=  0.0 | bg=99.31% (6.5/kb)
+  [EXT      ] ST11             (n= 3) | tract= 74.2% cov,  244 SNPs ( 1.59/kb, 99.741%) | up=0.07 dn=4.33 | outL=  4.8 outR=  7.7 | bg=99.28% (6.8/kb)
+  [EXT      ] ST16             (n= 5) | tract= 76.5% cov,  302 SNPs ( 1.91/kb, 99.820%) | up=2.91 dn=0.02 | outL=  4.9 outR=  3.9 | bg=99.30% (6.5/kb)
+  [EXT      ] ST859            (n= 5) | tract= 99.4% cov,  637 SNPs ( 3.10/kb, 99.703%) | up=6.16 dn=0.00 | outL=  5.0 outR=  0.0 | bg=99.41% (5.6/kb)
+  [EXT      ] ST340            (n= 8) | tract= 76.4% cov,  578 SNPs ( 3.65/kb, 99.587%) | up=5.57 dn=0.04 | outL=  5.2 outR=  3.9 | bg=99.26% (7.0/kb)
+  [EXT      ] ST1              (n= 8) | tract= 76.4% cov,  947 SNPs ( 5.99/kb, 99.398%) | up=5.00 dn=7.85 | outL=  4.7 outR=  0.0 | bg=99.30% (6.6/kb)
+  [EXT      ] ST1440           (n= 8) | tract= 83.5% cov, 1371 SNPs ( 7.93/kb, 99.182%) | up=7.51 dn=8.56 | outL=  5.4 outR=  8.4 | bg=99.29% (6.6/kb)
+  [EXT      ] ST1271           (n= 1) | tract= 76.4% cov, 1299 SNPs ( 8.21/kb, 99.187%) | up=9.77 dn=5.28 | outL=  4.8 outR=  0.0 | bg=99.32% (6.4/kb)
+  [EXT      ] ST17             (n= 8) | tract= 75.7% cov, 1362 SNPs ( 8.69/kb, 99.104%) | up=7.73 dn=10.53 | outL=  5.1 outR=  0.0 | bg=99.29% (6.6/kb)
+  [EXT      ] ST659            (n= 2) | tract= 75.7% cov, 1393 SNPs ( 8.90/kb, 99.114%) | up=8.71 dn=9.25 | outL=  5.0 outR=  0.0 | bg=99.29% (6.6/kb)
+  [EXT      ] ST13             (n= 6) | tract= 72.9% cov, 1357 SNPs ( 8.99/kb, 99.050%) | up=8.18 dn=10.63 | outL=  5.3 outR=  0.0 | bg=99.34% (6.1/kb)
+  [CG15/CTRL] ST2237           (n= 8) | tract= 93.5% cov,    6 SNPs ( 0.03/kb, 99.990%) | up=0.03 dn=0.03 | outL=  0.0 outR=  0.0 | bg=99.99% (0.0/kb)
   [CG15/CTRL] ST15_KL19-Clade1 (n= 4) | tract= 76.2% cov,    5 SNPs ( 0.03/kb, 99.993%) | up=0.04 dn=0.02 | outL=  0.0 outR=  0.0 | bg=99.99% (0.0/kb)
-  [CG15/CTRL] ST15_KL19-Clade2 (n= 4) | tract= 75.9% cov,    5 SNPs ( 0.03/kb, 99.990%) | up=0.05 dn=0.00 | outL=  0.0 outR=  0.0 | bg=99.98% (0.1/kb)
-  [CG15/CTRL] ST15_KL24        (n= 1) | tract= 82.8% cov, 2208 SNPs (12.88/kb, 98.660%) | up=15.12 dn=10.61 | outL=  0.1 outR=  1.5 | bg=99.97% (0.2/kb)
-=== KP ST15 Step 5 Finished: 2026-12-08T10:53:33Z ===
+=== KP ST15 Step 5 Finished: 2026-12-08T11:12:17Z ===
