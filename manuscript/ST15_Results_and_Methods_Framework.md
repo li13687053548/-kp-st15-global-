@@ -1,0 +1,54 @@
+# Genomic Dissection of the Clonal Background, Recombination-Driven Radiation, and Global Dissemination of *Klebsiella pneumoniae* ST15
+
+> 对标 *Nature Communications* 2026 (`PMC12887077`, Li et al., CG23-KL57) 论文结构与统计规范整理的结果与方法主干框架（全部数据已逐条核验自 GitHub 仓库 `-kp-st15-global-`）。
+
+---
+
+## Suggested Title Options
+1. **Genomic dissection of the clonal background, recombination-driven sublineage radiation, and global dissemination of *Klebsiella pneumoniae* ST15**
+2. **Large-scale K/O-locus recombination and convergent virulence plasmid decay shape the global dissemination of *Klebsiella pneumoniae* ST15**
+
+---
+
+## Results Structure (6 Main Figures + 2 Supplementary Tables)
+
+### Section 1. Global Spatiotemporal Distribution and K/O-Locus Segregation of *K. pneumoniae* ST15 (**Fig. 1**)
+- **Strict metadata & QC filtering (eliminating cross-project duplication)**:
+  - From 6,419 *K. pneumoniae* ST15 records indexed in Pathogenwatch (taxon 573; 4,193 in `Always-on` + 2,226 in `Archive`), cross-project BioSample deduplication identified **4,214 unique BioSamples** (2,205 duplicated across both projects).
+  - Requiring simultaneous completeness of valid country (ISO-2), valid sampling year (1980–2023), and identifiable specimen/environmental isolation source (excluding placeholders such as `missing`, geographic/hospital misentries, host-only labels, and uninformative labels) yielded **1,049** deduplicated isolates.
+  - After excluding 18 fragmented assemblies failing Pathogenwatch QUAST QC (`N50 < 55 kb`, 249–487 contigs), we locked a high-quality global cohort of **1,031 ST15 genomes** spanning **55 countries across 5 continents** (Asia 415 [40.3%], Americas 273 [26.5%], Europe 272 [26.4%], Oceania 45 [4.4%], Africa 26 [2.5%]) collected between **1980 and 2023** (128 BioProjects).
+- **Four dominant K-locus sublineages account for 85.2% (878/1,031) and exhibit stark geographic & O-antigen lock-in**:
+  - **`ST15-KL112`** (*n* = 373, 36.2%; 2004–2023; `OL2α.1` 99.2%): pan-continental epidemic sublineage (Asia 135, Europe 125, Americas 103; USA 99, Pakistan 46, Germany 39, Nepal 35, Hungary 22).
+  - **`ST15-KL24`** (*n* = 310, 30.1%; **1980–2023**; `OL2α.1` 100.0%): earliest-sampled basal sublineage enriched in the Americas (115) and Europe (114; USA 97, Spain 25, Australia 20, UK 17).
+  - **`ST15-KL19`** (*n* = 128, 12.4%; 2007–2023; **`OL2α.2` 100.0% [128/128]**): uniquely locked to `OL2α.2` and overwhelmingly concentrated in **East Asia (Asia 82.0% [105/128]; China 77, Japan 18)** with intercontinental spillover to the Americas (11) and Europe (9).
+  - **`ST15-KL10`** (*n* = 67, 6.5%; 2012–2020; `OL2α.1` 100.0%): concentrated in **Southeast Asia (Asia 92.5% [62/67]; Vietnam 57)** and Oceania (Australia 5).
+
+### Section 2. Recombination-Free Core Phylogeny and K/O-Locus Recombination Origin of Emerging Sublineages (**Fig. 2**)
+- All **862/1,031 (83.6%)** locked isolates with public NCBI GenBank/RefSeq assemblies (229 `GCF_` + 633 `GCA_`, including **20 Complete Genomes**) were analyzed uniformly (`KL10` 100.0% [67/67], `KL19` 96.9% [124/128], `KL24` 85.2% [264/310], `KL112` 76.7% [286/373]).
+- **Paraphyletic ancestral `KL24` backbone vs monophyletic derived radiations**:
+  - Mapping against the ancestral 1997 `ST15-KL24-OL2α.1` closed chromosome (`SAMN22024781` / `GCF_020526025.1`, 5.35 Mb; 93–95% core coverage) followed by Gubbins recombination masking and IQ-TREE2 ML reconstruction (GTR+G, 1,000 UFBoot) revealed that `ST15-KL24` forms the paraphyletic basal trunk (within-clade median 140 core SNPs, IQR 106–188).
+  - In stark contrast, all major derived sublineages formed near-pure monophyletic clonal expansions: **`ST15-KL10`** (`67/67`, purity 100.0%, `F1 = 1.000`, tightest within-clade median **65 SNPs** vs 231–264 SNPs to other sublineages), **`ST15-KL48`** (`21/21`, `F1 = 1.000`), **`ST15-KL112`** (`284/286`, purity 98.3%, `F1 = 0.988`, within median 133 SNPs), **`ST15-KL19`** (`124/124`, purity 96.1%, `F1 = 0.980`, within median 124 SNPs), and **`ST15-KL28`** (`23/24`, purity 100.0%, `F1 = 0.979`).
+- **A single ~198 kb chromosomal recombination tract (`1.72–1.92 Mb`) simultaneously swapped `KL24+OL2α.1` → `KL19+OL2α.2`**:
+  - MUMmer 1 kb sliding-window SNP density comparison between closed `ST15-KL19-OL2α.2` (`SAMN16770105`, China 2019) and ancestral `ST15-KL24-OL2α.1` (`SAMN22024781`, France 1997) identified only 3,283 total SNPs across 5.35 Mb (median 0 SNPs/kb), of which **2,304 SNPs (70.2%)** clustered within a single ~198 kb tract spanning the K/O locus (`1,721–1,919 kb`).
+  - Independent Gubbins inference across all 862 genomes pinpointed clade-defining recombination blocks at the exact same K/O chromosomal hotspot: `ST15-KL19` shared a left breakpoint at `1,720.8 kb` (`154.1–167.7 kb`, 1,508–1,736 SNPs, `r/m = 303.9` and `729.0`), `ST15-KL10` acquired a `77.7 kb` block (`1,785.7–1,863.5 kb`, 917 SNPs), and `ST15-KL28` acquired 3 contiguous blocks spanning `377.3 kb` (`1,493.7–1,875.0 kb`, 2,788 SNPs, `r/m = 155.0`).
+
+### Section 3. Pan-Genome Openness and Sublineage-Specific Accessory Repertoire (**Fig. 3**)
+- *[Awaiting final Step 3a Panaroo output (~15 min remaining) — will auto-populate exact total pan-genome clusters, strict/soft core sizes, Heaps' law openness $\gamma$ per KL sublineage, and top BH-FDR < 0.01 enriched functional genes.]*
+
+### Section 4. Divergent Antimicrobial Resistance, ICEKp Speciation, Virulence Plasmid Decay, and Closed Plasmid Architecture (**Fig. 4 & Table S1–S2**)
+- Unified Kleborate v3 and Abricate (ResFinder / VFDB / PlasmidFinder, ≥95% identity/coverage) across the four major sublineages (*n* = 741/862; **Table S1**, all BH-FDR *q* < 10⁻⁶):
+  - **AMR burden & carbapenemase specialization**: `ST15-KL19` carried the highest acquired resistance gene burden (median **32 genes**, IQR 22–36 vs 21–25 in other sublineages; Kruskal-Wallis *H* = 43.4, *P* = 2.05×10⁻⁹) with 100% triple QRDR mutations (`gyrA S83F/D87A + parC S80I`) and `blaKPC-2` dominance (58.9%; `aac(3)-IId` 73.4%, `catA2` 41.9%). `ST15-KL10` exhibited the highest carbapenemase prevalence (91.0%, `blaKPC-2` 79.1% + `blaNDM`, unique `dfrA23` 61.2% vs 0.1%, *q* = 2.52×10⁻⁹³). `ST15-KL112` showed a multi-carbapenemase mosaic (`blaCTX-M-15` 87.8%, KPC/NDM/OXA-48-like/VIM/dual NDM+OXA-181), whereas ancestral `ST15-KL24` retained 12.5% resistance-score-0 isolates and lowest carbapenemase carriage (31.1%).
+  - **ICEKp speciation**: `ST15-KL24` predominantly carried `ybt 10; ICEKp4` (61.7%, *q* = 1.43×10⁻⁵⁶); `ST15-KL19` carried `ybt 14; ICEKp12` (59.7%, *q* = 2.27×10⁻⁸⁰); and `ST15-KL112` exclusively harbored all **33/33 colibactin-positive (`ybt 17; ICEKp10 + clb 3`)** isolates in the entire cohort (11.5%, *q* = 8.89×10⁻¹²).
+  - **Convergent MDR-hvKp emergence coupled with adaptive virulence plasmid decay**: Across all 862 genomes, 81 carried aerobactin (`iuc+`), peaking sharply in **`ST15-KL10` (64.2% [43/67], 100% co-carrying a carbapenemase, *q* = 1.59×10⁻⁵⁸)**. Strikingly, salmochelin (`iro`, 0.1%) and `rmpADC` (0.2%) were almost universally absent, and **`rmpA2` was 100% truncated/inactivated** in `ST15-KL10` (`35/35`, `rmpA2_4*-34%/0%`, *q* = 1.44×10⁻⁵⁰) and `ST15-KL19` (`4/4`, `rmpA2_8-60%`).
+  - **Closed circular plasmid validation across 20 Complete Genomes (49 closed plasmids; Table S2)**: `ST15-KL19` (`SAMN16770105`, China) carried `blaKPC-2` on a **108.8 kb `repB(R1701)`** plasmid (mirroring 77.4% `repB(R1701)` + 32.3% `IncFII(pSDP9R)` enrichment in `KL19`), whereas US `ST15-KL112` complete genomes carried `blaKPC-2` on **107–124 kb `IncFIB(pQil)`** plasmids. Crucially, `SAMEA5063300` (299.2 kb) and `SAMEA5063299` (345.8 kb) proved on closed circular DNA that the truncated `iucABCD-iutA + rmpA2` module (lacking `iro`/`rmpADC`) fused into a ~300–346 kb **`IncHI1B(pNDM-MAR) + IncFIB(Mar)`** MDR megaplasmid co-carrying `blaCTX-M-15`/`blaSHV-5`/`aac(3)-IIa`.
+
+### Section 5. Bifurcation of Global `ST15-KL19-OL2α.2` into Two Geographically & Genetically Polarized Subclades (**Fig. 5**)
+- All 124 `ST15-KL19-OL2α.2` isolates split cleanly with zero overlap into two sister subclades:
+  - **`KL19-Clade 1`** (*n* = 103, 2012–2023): **China-anchored global KPC-2 epidemic clade** — China 73.8% (76/103 vs 0/21 in Clade 2, Fisher *P* = 7.5×10⁻¹¹) with international spillover to JP(7), US(6), PY(3), DE(3), IE(2), BR, MT, NG, VN; exclusively carrying **`blaKPC-2/3` (74.8% vs 0%, *P* = 4.2×10⁻¹¹)**, **`ybt 14; ICEKp12` (71.8% vs 0%, *P* = 2.3×10⁻¹⁰)**, **`IncFIB(K)_Kpn3` (84.5% vs 0%, *P* = 4.3×10⁻¹⁴)**, and **`IncFII(pSDP9R)` (38.8% vs 0%, *P* = 1.7×10⁻⁴)**; higher total resistance gene burden (median 34 vs 27, Mann-Whitney *P* = 0.048).
+  - **`KL19-Clade 2`** (*n* = 21, 2007–2020): **Earlier non-China subclade** centered in Japan (52.4%, 11/21) and Turkey (28.6%, 6/21), carrying **`blaIMP-1` (38.1% vs 0%, *P* = 1.8×10⁻⁷)**, **`blaOXA-48` (28.6% vs 0%, *P* = 1.2×10⁻⁵)**, **`ybt 16; ICEKp12` (28.6% vs 0%, *P* = 1.2×10⁻⁵)**, and **`IncHI1B(pNDM-MAR)` (90.5%, *P* = 3.0×10⁻¹³) + `IncL/M(pMU407/pOXA-48)` (66.7%, *P* = 1.5×10⁻¹²)**.
+
+### Section 6. Co-Ancestry Structure, Dated Clonal Radiation, Global Dissemination, and Convergent `pSGH10` Plasmid Deletion (**Fig. 6**)
+- **ChromoPainter co-ancestry (`n = 245` balanced panel, 2,215 biallelic core SNPs)**: Within-sublineage relative co-ancestry was **87.3-fold higher** than between-sublineage sharing, cleanly resolving `KL24`, `KL112`, `KL19-Clade 1`, `KL19-Clade 2`, `KL10`, `KL28`, and `KL48` as distinct genetic blocks.
+- **Dated clonal radiation & Asia as global source hub (TreeTime, *n* = 859)**: Core genome substitution rate was **4.80×10⁻⁷ subs/site/yr (~2.57 SNPs/genome/yr)**. Major derived clades radiated rapidly during **1988–1993** (`KL112` tMRCA ~1988.9 [Europe]; `KL19` ~1990.1 [Asia] → `Clade 1` ~1991.4 & `Clade 2` ~1991.6; `KL48` ~1990.2 [Asia]; `KL10` ~1993.3 [Vietnam/Asia]), followed by `KL28` (~2001.7, Thailand/Asia). Ancestral geographic reconstruction inferred **166 intercontinental transitions**, with **Asia driving 60.2% (100/166) of all global exports** (`Asia→Europe` 45, `Asia→Americas` 38, `Asia→Oceania` 14, `Asia→Africa` 3).
+- **Convergent ~50% virulence plasmid deletion vs `pSGH10` (231.6 kb)**: All 30 representative `iuc+` isolates across `KL10` (median 51.7%), `KL19` (47.5%), `KL112` (50.6%), and `KL24` (50.3%) shared a precise deletion spanning **`~105–125 kb` (`fecAR + iroBCDN + peg-344 + rmpA/rmpADC`)** while conserving **`141–150 kb` (`iucABCD–iutA`)** and **`177–189 kb` (`terABCDEW`)**; `ST15-KL10` additionally lost the `23–48 kb` heavy-metal (`sil/czc/pco`) island.
+- **Strict-ST15 sensitivity analysis**: Excluding 5 single/double-locus variants (`ST15-1LV/2LV/ST3622`; *n* = 857/862) left all core estimates unchanged (`KL19-OL2α.2` lock-in 100.0%, `KL10` CPase+`iuc` convergence 64.18%).

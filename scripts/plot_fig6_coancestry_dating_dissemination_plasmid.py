@@ -173,7 +173,7 @@ axB.set_yticks(y_t)
 axB.set_yticklabels([x[0] for x in timeline], fontsize=8.0, fontweight="bold")
 axB.invert_yaxis()
 axB.set_xlim(1983, 2031)
-axB.set_ylim(len(timeline) - 0.25, -1.0)
+axB.set_ylim(len(timeline) - 0.15, -1.05)
 axB.set_xlabel("Calendar year (TreeTime molecular clock: 4.80×10⁻⁷ subs/site/yr ≈ 2.57 SNPs/genome/yr)")
 axB.set_title("B   Dated Clonal Radiation of Major ST15 Sublineages (TreeTime)", loc="left", pad=12)
 axB.grid(axis="x", linestyle="--", alpha=0.3)
@@ -183,7 +183,7 @@ leg_b = [
     plt.Line2D([0], [0], color="#4A5568", lw=1.6, ls="--", label="Pre-sampling lag"),
     plt.Line2D([0], [0], color="#4A5568", lw=5.5, label="Observed sampling span"),
 ]
-axB.legend(handles=leg_b, frameon=True, facecolor="white", framealpha=0.9, edgecolor="#E2E8F0", loc="lower left", fontsize=7.5)
+axB.legend(handles=leg_b, frameon=False, ncol=3, loc="upper center", bbox_to_anchor=(0.48, -0.14), fontsize=7.6, columnspacing=1.2)
 
 # ==============================================================================
 # Panel C: Global Intercontinental Transmission Matrix (TreeTime Mugration, n=166)
