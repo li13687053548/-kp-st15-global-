@@ -1,4 +1,4 @@
-[Date: Month Day, Year]
+8 December 2026
 
 **To:**
 The Editors
@@ -8,7 +8,7 @@ The Editors
 
 Dear Editors,
 
-We are pleased to submit our manuscript entitled **"Genomic dissection of recombination-driven sublineage radiation and global dissemination in *Klebsiella pneumoniae* ST15"** for consideration as an Article in *Nature Communications*.
+We are pleased to submit our manuscript entitled **"Genomic dissection of recombination-driven sublineage radiation and global dissemination in *Klebsiella pneumoniae* ST15"** by Ping Li, Yanghua Xiao, TianYu Zou, Yin Huang, Jingwen Zhang, Feng Nie, Ying Liu, Pengxiang Gao and Tianxin Xiang for consideration as an Article in *Nature Communications*.
 
 *Klebsiella pneumoniae* sequence type 15 (ST15) is one of the most pervasive multidrug-resistant (MDR) high-risk bacterial clones globally, yet unlike CG258 and hypervirulent CG23—whose clonal origins, recombination dynamics, and evolutionary trajectories have recently been elucidated in *Nature Communications* (e.g., Li et al., *Nat. Commun.* **17**, 1451, 2026; Sapre et al., *Nat. Commun.* **17**, 2026)—the global population architecture, K/O-locus recombination network, and virulence-plasmid fate of ST15 have remained unresolved across worldwide timescales.
 
@@ -34,8 +34,7 @@ Thank you very much for your time and consideration. We look forward to your edi
 
 Sincerely,
 
-**[Corresponding Author Name, PhD / MD]**
-[Title / Position]
-[Department, Institution]
-[City, Postal Code, Country]
-Email: [corresponding.author@institution.edu]
+**Tianxin Xiang, PhD (Corresponding Author) & Pengxiang Gao, PhD (Co-Corresponding Author)**
+Jiangxi Medical Center for Critical Public Health Events & Department of Respiratory and Critical Care Medicine
+The First Affiliated Hospital, Jiangxi Medical College, Nanchang University, Nanchang 330006 / 330052, Jiangxi, China
+Emails: ndyfy02258@ncu.edu.cn (T. Xiang; ORCID: 0009-0007-2638-5518); gpx@email.ncu.edu.cn (P. Gao)

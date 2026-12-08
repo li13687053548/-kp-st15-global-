@@ -502,18 +502,100 @@ def main():
     p_title.paragraph_format.line_spacing = 1.18
     add_formatted_runs(p_title, title, base_size=16, base_color=NAVY, base_bold=True)
 
-    # Author / Affiliation placeholders
+    # Author list with true Word superscripts
+    authors = [
+        ("Ping Li", "1,2,†"),
+        ("Yanghua Xiao", "1,2,†"),
+        ("TianYu Zou", "1,3"),
+        ("Yin Huang", ""),
+        ("Jingwen Zhang", "1,3"),
+        ("Feng Nie", "3,5"),
+        ("Ying Liu", "2,4"),
+        ("Pengxiang Gao", "1,2,*"),
+        ("Tianxin Xiang", "2,5,*"),
+    ]
     p_auth = doc.add_paragraph()
-    p_auth.paragraph_format.space_after = Pt(4)
-    add_formatted_runs(p_auth, "[First Author¹, Second Author¹, ..., Corresponding Author¹*]", base_size=11, base_color=SLATE, base_bold=True)
+    p_auth.paragraph_format.space_after = Pt(6)
+    p_auth.paragraph_format.line_spacing = 1.15
+    for idx, (name, sup) in enumerate(authors):
+        if idx > 0:
+            r_sep = p_auth.add_run(", ")
+            r_sep.font.name = "Times New Roman"
+            r_sep.font.size = Pt(11)
+            r_sep.font.color.rgb = SLATE
+            r_sep.bold = True
+        r_name = p_auth.add_run(name)
+        r_name.font.name = "Times New Roman"
+        r_name.font.size = Pt(11)
+        r_name.font.color.rgb = SLATE
+        r_name.bold = True
+        if sup:
+            r_sup = p_auth.add_run(sup)
+            r_sup.font.name = "Times New Roman"
+            r_sup.font.size = Pt(11)
+            r_sup.font.color.rgb = SLATE
+            r_sup.bold = True
+            r_sup.font.superscript = True
 
-    p_aff = doc.add_paragraph()
-    p_aff.paragraph_format.space_after = Pt(10)
-    add_formatted_runs(
-        p_aff,
-        "¹[Department, Institution, City, Country]\n*Correspondence: [corresponding.author@institution.edu]",
-        base_size=9.8, base_color=MUTED
+    affiliations = [
+        ("1", "Jiangxi Provincial Key Laboratory of Respiratory Diseases, Jiangxi Institute of Respiratory Diseases, Department of Respiratory and Critical Care Medicine, Jiangxi Clinical Research Center for Respiratory Diseases, The First Affiliated Hospital, Jiangxi Medical College, Nanchang University, Nanchang 330006, Jiangxi, China."),
+        ("2", "China-Japan Friendship Jiangxi Hospital, National Regional Center for Respiratory Medicine, Nanchang 330200, Jiangxi, China."),
+        ("3", "First Clinical Medical College of Nanchang University, Nanchang University, Nanchang 330006, Jiangxi, China."),
+        ("4", "Department of Emergency, The First Affiliated Hospital, Jiangxi Medical College, Nanchang University, Nanchang 330006, Jiangxi, China."),
+        ("5", "Jiangxi Medical Center for Critical Public Health Events, The First Affiliated Hospital of Nanchang University, Nanchang 330052, Jiangxi, China."),
+    ]
+    for num, aff_text in affiliations:
+        p_af = doc.add_paragraph()
+        p_af.paragraph_format.space_before = Pt(0)
+        p_af.paragraph_format.space_after = Pt(2)
+        p_af.paragraph_format.line_spacing = 1.08
+        r_num = p_af.add_run(num)
+        r_num.font.name = "Times New Roman"
+        r_num.font.size = Pt(9.2)
+        r_num.font.color.rgb = MUTED
+        r_num.font.superscript = True
+        r_txt = p_af.add_run(" " + aff_text)
+        r_txt.font.name = "Times New Roman"
+        r_txt.font.size = Pt(9.2)
+        r_txt.font.color.rgb = MUTED
+
+    p_eq = doc.add_paragraph()
+    p_eq.paragraph_format.space_before = Pt(3)
+    p_eq.paragraph_format.space_after = Pt(2)
+    r_dag = p_eq.add_run("†")
+    r_dag.font.name = "Times New Roman"
+    r_dag.font.size = Pt(9.2)
+    r_dag.font.color.rgb = MUTED
+    r_dag.font.superscript = True
+    r_eq = p_eq.add_run("These authors contributed equally to this work.")
+    r_eq.font.name = "Times New Roman"
+    r_eq.font.size = Pt(9.2)
+    r_eq.font.color.rgb = MUTED
+    r_eq.italic = True
+
+    p_cor = doc.add_paragraph()
+    p_cor.paragraph_format.space_before = Pt(1)
+    p_cor.paragraph_format.space_after = Pt(8)
+    p_cor.paragraph_format.line_spacing = 1.08
+    r_star = p_cor.add_run("*")
+    r_star.font.name = "Times New Roman"
+    r_star.font.size = Pt(9.2)
+    r_star.font.color.rgb = MUTED
+    r_star.font.superscript = True
+    r_cor_lbl = p_cor.add_run("Correspondence: ")
+    r_cor_lbl.font.name = "Times New Roman"
+    r_cor_lbl.font.size = Pt(9.2)
+    r_cor_lbl.font.color.rgb = MUTED
+    r_cor_lbl.bold = True
+    r_cor_txt = p_cor.add_run(
+        "Tianxin Xiang, Jiangxi Medical Center for Critical Public Health Events, The First Affiliated Hospital of Nanchang University, "
+        "Nanchang 330052, Jiangxi, China (ndyfy02258@ncu.edu.cn; ORCID: 0009-0007-2638-5518); "
+        "Pengxiang Gao, Department of Respiratory and Critical Care Medicine, The First Affiliated Hospital, Jiangxi Medical College, "
+        "Nanchang University, Nanchang 330006, Jiangxi, China (gpx@email.ncu.edu.cn)."
     )
+    r_cor_txt.font.name = "Times New Roman"
+    r_cor_txt.font.size = Pt(9.2)
+    r_cor_txt.font.color.rgb = MUTED
 
     p_meta = doc.add_paragraph()
     p_meta.paragraph_format.space_after = Pt(12)

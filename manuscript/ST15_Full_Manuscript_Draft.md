@@ -1,5 +1,17 @@
 # Genomic dissection of recombination-driven sublineage radiation and global dissemination in *Klebsiella pneumoniae* ST15
 
+Ping Li<sup>1,2,†</sup>, Yanghua Xiao<sup>1,2,†</sup>, TianYu Zou<sup>1,3</sup>, Yin Huang, Jingwen Zhang<sup>1,3</sup>, Feng Nie<sup>3,5</sup>, Ying Liu<sup>2,4</sup>, Pengxiang Gao<sup>1,2,*</sup>, Tianxin Xiang<sup>2,5,*</sup>
+
+<sup>1</sup> Jiangxi Provincial Key Laboratory of Respiratory Diseases, Jiangxi Institute of Respiratory Diseases, Department of Respiratory and Critical Care Medicine, Jiangxi Clinical Research Center for Respiratory Diseases, The First Affiliated Hospital, Jiangxi Medical College, Nanchang University, Nanchang 330006, Jiangxi, China.
+<sup>2</sup> China-Japan Friendship Jiangxi Hospital, National Regional Center for Respiratory Medicine, Nanchang 330200, Jiangxi, China.
+<sup>3</sup> First Clinical Medical College of Nanchang University, Nanchang University, Nanchang 330006, Jiangxi, China.
+<sup>4</sup> Department of Emergency, The First Affiliated Hospital, Jiangxi Medical College, Nanchang University, Nanchang 330006, Jiangxi, China.
+<sup>5</sup> Jiangxi Medical Center for Critical Public Health Events, The First Affiliated Hospital of Nanchang University, Nanchang 330052, Jiangxi, China.
+
+<sup>†</sup>These authors contributed equally to this work.
+
+<sup>*</sup>Correspondence: Tianxin Xiang, Jiangxi Medical Center for Critical Public Health Events, The First Affiliated Hospital of Nanchang University, Nanchang 330052, Jiangxi, China (ndyfy02258@ncu.edu.cn; ORCID: 0009-0007-2638-5518); Pengxiang Gao, Department of Respiratory and Critical Care Medicine, The First Affiliated Hospital, Jiangxi Medical College, Nanchang University, Nanchang 330006, Jiangxi, China (gpx@email.ncu.edu.cn).
+
 **Running title:** Recombination-driven radiation and dissemination of *K. pneumoniae* ST15
 
 **Keywords:** *Klebsiella pneumoniae*, ST15, population genomics, K/O-locus recombination, pan-genome, carbapenemase, virulence plasmid decay, phylogeography
@@ -185,11 +197,11 @@ All custom analysis scripts, bioinformatics pipeline wrappers, statistical tests
 
 ## Acknowledgements
 
-[Please insert funding agencies, grant numbers, high-performance computing facility acknowledgements, and contributors not meeting authorship criteria.]
+This work was supported by grants YFYPY202413, GJJ2400132, 20252BAC200441 and 20232BBG70020. We thank all public genome submitters and curators contributing *Klebsiella pneumoniae* sequence data and metadata to Pathogenwatch and NCBI GenBank/RefSeq.
 
 ## Author contributions
 
-[Example CRediT statement — please fill in author initials: X.X. conceived and designed the study; X.X. and Y.Y. performed genomic data curation, phylogenetic, pan-genome, and phylogeographic analyses; X.X. drafted the manuscript and prepared the figures; all authors reviewed, edited, and approved the final manuscript.]
+Ping Li: conceptualization, data curation, formal analysis, investigation, methodology, software, validation, visualization, writing – original draft, writing – review & editing. Yanghua Xiao: conceptualization, formal analysis, investigation, methodology, validation, writing – review & editing. TianYu Zou: data curation, formal analysis, software, visualization, writing – review & editing. Jingwen Zhang: conceptualization, formal analysis, validation, writing – review & editing. Feng Nie: data curation, software, validation, writing – review & editing. Ying Liu: formal analysis, validation, writing – review & editing. Pengxiang Gao: conceptualization, methodology, project administration, supervision, writing – review & editing. Tianxin Xiang: conceptualization, funding acquisition, project administration, resources, supervision, writing – review & editing. All authors read and approved the final manuscript.
 
 ## Competing interests
 
