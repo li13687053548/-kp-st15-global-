@@ -1,0 +1,11 @@
+name: kp_treetime
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11
+  - treetime
+  - biopython
+  - pandas
+  - numpy
+  - scipy

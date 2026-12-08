@@ -1,0 +1,9 @@
+name: kp_finestructure
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - finestructure
+  - python=3.11
+  - numpy
+  - pandas
