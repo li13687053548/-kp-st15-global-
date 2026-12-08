@@ -1,0 +1,1560 @@
+sublineage	gene	in_count	in_pct	out_count	out_pct	diff_pct	p_value	q_value_BH	annotation
+KL10	group_7332	66/67	98.5	0/674	0.0	98.5	2.82e-94	1.36e-90	hypothetical protein
+KL10	group_3412	66/67	98.5	0/674	0.0	98.5	2.82e-94	1.36e-90	hypothetical protein
+KL10	mshA_2~~~bshA	64/67	95.5	0/674	0.0	95.5	2.15e-89	5.18e-86	D-inositol-3-phosphate glycosyltransferase;N-acetyl-alpha-D-glucosaminyl L-malate synthase
+KL10	pimB~~~bshA_1~~~mshA_3	64/67	95.5	0/674	0.0	95.5	2.15e-89	5.18e-86	GDP-mannose-dependent alpha-(1-6)-phosphatidylinositol monomannoside mannosyltransferase;N-acetyl-alpha-D-glucosaminyl L-malate synthase;D-inositol-3-phosphate glycosyltransferase
+KL10	group_3504	64/67	95.5	3/674	0.4	95.1	1.02e-84	9.80e-82	hypothetical protein
+KL10	group_3457	64/67	95.5	3/674	0.4	95.1	1.02e-84	9.80e-82	hypothetical protein
+KL10	group_3810	64/67	95.5	5/674	0.7	94.8	2.36e-82	1.75e-79	hypothetical protein
+KL10	group_6405	63/67	94.0	0/674	0.0	94.0	3.64e-87	5.86e-84	hypothetical protein
+KL10	group_787	63/67	94.0	0/674	0.0	94.0	3.64e-87	5.86e-84	Lipid II flippase MurJ;lipid II flippase MurJ
+KL10	group_2410	62/67	92.5	0/674	0.0	92.5	4.95e-85	5.96e-82	hypothetical protein
+KL10	mshA_2	62/67	92.5	0/674	0.0	92.5	4.95e-85	5.96e-82	D-inositol-3-phosphate glycosyltransferase
+KL10	group_2795	66/67	98.5	46/674	6.8	91.7	1.73e-62	4.08e-60	hypothetical protein
+KL10	group_4351	61/67	91.0	0/674	0.0	91.0	5.61e-83	4.51e-80	hypothetical protein
+KL10	group_1377	61/67	91.0	0/674	0.0	91.0	5.61e-83	4.51e-80	hypothetical protein
+KL10	group_3407	65/67	97.0	54/674	8.0	89.0	2.37e-57	3.80e-55	hypothetical protein
+KL10	rop_3~~~rop~~~rop_1~~~rop_2	66/67	98.5	65/674	9.6	88.9	4.81e-56	6.83e-54	Regulatory protein rop
+KL10	group_7330	66/67	98.5	65/674	9.6	88.9	4.81e-56	6.83e-54	hypothetical protein
+KL10	group_3801	61/67	91.0	25/674	3.7	87.3	1.38e-61	2.90e-59	hypothetical protein
+KL10	group_1605	58/67	86.6	6/674	0.9	85.7	2.45e-69	1.68e-66	hypothetical protein
+KL10	group_5329	58/67	86.6	7/674	1.0	85.5	2.24e-68	1.14e-65	hypothetical protein
+KL10	group_2149	58/67	86.6	7/674	1.0	85.5	2.24e-68	1.14e-65	hypothetical protein
+KL10	group_4629	58/67	86.6	8/674	1.2	85.4	1.83e-67	8.80e-65	hypothetical protein
+KL10	group_4652	60/67	89.6	32/674	4.7	84.8	2.22e-56	3.30e-54	hypothetical protein
+KL10	group_3698	59/67	88.1	37/674	5.5	82.6	1.55e-52	1.56e-50	hypothetical protein
+KL10	group_5610	64/67	95.5	97/674	14.4	81.1	8.46e-44	4.44e-42	hypothetical protein
+KL10	group_2663	55/67	82.1	11/674	1.6	80.5	7.62e-60	1.47e-57	hypothetical protein
+KL10	group_4620	64/67	95.5	102/674	15.1	80.4	9.79e-43	4.77e-41	hypothetical protein
+KL10	group_3865	54/67	80.6	3/674	0.4	80.2	1.26e-65	4.33e-63	hypothetical protein
+KL10	group_3676	54/67	80.6	4/674	0.6	80.0	1.79e-64	5.39e-62	hypothetical protein
+KL10	group_3318	54/67	80.6	5/674	0.7	79.9	2.07e-63	4.99e-61	hypothetical protein
+KL10	group_4184	64/67	95.5	106/674	15.7	79.8	6.48e-42	3.01e-40	hypothetical protein
+KL10	group_7068	53/67	79.1	0/674	0.0	79.1	2.23e-68	1.14e-65	hypothetical protein;ISL3 family transposase ISAeme19
+KL10	group_4447	53/67	79.1	0/674	0.0	79.1	2.23e-68	1.14e-65	hypothetical protein
+KL10	group_972	53/67	79.1	0/674	0.0	79.1	2.23e-68	1.14e-65	hypothetical protein
+KL10	group_1029	54/67	80.6	11/674	1.6	79.0	3.30e-58	6.01e-56	hypothetical protein
+KL10	group_5773	53/67	79.1	1/674	0.1	79.0	1.18e-66	4.22e-64	hypothetical protein
+KL10	yhjQ	53/67	79.1	1/674	0.1	79.0	1.18e-66	4.22e-64	putative cysteine-rich protein YhjQ
+KL10	group_5337	53/67	79.1	1/674	0.1	79.0	1.18e-66	4.22e-64	hypothetical protein
+KL10	group_585	53/67	79.1	1/674	0.1	79.0	1.18e-66	4.22e-64	hypothetical protein
+KL10	repE~~~repE_1	54/67	80.6	12/674	1.8	78.8	1.78e-57	2.96e-55	Replication initiation protein
+KL10	group_4742	54/67	80.6	12/674	1.8	78.8	1.78e-57	2.96e-55	hypothetical protein
+KL10	group_1158	54/67	80.6	12/674	1.8	78.8	1.78e-57	2.96e-55	hypothetical protein
+KL10	group_7025	53/67	79.1	2/674	0.3	78.8	3.18e-65	9.90e-63	hypothetical protein
+KL10	group_1187	53/67	79.1	2/674	0.3	78.8	3.18e-65	9.90e-63	hypothetical protein
+KL10	group_5318	53/67	79.1	2/674	0.3	78.8	3.18e-65	9.90e-63	hypothetical protein
+KL10	group_5105	54/67	80.6	13/674	1.9	78.7	9.01e-57	1.42e-54	hypothetical protein
+KL10	umuD_4~~~umuD_5	54/67	80.6	14/674	2.1	78.5	4.29e-56	6.27e-54	Protein UmuD
+KL10	group_3321	54/67	80.6	15/674	2.2	78.4	1.94e-55	2.63e-53	hypothetical protein
+KL10	group_7802	53/67	79.1	5/674	0.7	78.4	9.24e-62	1.98e-59	hypothetical protein
+KL10	group_3305	53/67	79.1	5/674	0.7	78.4	9.24e-62	1.98e-59	hypothetical protein
+KL10	group_6252	54/67	80.6	16/674	2.4	78.2	8.31e-55	1.08e-52	hypothetical protein
+KL10	group_4511	53/67	79.1	8/674	1.2	77.9	5.59e-59	1.04e-56	hypothetical protein
+KL10	group_4510	53/67	79.1	8/674	1.2	77.9	5.59e-59	1.04e-56	hypothetical protein
+KL10	group_1957	53/67	79.1	10/674	1.5	77.6	2.33e-57	3.80e-55	hypothetical protein
+KL10	group_6584	52/67	77.6	0/674	0.0	77.6	1.02e-66	4.22e-64	hypothetical protein
+KL10	group_6243	52/67	77.6	0/674	0.0	77.6	1.02e-66	4.22e-64	hypothetical protein
+KL10	group_12	52/67	77.6	0/674	0.0	77.6	1.02e-66	4.22e-64	hypothetical protein
+KL10	group_3922	54/67	80.6	21/674	3.1	77.5	6.41e-52	6.30e-50	hypothetical protein
+KL10	group_2396	53/67	79.1	12/674	1.8	77.3	7.04e-56	9.84e-54	hypothetical protein
+KL10	group_3743	52/67	77.6	3/674	0.4	77.2	2.52e-62	5.79e-60	hypothetical protein
+KL10	group_3024	54/67	80.6	24/674	3.6	77.0	2.27e-50	1.87e-48	hypothetical protein
+KL10	group_1184	54/67	80.6	24/674	3.6	77.0	2.27e-50	1.87e-48	hypothetical protein
+KL10	group_6515	53/67	79.1	14/674	2.1	77.0	1.64e-54	1.92e-52	hypothetical protein
+KL10	group_5557	53/67	79.1	14/674	2.1	77.0	1.64e-54	1.92e-52	hypothetical protein
+KL10	group_4495	53/67	79.1	14/674	2.1	77.0	1.64e-54	1.92e-52	hypothetical protein
+KL10	group_4494	53/67	79.1	14/674	2.1	77.0	1.64e-54	1.92e-52	putative HTH-type transcriptional regulator
+KL10	group_3340	52/67	77.6	4/674	0.6	77.0	3.45e-61	7.08e-59	hypothetical protein
+KL10	group_5326	53/67	79.1	15/674	2.2	76.9	7.29e-54	7.81e-52	hypothetical protein
+KL10	group_1497	53/67	79.1	15/674	2.2	76.9	7.29e-54	7.81e-52	hypothetical protein
+KL10	group_7800	52/67	77.6	5/674	0.7	76.9	3.85e-60	7.58e-58	Mobilization protein MbeC
+KL10	group_7799	52/67	77.6	5/674	0.7	76.9	3.85e-60	7.58e-58	hypothetical protein
+KL10	group_4070	54/67	80.6	28/674	4.2	76.4	1.80e-48	1.25e-46	hypothetical protein
+KL10	group_3458	54/67	80.6	29/674	4.3	76.3	5.04e-48	3.47e-46	hypothetical protein
+KL10	group_2696	53/67	79.1	20/674	3.0	76.1	6.37e-51	5.54e-49	hypothetical protein
+KL10	group_6099	53/67	79.1	20/674	3.0	76.1	6.37e-51	5.54e-49	hypothetical protein
+KL10	group_4493	53/67	79.1	20/674	3.0	76.1	6.37e-51	5.54e-49	hypothetical protein
+KL10	group_2733	54/67	80.6	31/674	4.6	76.0	3.72e-47	2.38e-45	hypothetical protein
+KL10	group_1987	54/67	80.6	31/674	4.6	76.0	3.72e-47	2.38e-45	hypothetical protein
+KL10	group_5630	54/67	80.6	31/674	4.6	76.0	3.72e-47	2.38e-45	hypothetical protein
+KL10	group_1993	54/67	80.6	31/674	4.6	76.0	3.72e-47	2.38e-45	hypothetical protein
+KL10	group_6592	54/67	80.6	32/674	4.7	75.8	9.80e-47	6.02e-45	hypothetical protein
+KL10	group_7021	54/67	80.6	32/674	4.7	75.8	9.80e-47	6.02e-45	hypothetical protein
+KL10	group_2440	53/67	79.1	22/674	3.3	75.8	7.34e-50	5.58e-48	hypothetical protein
+KL10	group_2256	54/67	80.6	34/674	5.0	75.6	6.43e-46	3.88e-44	hypothetical protein
+KL10	group_3349	56/67	83.6	55/674	8.2	75.4	1.18e-41	5.22e-40	hypothetical protein
+KL10	group_3516	54/67	80.6	36/674	5.3	75.3	3.93e-45	2.24e-43	hypothetical protein
+KL10	group_4188	67/67	100.0	167/674	24.8	75.2	1.73e-37	4.89e-36	hypothetical protein
+KL10	group_4189	67/67	100.0	167/674	24.8	75.2	1.73e-37	4.89e-36	hypothetical protein
+KL10	mltF_4	51/67	76.1	6/674	0.9	75.2	1.40e-57	2.45e-55	hypothetical protein;Membrane-bound lytic murein transglycosylase F
+KL10	group_2712	54/67	80.6	37/674	5.5	75.1	9.48e-45	5.31e-43	hypothetical protein
+KL10	group_2085	53/67	79.1	27/674	4.0	75.1	1.97e-47	1.30e-45	hypothetical protein
+KL10	group_4747	53/67	79.1	28/674	4.2	75.0	5.58e-47	3.52e-45	hypothetical protein
+KL10	group_2782	52/67	77.6	18/674	2.7	74.9	1.60e-50	1.38e-48	hypothetical protein
+KL10	group_2160	50/67	74.6	0/674	0.0	74.6	1.80e-63	4.44e-61	hypothetical protein
+KL10	group_5950	50/67	74.6	0/674	0.0	74.6	1.80e-63	4.44e-61	hypothetical protein
+KL10	group_5218	50/67	74.6	0/674	0.0	74.6	1.80e-63	4.44e-61	hypothetical protein
+KL10	group_5005	50/67	74.6	0/674	0.0	74.6	1.80e-63	4.44e-61	hypothetical protein
+KL10	group_3864	50/67	74.6	0/674	0.0	74.6	1.80e-63	4.44e-61	hypothetical protein
+KL10	group_1048	50/67	74.6	0/674	0.0	74.6	1.80e-63	4.44e-61	hypothetical protein
+KL10	group_592	50/67	74.6	0/674	0.0	74.6	1.80e-63	4.44e-61	hypothetical protein
+KL10	group_4073	54/67	80.6	41/674	6.1	74.5	2.75e-43	1.38e-41	hypothetical protein
+KL10	group_6207	51/67	76.1	14/674	2.1	74.0	1.95e-51	1.82e-49	hypothetical protein
+KL10	group_1555	51/67	76.1	14/674	2.1	74.0	1.95e-51	1.82e-49	hypothetical protein
+KL10	group_3461	50/67	74.6	4/674	0.6	74.0	5.15e-58	9.20e-56	hypothetical protein
+KL10	group_3082	53/67	79.1	35/674	5.2	73.9	4.54e-44	2.39e-42	hypothetical protein
+KL10	group_3672	53/67	79.1	35/674	5.2	73.9	4.54e-44	2.39e-42	hypothetical protein
+KL10	group_183	50/67	74.6	7/674	1.0	73.6	4.00e-55	5.29e-53	hypothetical protein
+KL10	group_5239	50/67	74.6	7/674	1.0	73.6	4.00e-55	5.29e-53	hypothetical protein
+KL10	group_4740	54/67	80.6	48/674	7.1	73.5	6.00e-41	2.54e-39	hypothetical protein
+KL10	group_2406	50/67	74.6	8/674	1.2	73.4	2.83e-54	3.10e-52	hypothetical protein
+KL10	group_6354	50/67	74.6	8/674	1.2	73.4	2.83e-54	3.10e-52	hypothetical protein
+KL10	group_4711	53/67	79.1	40/674	5.9	73.2	3.23e-42	1.53e-40	hypothetical protein
+KL10	group_6908	49/67	73.1	0/674	0.0	73.1	6.91e-62	1.55e-59	hypothetical protein
+KL10	group_4486	51/67	76.1	21/674	3.1	73.0	2.09e-47	1.37e-45	hypothetical protein
+KL10	group_4453	53/67	79.1	42/674	6.2	72.9	1.60e-41	7.06e-40	hypothetical protein
+KL10	pndA	50/67	74.6	12/674	1.8	72.8	2.89e-51	2.63e-49	hypothetical protein;Protein PndA
+KL10	finO	50/67	74.6	12/674	1.8	72.8	2.89e-51	2.63e-49	Fertility inhibition protein
+KL10	group_3333	50/67	74.6	14/674	2.1	72.5	6.09e-50	4.85e-48	IS481 family transposase ISKpn28
+KL10	group_4517	50/67	74.6	14/674	2.1	72.5	6.09e-50	4.85e-48	hypothetical protein
+KL10	group_2181	49/67	73.1	4/674	0.6	72.5	1.82e-56	2.75e-54	Tyrosine recombinase XerC
+KL10	group_5846	49/67	73.1	4/674	0.6	72.5	1.82e-56	2.75e-54	hypothetical protein
+KL10	traS_2	49/67	73.1	4/674	0.6	72.5	1.82e-56	2.75e-54	Protein TraS
+KL10	group_3752	54/67	80.6	55/674	8.2	72.4	7.64e-39	2.23e-37	hypothetical protein
+KL10	group_4878	49/67	73.1	5/674	0.7	72.4	1.92e-55	2.63e-53	hypothetical protein
+KL10	group_4384	53/67	79.1	46/674	6.8	72.3	3.39e-40	1.37e-38	hypothetical protein
+KL10	topB_1~~~topB_2	53/67	79.1	46/674	6.8	72.3	3.39e-40	1.37e-38	DNA topoisomerase 3
+KL10	group_4727	53/67	79.1	46/674	6.8	72.3	3.39e-40	1.37e-38	hypothetical protein
+KL10	group_4726	53/67	79.1	46/674	6.8	72.3	3.39e-40	1.37e-38	hypothetical protein
+KL10	group_4452	53/67	79.1	46/674	6.8	72.3	3.39e-40	1.37e-38	hypothetical protein
+KL10	group_6520	49/67	73.1	6/674	0.9	72.2	1.71e-54	1.92e-52	hypothetical protein
+KL10	group_5370	49/67	73.1	6/674	0.9	72.2	1.71e-54	1.92e-52	hypothetical protein
+KL10	traQ	49/67	73.1	6/674	0.9	72.2	1.71e-54	1.92e-52	Protein TraQ
+KL10	traN	49/67	73.1	6/674	0.9	72.2	1.71e-54	1.92e-52	Mating pair stabilization protein TraN
+KL10	group_1873	49/67	73.1	6/674	0.9	72.2	1.71e-54	1.92e-52	hypothetical protein
+KL10	group_1872	49/67	73.1	6/674	0.9	72.2	1.71e-54	1.92e-52	hypothetical protein
+KL10	group_1094	49/67	73.1	6/674	0.9	72.2	1.71e-54	1.92e-52	hypothetical protein
+KL10	group_5474	53/67	79.1	47/674	7.0	72.1	7.06e-40	2.46e-38	hypothetical protein
+KL10	group_4388	53/67	79.1	47/674	7.0	72.1	7.06e-40	2.46e-38	hypothetical protein
+KL10	group_4387	53/67	79.1	47/674	7.0	72.1	7.06e-40	2.46e-38	hypothetical protein
+KL10	group_4386	53/67	79.1	47/674	7.0	72.1	7.06e-40	2.46e-38	hypothetical protein
+KL10	group_4385	53/67	79.1	47/674	7.0	72.1	7.06e-40	2.46e-38	hypothetical protein
+KL10	group_4451	53/67	79.1	47/674	7.0	72.1	7.06e-40	2.46e-38	hypothetical protein
+KL10	group_4450	53/67	79.1	47/674	7.0	72.1	7.06e-40	2.46e-38	hypothetical protein
+KL10	group_4390	53/67	79.1	47/674	7.0	72.1	7.06e-40	2.46e-38	hypothetical protein
+KL10	group_6583	49/67	73.1	7/674	1.0	72.1	1.34e-53	1.39e-51	hypothetical protein
+KL10	traA_2	49/67	73.1	7/674	1.0	72.1	1.34e-53	1.39e-51	Pilin
+KL10	group_5508	49/67	73.1	7/674	1.0	72.1	1.34e-53	1.39e-51	hypothetical protein
+KL10	umuC_3~~~umuC_5~~~umuC_4	54/67	80.6	58/674	8.6	72.0	5.31e-38	1.52e-36	Protein UmuC
+KL10	group_5505	53/67	79.1	48/674	7.1	72.0	1.45e-39	4.68e-38	hypothetical protein
+KL10	group_4442	53/67	79.1	48/674	7.1	72.0	1.45e-39	4.68e-38	hypothetical protein
+KL10	group_4441	53/67	79.1	48/674	7.1	72.0	1.45e-39	4.68e-38	hypothetical protein
+KL10	group_4440	53/67	79.1	48/674	7.1	72.0	1.45e-39	4.68e-38	hypothetical protein
+KL10	group_4439	53/67	79.1	48/674	7.1	72.0	1.45e-39	4.68e-38	hypothetical protein
+KL10	group_4437	53/67	79.1	48/674	7.1	72.0	1.45e-39	4.68e-38	hypothetical protein
+KL10	group_4436	53/67	79.1	48/674	7.1	72.0	1.45e-39	4.68e-38	hypothetical protein
+KL10	group_4434	53/67	79.1	48/674	7.1	72.0	1.45e-39	4.68e-38	hypothetical protein
+KL10	group_4433	53/67	79.1	48/674	7.1	72.0	1.45e-39	4.68e-38	hypothetical protein
+KL10	group_4432	53/67	79.1	48/674	7.1	72.0	1.45e-39	4.68e-38	hypothetical protein
+KL10	group_4431	53/67	79.1	48/674	7.1	72.0	1.45e-39	4.68e-38	hypothetical protein
+KL10	group_4391	53/67	79.1	48/674	7.1	72.0	1.45e-39	4.68e-38	hypothetical protein
+KL10	xerC_2~~~xerD_3~~~xerC_5	53/67	79.1	48/674	7.1	72.0	1.45e-39	4.68e-38	Tyrosine recombinase XerC;Tyrosine recombinase XerD
+KL10	group_4443	53/67	79.1	48/674	7.1	72.0	1.45e-39	4.68e-38	hypothetical protein
+KL10	group_4438	53/67	79.1	48/674	7.1	72.0	1.45e-39	4.68e-38	hypothetical protein
+KL10	group_5511	53/67	79.1	48/674	7.1	72.0	1.45e-39	4.68e-38	hypothetical protein
+KL10	addA~~~rep_2	53/67	79.1	48/674	7.1	72.0	1.45e-39	4.68e-38	ATP-dependent helicase/nuclease subunit A;ATP-dependent DNA helicase Rep
+KL10	group_4449	53/67	79.1	48/674	7.1	72.0	1.45e-39	4.68e-38	3'-5' exonuclease DinG
+KL10	group_4448	53/67	79.1	48/674	7.1	72.0	1.45e-39	4.68e-38	hypothetical protein
+KL10	tus_1	53/67	79.1	48/674	7.1	72.0	1.45e-39	4.68e-38	DNA replication terminus site-binding protein
+KL10	smc_4~~~smc	53/67	79.1	48/674	7.1	72.0	1.45e-39	4.68e-38	Chromosome partition protein Smc
+KL10	group_4445	53/67	79.1	48/674	7.1	72.0	1.45e-39	4.68e-38	hypothetical protein
+KL10	group_4444	53/67	79.1	48/674	7.1	72.0	1.45e-39	4.68e-38	hypothetical protein
+KL10	traJ_2	49/67	73.1	8/674	1.2	71.9	9.27e-53	9.41e-51	Protein TraJ
+KL10	group_2468	49/67	73.1	8/674	1.2	71.9	9.27e-53	9.41e-51	hypothetical protein
+KL10	group_5500	53/67	79.1	49/674	7.3	71.8	2.96e-39	9.10e-38	hypothetical protein
+KL10	group_5498	53/67	79.1	49/674	7.3	71.8	2.96e-39	9.10e-38	hypothetical protein
+KL10	group_5497	53/67	79.1	49/674	7.3	71.8	2.96e-39	9.10e-38	hypothetical protein
+KL10	group_4430	53/67	79.1	49/674	7.3	71.8	2.96e-39	9.10e-38	hypothetical protein
+KL10	group_4428	53/67	79.1	49/674	7.3	71.8	2.96e-39	9.10e-38	hypothetical protein
+KL10	group_4427	53/67	79.1	49/674	7.3	71.8	2.96e-39	9.10e-38	hypothetical protein
+KL10	group_4426	53/67	79.1	49/674	7.3	71.8	2.96e-39	9.10e-38	hypothetical protein
+KL10	group_4393	53/67	79.1	49/674	7.3	71.8	2.96e-39	9.10e-38	Sporulation initiation inhibitor protein Soj
+KL10	group_4425	53/67	79.1	49/674	7.3	71.8	2.96e-39	9.10e-38	hypothetical protein
+KL10	group_4424	53/67	79.1	49/674	7.3	71.8	2.96e-39	9.10e-38	hypothetical protein
+KL10	group_4394	53/67	79.1	49/674	7.3	71.8	2.96e-39	9.10e-38	hypothetical protein
+KL10	group_6059	53/67	79.1	49/674	7.3	71.8	2.96e-39	9.10e-38	hypothetical protein
+KL10	traD~~~traD_2	50/67	74.6	19/674	2.8	71.8	5.19e-47	3.30e-45	Coupling protein TraD
+KL10	group_3035	59/67	88.1	110/674	16.3	71.7	2.25e-33	5.59e-32	hypothetical protein
+KL10	group_3034	59/67	88.1	110/674	16.3	71.7	2.25e-33	5.59e-32	hypothetical protein
+KL10	group_4646	53/67	79.1	50/674	7.4	71.7	5.97e-39	1.75e-37	hypothetical protein
+KL10	group_4423	53/67	79.1	50/674	7.4	71.7	5.97e-39	1.75e-37	hypothetical protein
+KL10	group_4422	53/67	79.1	50/674	7.4	71.7	5.97e-39	1.75e-37	hypothetical protein
+KL10	group_4421	53/67	79.1	50/674	7.4	71.7	5.97e-39	1.75e-37	hypothetical protein
+KL10	group_4420	53/67	79.1	50/674	7.4	71.7	5.97e-39	1.75e-37	hypothetical protein
+KL10	group_4418	53/67	79.1	50/674	7.4	71.7	5.97e-39	1.75e-37	Protein ParB
+KL10	hupB_2	53/67	79.1	50/674	7.4	71.7	5.97e-39	1.75e-37	DNA-binding protein HU-beta
+KL10	noc_2~~~noc_1~~~noc_3	53/67	79.1	50/674	7.4	71.7	5.97e-39	1.75e-37	Nucleoid occlusion protein
+KL10	group_4392	53/67	79.1	50/674	7.4	71.7	5.97e-39	1.75e-37	hypothetical protein
+KL10	group_4419	53/67	79.1	50/674	7.4	71.7	5.97e-39	1.75e-37	hypothetical protein
+KL10	group_4416	53/67	79.1	50/674	7.4	71.7	5.97e-39	1.75e-37	hypothetical protein
+KL10	group_4415	53/67	79.1	50/674	7.4	71.7	5.97e-39	1.75e-37	Putative toxin HigB2
+KL10	group_4414	53/67	79.1	50/674	7.4	71.7	5.97e-39	1.75e-37	hypothetical protein
+KL10	group_4413	53/67	79.1	50/674	7.4	71.7	5.97e-39	1.75e-37	hypothetical protein
+KL10	group_4412	53/67	79.1	50/674	7.4	71.7	5.97e-39	1.75e-37	hypothetical protein
+KL10	group_535	51/67	76.1	30/674	4.5	71.7	3.08e-43	1.54e-41	hypothetical protein
+KL10	group_4518	50/67	74.6	20/674	3.0	71.7	1.77e-46	1.08e-44	hypothetical protein
+KL10	traC_3~~~traC_2	49/67	73.1	10/674	1.5	71.7	3.35e-51	2.99e-49	Protein TraC
+KL10	group_965	49/67	73.1	10/674	1.5	71.7	3.35e-51	2.99e-49	hypothetical protein
+KL10	group_2856	59/67	88.1	111/674	16.5	71.6	3.39e-33	8.39e-32	hypothetical protein
+KL10	group_4497	51/67	76.1	31/674	4.6	71.5	7.95e-43	3.93e-41	hypothetical protein
+KL10	traM_2~~~traM	49/67	73.1	11/674	1.6	71.5	1.78e-50	1.49e-48	Relaxosome protein TraM
+KL10	group_1967	49/67	73.1	11/674	1.6	71.5	1.78e-50	1.49e-48	hypothetical protein
+KL10	group_1681	49/67	73.1	11/674	1.6	71.5	1.78e-50	1.49e-48	hypothetical protein
+KL10	group_2905	49/67	73.1	12/674	1.8	71.4	8.81e-50	6.43e-48	hypothetical protein
+KL10	group_788	49/67	73.1	12/674	1.8	71.4	8.81e-50	6.43e-48	hypothetical protein
+KL10	group_6992	49/67	73.1	12/674	1.8	71.4	8.81e-50	6.43e-48	hypothetical protein
+KL10	group_3042	54/67	80.6	63/674	9.3	71.2	1.14e-36	3.13e-35	hypothetical protein
+KL10	pglX~~~pglX_2~~~pglX_1	66/67	98.5	185/674	27.4	71.1	7.44e-33	1.83e-31	Adenine-specific methyltransferase BrxX;hypothetical protein
+KL10	pglZ	66/67	98.5	185/674	27.4	71.1	7.44e-33	1.83e-31	hypothetical protein;Alkaline phosphatase-like protein BrxZ
+KL10	group_678	66/67	98.5	186/674	27.6	70.9	1.01e-32	2.44e-31	putative ATP-binding protein BrxC
+KL10	brxB	66/67	98.5	187/674	27.7	70.8	1.36e-32	3.27e-31	BREX protein BrxB
+KL10	brxA	66/67	98.5	187/674	27.7	70.8	1.36e-32	3.27e-31	BREX protein BrxA
+KL10	group_1757	50/67	74.6	26/674	3.9	70.8	1.45e-43	7.42e-42	hypothetical protein
+KL10	group_5682	63/67	94.0	158/674	23.4	70.6	1.76e-31	4.09e-30	hypothetical protein
+KL10	ceaC~~~colE7	59/67	88.1	118/674	17.5	70.6	5.59e-32	1.34e-30	Colicin E3;Colicin-E7
+KL10	traV~~~traV_2	50/67	74.6	27/674	4.0	70.6	4.02e-43	2.00e-41	Protein TraV
+KL10	bla_5~~~bla_3	55/67	82.1	78/674	11.6	70.5	2.12e-34	5.56e-33	hypothetical protein;Beta-lactamase OXA-18
+KL10	ylpA~~~ylpA_2	50/67	74.6	28/674	4.2	70.5	1.09e-42	5.27e-41	Lipoprotein YlpA
+KL10	group_4337	50/67	74.6	28/674	4.2	70.5	1.09e-42	5.27e-41	hypothetical protein
+KL10	group_929	65/67	97.0	180/674	26.7	70.3	1.08e-31	2.57e-30	hypothetical protein
+KL10	group_4496	65/67	97.0	181/674	26.9	70.2	1.46e-31	3.40e-30	hypothetical protein
+KL10	group_4326	55/67	82.1	80/674	11.9	70.2	5.84e-34	1.47e-32	Protein TraS
+KL10	group_4686	54/67	80.6	70/674	10.4	70.2	6.21e-35	1.64e-33	hypothetical protein
+KL10	traI~~~traI_2~~~traI_1	50/67	74.6	30/674	4.5	70.2	7.54e-42	3.42e-40	Multifunctional conjugation protein TraI;hypothetical protein
+KL10	group_4581	50/67	74.6	30/674	4.5	70.2	7.54e-42	3.42e-40	hypothetical protein
+KL10	group_4339	50/67	74.6	30/674	4.5	70.2	7.54e-42	3.42e-40	hypothetical protein
+KL10	group_3301	50/67	74.6	30/674	4.5	70.2	7.54e-42	3.42e-40	hypothetical protein
+KL10	group_2242	50/67	74.6	30/674	4.5	70.2	7.54e-42	3.42e-40	hypothetical protein
+KL10	pyrC_2	49/67	73.1	20/674	3.0	70.2	4.73e-45	2.67e-43	Dihydroorotase
+KL10	group_6543	49/67	73.1	20/674	3.0	70.2	4.73e-45	2.67e-43	N-carbamoyl-L-amino-acid amidohydrolase
+KL10	group_6581	65/67	97.0	182/674	27.0	70.0	1.97e-31	4.56e-30	hypothetical protein
+KL10	group_6004	50/67	74.6	31/674	4.6	70.0	1.92e-41	8.31e-40	hypothetical protein
+KL10	group_4338	50/67	74.6	31/674	4.6	70.0	1.92e-41	8.31e-40	hypothetical protein
+KL10	group_2773	50/67	74.6	31/674	4.6	70.0	1.92e-41	8.31e-40	hypothetical protein
+KL10	group_2504	50/67	74.6	31/674	4.6	70.0	1.92e-41	8.31e-40	hypothetical protein
+KL10	group_6503	50/67	74.6	32/674	4.7	69.9	4.80e-41	2.04e-39	DNA-invertase hin
+KL10	tfaE	50/67	74.6	32/674	4.7	69.9	4.80e-41	2.04e-39	Prophage tail fiber assembly protein TfaE
+KL10	group_299	50/67	74.6	32/674	4.7	69.9	4.80e-41	2.04e-39	hypothetical protein
+KL10	imm~~~cim	59/67	88.1	123/674	18.2	69.8	3.80e-31	8.46e-30	Colicin E3 immunity protein;Cloacin immunity protein
+KL10	group_2344	59/67	88.1	123/674	18.2	69.8	3.80e-31	8.46e-30	hypothetical protein
+KL10	group_530	59/67	88.1	123/674	18.2	69.8	3.80e-31	8.46e-30	hypothetical protein
+KL10	group_205	65/67	97.0	184/674	27.3	69.7	3.59e-31	8.05e-30	hypothetical protein
+KL10	group_449	65/67	97.0	184/674	27.3	69.7	3.59e-31	8.05e-30	hypothetical protein
+KL10	wapA~~~rhsC	51/67	76.1	43/674	6.4	69.7	1.85e-38	5.29e-37	hypothetical protein;tRNA(Glu)-specific nuclease WapA;Putative deoxyribonuclease RhsC
+KL10	group_3859	51/67	76.1	43/674	6.4	69.7	1.85e-38	5.29e-37	hypothetical protein
+KL10	group_5128	48/67	71.6	13/674	1.9	69.7	1.16e-47	7.92e-46	hypothetical protein
+KL10	abgT_2	47/67	70.1	3/674	0.4	69.7	1.57e-54	1.92e-52	p-aminobenzoyl-glutamate transport protein
+KL10	group_3620	65/67	97.0	185/674	27.4	69.6	4.83e-31	1.07e-29	hypothetical protein
+KL10	group_5738	65/67	97.0	185/674	27.4	69.6	4.83e-31	1.07e-29	hypothetical protein
+KL10	group_274	65/67	97.0	185/674	27.4	69.6	4.83e-31	1.07e-29	hypothetical protein
+KL10	group_2347	52/67	77.6	54/674	8.0	69.6	1.88e-36	5.13e-35	LexA repressor;putative HTH-type transcriptional regulator
+KL10	group_3697	53/67	79.1	64/674	9.5	69.6	4.22e-35	1.13e-33	hypothetical protein
+KL10	group_3334	50/67	74.6	34/674	5.0	69.6	2.83e-40	1.17e-38	hypothetical protein
+KL10	group_2144	50/67	74.6	34/674	5.0	69.6	2.83e-40	1.17e-38	hypothetical protein
+KL10	group_6633	50/67	74.6	35/674	5.2	69.4	6.71e-40	2.40e-38	hypothetical protein
+KL10	group_5713	50/67	74.6	35/674	5.2	69.4	6.71e-40	2.40e-38	hypothetical protein
+KL10	group_5544	50/67	74.6	35/674	5.2	69.4	6.71e-40	2.40e-38	hypothetical protein
+KL10	group_5532	50/67	74.6	35/674	5.2	69.4	6.71e-40	2.40e-38	hypothetical protein
+KL10	group_5212	50/67	74.6	35/674	5.2	69.4	6.71e-40	2.40e-38	hypothetical protein
+KL10	group_5054	50/67	74.6	35/674	5.2	69.4	6.71e-40	2.40e-38	hypothetical protein
+KL10	group_2991	50/67	74.6	35/674	5.2	69.4	6.71e-40	2.40e-38	hypothetical protein
+KL10	group_2971	50/67	74.6	35/674	5.2	69.4	6.71e-40	2.40e-38	hypothetical protein
+KL10	group_2899	50/67	74.6	35/674	5.2	69.4	6.71e-40	2.40e-38	hypothetical protein
+KL10	group_2749	50/67	74.6	35/674	5.2	69.4	6.71e-40	2.40e-38	hypothetical protein
+KL10	group_2673	50/67	74.6	35/674	5.2	69.4	6.71e-40	2.40e-38	hypothetical protein
+KL10	group_2376	50/67	74.6	35/674	5.2	69.4	6.71e-40	2.40e-38	hypothetical protein
+KL10	group_2348	50/67	74.6	35/674	5.2	69.4	6.71e-40	2.40e-38	hypothetical protein
+KL10	group_2294	50/67	74.6	35/674	5.2	69.4	6.71e-40	2.40e-38	hypothetical protein
+KL10	group_2205	50/67	74.6	35/674	5.2	69.4	6.71e-40	2.40e-38	hypothetical protein
+KL10	group_2187	50/67	74.6	35/674	5.2	69.4	6.71e-40	2.40e-38	hypothetical protein
+KL10	group_2148	50/67	74.6	35/674	5.2	69.4	6.71e-40	2.40e-38	hypothetical protein
+KL10	group_2141	50/67	74.6	35/674	5.2	69.4	6.71e-40	2.40e-38	hypothetical protein
+KL10	group_2049	50/67	74.6	35/674	5.2	69.4	6.71e-40	2.40e-38	hypothetical protein
+KL10	group_2008	50/67	74.6	35/674	5.2	69.4	6.71e-40	2.40e-38	hypothetical protein
+KL10	group_2007	50/67	74.6	35/674	5.2	69.4	6.71e-40	2.40e-38	hypothetical protein
+KL10	group_1926	50/67	74.6	35/674	5.2	69.4	6.71e-40	2.40e-38	hypothetical protein
+KL10	group_1783	50/67	74.6	35/674	5.2	69.4	6.71e-40	2.40e-38	hypothetical protein
+KL10	group_1782	50/67	74.6	35/674	5.2	69.4	6.71e-40	2.40e-38	hypothetical protein
+KL10	dam_2~~~dam_3~~~dam_1	50/67	74.6	35/674	5.2	69.4	6.71e-40	2.40e-38	DNA adenine methylase
+KL10	group_1602	50/67	74.6	35/674	5.2	69.4	6.71e-40	2.40e-38	Putative prophage major tail sheath protein
+KL10	group_699	50/67	74.6	35/674	5.2	69.4	6.71e-40	2.40e-38	hypothetical protein
+KL10	group_538	50/67	74.6	35/674	5.2	69.4	6.71e-40	2.40e-38	putative protein YbiI
+KL10	smc~~~smc_1~~~smc_2	48/67	71.6	15/674	2.2	69.4	2.04e-46	1.24e-44	Chromosome partition protein Smc
+KL10	group_1956	47/67	70.1	5/674	0.7	69.4	1.97e-52	1.96e-50	hypothetical protein
+KL10	flu_2~~~flu_3	65/67	97.0	187/674	27.7	69.3	8.71e-31	1.88e-29	Antigen 43
+KL10	group_2853	65/67	97.0	187/674	27.7	69.3	8.71e-31	1.88e-29	hypothetical protein
+KL10	klcA_2	65/67	97.0	187/674	27.7	69.3	8.71e-31	1.88e-29	Antirestriction protein KlcA
+KL10	group_1625	47/67	70.1	6/674	0.9	69.3	1.69e-51	1.61e-49	hypothetical protein
+KL10	group_131	47/67	70.1	6/674	0.9	69.3	1.69e-51	1.61e-49	hypothetical protein
+KL10	group_116	47/67	70.1	6/674	0.9	69.3	1.69e-51	1.61e-49	hypothetical protein
+KL10	group_2332	58/67	86.6	118/674	17.5	69.1	1.18e-30	2.51e-29	hypothetical protein
+KL10	era_2~~~era_3	65/67	97.0	190/674	28.2	68.8	2.09e-30	4.40e-29	hypothetical protein;GTPase Era
+KL10	group_3638	48/67	71.6	19/674	2.8	68.8	3.60e-44	1.95e-42	hypothetical protein
+KL10	group_2796	47/67	70.1	9/674	1.3	68.8	5.11e-49	3.68e-47	hypothetical protein
+KL10	group_2277	47/67	70.1	9/674	1.3	68.8	5.11e-49	3.68e-47	hypothetical protein
+KL10	pyrK	48/67	71.6	20/674	3.0	68.7	1.19e-43	6.14e-42	Dihydroorotate dehydrogenase B (NAD(+)) electron transfer subunit
+KL10	group_6389	48/67	71.6	20/674	3.0	68.7	1.19e-43	6.14e-42	hypothetical protein
+KL10	pyrD_2	48/67	71.6	20/674	3.0	68.7	1.19e-43	6.14e-42	Dihydroorotate dehydrogenase B (NAD(+)) catalytic subunit
+KL10	hha_2	64/67	95.5	182/674	27.0	68.5	8.61e-30	1.74e-28	Hemolysin expression-modulating protein Hha
+KL10	group_3249	49/67	73.1	31/674	4.6	68.5	4.36e-40	1.75e-38	hypothetical protein
+KL10	group_6177	47/67	70.1	11/674	1.6	68.5	1.45e-47	9.64e-46	hypothetical protein
+KL10	group_2797	47/67	70.1	11/674	1.6	68.5	1.45e-47	9.64e-46	hypothetical protein
+KL10	clpP_2~~~clpP_1	47/67	70.1	11/674	1.6	68.5	1.45e-47	9.64e-46	ATP-dependent Clp protease proteolytic subunit
+KL10	group_2066	47/67	70.1	11/674	1.6	68.5	1.45e-47	9.64e-46	hypothetical protein
+KL10	group_2984	54/67	80.6	82/674	12.2	68.4	2.95e-32	7.08e-31	hypothetical protein
+KL10	group_1727	55/67	82.1	93/674	13.8	68.3	2.65e-31	6.05e-30	hypothetical protein
+KL10	group_2825	64/67	95.5	184/674	27.3	68.2	1.55e-29	3.09e-28	hypothetical protein
+KL10	group_4729	59/67	88.1	134/674	19.9	68.2	2.05e-29	4.07e-28	hypothetical protein
+KL10	group_4455	50/67	74.6	43/674	6.4	68.2	3.83e-37	1.06e-35	hypothetical protein
+KL10	group_3116	50/67	74.6	43/674	6.4	68.2	3.83e-37	1.06e-35	hypothetical protein
+KL10	group_3037	50/67	74.6	43/674	6.4	68.2	3.83e-37	1.06e-35	hypothetical protein
+KL10	group_2859	50/67	74.6	43/674	6.4	68.2	3.83e-37	1.06e-35	hypothetical protein
+KL10	group_2728	50/67	74.6	43/674	6.4	68.2	3.83e-37	1.06e-35	hypothetical protein
+KL10	group_3656	59/67	88.1	135/674	20.0	68.0	2.90e-29	5.66e-28	hypothetical protein
+KL10	rop~~~rop_2	59/67	88.1	136/674	20.2	67.9	4.10e-29	7.85e-28	Regulatory protein rop
+KL10	group_3018	64/67	95.5	187/674	27.7	67.8	3.69e-29	7.12e-28	hypothetical protein
+KL10	group_2364	64/67	95.5	187/674	27.7	67.8	3.69e-29	7.12e-28	hypothetical protein
+KL10	group_2748	50/67	74.6	47/674	7.0	67.7	6.71e-36	1.81e-34	Plasmid segregation protein ParM
+KL10	stbB~~~stbB_2	50/67	74.6	47/674	7.0	67.7	6.71e-36	1.81e-34	Protein StbB
+KL10	group_3323	58/67	86.6	129/674	19.1	67.4	6.74e-29	1.27e-27	hypothetical protein
+KL10	group_2403	50/67	74.6	50/674	7.4	67.2	5.11e-35	1.36e-33	hypothetical protein
+KL10	niaP_2~~~nanX_2	47/67	70.1	20/674	3.0	67.2	2.84e-42	1.35e-40	Putative niacin/nicotinamide transporter NiaP;Sialic acid transporter NanX
+KL10	group_3290	47/67	70.1	20/674	3.0	67.2	2.84e-42	1.35e-40	hypothetical protein
+KL10	traV_1~~~traV~~~traV_2	57/67	85.1	122/674	18.1	67.0	9.67e-29	1.80e-27	Protein TraV
+KL10	group_3377	47/67	70.1	21/674	3.1	67.0	8.92e-42	4.02e-40	hypothetical protein
+KL10	group_1877	50/67	74.6	52/674	7.7	66.9	1.88e-34	4.95e-33	hypothetical protein
+KL10	group_1116	50/67	74.6	52/674	7.7	66.9	1.88e-34	4.95e-33	hypothetical protein
+KL10	group_2981	54/67	80.6	93/674	13.8	66.8	4.52e-30	9.24e-29	hypothetical protein
+KL10	group_3785	57/67	85.1	124/674	18.4	66.7	1.99e-28	3.66e-27	hypothetical protein
+KL10	lexA_2	57/67	85.1	124/674	18.4	66.7	1.99e-28	3.66e-27	LexA repressor;putative HTH-type transcriptional regulator
+KL10	rop_4~~~rop~~~rop_1~~~rop_3	50/67	74.6	54/674	8.0	66.6	6.69e-34	1.68e-32	Regulatory protein rop
+KL10	group_4375	49/67	73.1	44/674	6.5	66.6	1.53e-35	4.10e-34	hypothetical protein
+KL10	group_4359	49/67	73.1	44/674	6.5	66.6	1.53e-35	4.10e-34	hypothetical protein
+KL10	group_584	54/67	80.6	95/674	14.1	66.5	1.07e-29	2.15e-28	hypothetical protein
+KL10	group_568	52/67	77.6	75/674	11.1	66.5	2.79e-31	6.34e-30	hypothetical protein
+KL10	group_2547	54/67	80.6	96/674	14.2	66.4	1.64e-29	3.25e-28	hypothetical protein
+KL10	dam_3~~~dam_2~~~dam_1	59/67	88.1	147/674	21.8	66.2	1.60e-27	2.85e-26	hypothetical protein;DNA adenine methylase
+KL10	group_1433	54/67	80.6	97/674	14.4	66.2	2.49e-29	4.90e-28	hypothetical protein
+KL10	group_4330	62/67	92.5	178/674	26.4	66.1	2.30e-27	4.03e-26	hypothetical protein
+KL10	group_4624	59/67	88.1	148/674	22.0	66.1	2.21e-27	3.88e-26	hypothetical protein
+KL10	rusA~~~rusA_2	59/67	88.1	148/674	22.0	66.1	2.21e-27	3.88e-26	Crossover junction endodeoxyribonuclease RusA
+KL10	group_6971	47/67	70.1	27/674	4.0	66.1	4.67e-39	1.43e-37	hypothetical protein
+KL10	group_2915	49/67	73.1	48/674	7.1	66.0	2.44e-34	6.38e-33	hypothetical protein
+KL10	btuB_2~~~btuB_1~~~pfeA	47/67	70.1	28/674	4.2	66.0	1.21e-38	3.50e-37	Vitamin B12 transporter BtuB;hypothetical protein;Ferric enterobactin receptor
+KL10	group_101	47/67	70.1	28/674	4.2	66.0	1.21e-38	3.50e-37	hypothetical protein
+KL10	group_5959	49/67	73.1	49/674	7.3	65.9	4.75e-34	1.21e-32	hypothetical protein
+KL10	group_3929	45/67	67.2	11/674	1.6	65.5	9.62e-45	5.36e-43	IS110 family transposase ISKpn43
+KL10	group_2775	58/67	86.6	143/674	21.2	65.4	7.66e-27	1.30e-25	hypothetical protein
+KL10	group_1671	54/67	80.6	103/674	15.3	65.3	2.89e-28	5.27e-27	Tyrosine recombinase XerD
+KL10	noc_1~~~noc~~~noc_3~~~noc_2	50/67	74.6	63/674	9.3	65.3	1.33e-31	3.10e-30	Nucleoid occlusion protein;hypothetical protein
+KL10	group_4785	62/67	92.5	184/674	27.3	65.2	1.26e-26	2.13e-25	hypothetical protein
+KL10	psiB~~~psiB_1~~~psiB_3	50/67	74.6	64/674	9.5	65.1	2.30e-31	5.28e-30	Protein PsiB
+KL10	group_3065	49/67	73.1	54/674	8.0	65.1	1.14e-32	2.77e-31	hypothetical protein
+KL10	group_5463	48/67	71.6	44/674	6.5	65.1	2.76e-34	7.04e-33	hypothetical protein
+KL10	group_5461	48/67	71.6	44/674	6.5	65.1	2.76e-34	7.04e-33	hypothetical protein
+KL10	group_5459	48/67	71.6	44/674	6.5	65.1	2.76e-34	7.04e-33	hypothetical protein
+KL10	group_4644	48/67	71.6	44/674	6.5	65.1	2.76e-34	7.04e-33	hypothetical protein
+KL10	group_4382	48/67	71.6	44/674	6.5	65.1	2.76e-34	7.04e-33	hypothetical protein
+KL10	group_4381	48/67	71.6	44/674	6.5	65.1	2.76e-34	7.04e-33	hypothetical protein
+KL10	group_4380	48/67	71.6	44/674	6.5	65.1	2.76e-34	7.04e-33	hypothetical protein
+KL10	group_4378	48/67	71.6	44/674	6.5	65.1	2.76e-34	7.04e-33	hypothetical protein
+KL10	group_4377	48/67	71.6	44/674	6.5	65.1	2.76e-34	7.04e-33	hypothetical protein
+KL10	group_3215	51/67	76.1	75/674	11.1	65.0	4.40e-30	9.01e-29	hypothetical protein
+KL10	group_4383	48/67	71.6	45/674	6.7	65.0	5.54e-34	1.40e-32	hypothetical protein
+KL10	yhdJ~~~ccrMIM~~~ccrMIM_2	50/67	74.6	66/674	9.8	64.8	6.79e-31	1.48e-29	hypothetical protein;DNA adenine methyltransferase YhdJ;DNA methyltransferase CcrM
+KL10	group_2990	50/67	74.6	66/674	9.8	64.8	6.79e-31	1.48e-29	hypothetical protein
+KL10	group_2970	50/67	74.6	66/674	9.8	64.8	6.79e-31	1.48e-29	hypothetical protein
+KL10	group_2665	50/67	74.6	66/674	9.8	64.8	6.79e-31	1.48e-29	hypothetical protein
+KL10	group_3403	56/67	83.6	127/674	18.8	64.7	9.15e-27	1.55e-25	hypothetical protein
+KL10	group_3651	54/67	80.6	107/674	15.9	64.7	1.38e-27	2.47e-26	hypothetical protein
+KL10	group_2768	50/67	74.6	67/674	9.9	64.7	1.15e-30	2.47e-29	hypothetical protein
+KL10	group_2767	50/67	74.6	67/674	9.9	64.7	1.15e-30	2.47e-29	hypothetical protein
+KL10	klcA_2~~~klcA_4	50/67	74.6	67/674	9.9	64.7	1.15e-30	2.47e-29	Antirestriction protein KlcA
+KL10	group_4744	59/67	88.1	158/674	23.4	64.6	4.92e-26	8.08e-25	hypothetical protein
+KL10	group_4741	59/67	88.1	158/674	23.4	64.6	4.92e-26	8.08e-25	hypothetical protein
+KL10	group_4699	54/67	80.6	108/674	16.0	64.6	2.03e-27	3.58e-26	hypothetical protein
+KL10	group_2619	50/67	74.6	68/674	10.1	64.5	1.95e-30	4.11e-29	hypothetical protein
+KL10	group_4703	54/67	80.6	109/674	16.2	64.4	2.96e-27	5.14e-26	hypothetical protein
+KL10	group_1902	49/67	73.1	59/674	8.8	64.4	2.21e-31	5.08e-30	hypothetical protein
+KL10	group_21	49/67	73.1	59/674	8.8	64.4	2.21e-31	5.08e-30	hypothetical protein
+KL10	ccdB~~~ccdB_2	62/67	92.5	191/674	28.3	64.2	8.65e-26	1.38e-24	Toxin CcdB
+KL10	ccdA~~~ccdA_2	62/67	92.5	191/674	28.3	64.2	8.65e-26	1.38e-24	Antitoxin CcdA;hypothetical protein
+KL10	flmA_1~~~flmA	50/67	74.6	70/674	10.4	64.2	5.46e-30	1.11e-28	Stable plasmid inheritance protein
+KL10	group_4610	62/67	92.5	192/674	28.5	64.1	1.13e-25	1.79e-24	hypothetical protein
+KL10	group_4853	50/67	74.6	71/674	10.5	64.1	9.05e-30	1.82e-28	Replicative helicase loader DnaC
+KL10	cysS_3	44/67	65.7	11/674	1.6	64.0	2.31e-43	1.17e-41	Cysteine--tRNA ligase
+KL10	cysS_3~~~cysS_2	44/67	65.7	11/674	1.6	64.0	2.31e-43	1.17e-41	Cysteine--tRNA ligase
+KL10	group_6438	43/67	64.2	2/674	0.3	63.9	7.46e-50	5.58e-48	Oligopeptide transport ATP-binding protein OppF
+KL10	nikA_2	43/67	64.2	2/674	0.3	63.9	7.46e-50	5.58e-48	hypothetical protein;Nickel-binding protein NikA
+KL10	group_5672	43/67	64.2	2/674	0.3	63.9	7.46e-50	5.58e-48	hypothetical protein
+KL10	group_5010	43/67	64.2	2/674	0.3	63.9	7.46e-50	5.58e-48	hypothetical protein
+KL10	oppD_2	43/67	64.2	2/674	0.3	63.9	7.46e-50	5.58e-48	Oligopeptide transport ATP-binding protein OppD
+KL10	group_3884	43/67	64.2	2/674	0.3	63.9	7.46e-50	5.58e-48	Aldo-keto reductase/MSMEI_2347
+KL10	group_554	43/67	64.2	2/674	0.3	63.9	7.46e-50	5.58e-48	hypothetical protein
+KL10	group_3404	50/67	74.6	73/674	10.8	63.8	2.45e-29	4.83e-28	hypothetical protein
+KL10	group_3650	50/67	74.6	73/674	10.8	63.8	2.45e-29	4.83e-28	hypothetical protein
+KL10	group_2046	57/67	85.1	144/674	21.4	63.7	1.65e-25	2.58e-24	hypothetical protein
+KL10	group_3156	55/67	82.1	124/674	18.4	63.7	4.71e-26	7.77e-25	hypothetical protein
+KL10	group_3441	50/67	74.6	74/674	11.0	63.6	3.99e-29	7.65e-28	hypothetical protein
+KL10	group_2895	50/67	74.6	74/674	11.0	63.6	3.99e-29	7.65e-28	hypothetical protein
+KL10	group_1945	50/67	74.6	74/674	11.0	63.6	3.99e-29	7.65e-28	hypothetical protein
+KL10	group_3990	49/67	73.1	64/674	9.5	63.6	3.53e-30	7.41e-29	hypothetical protein
+KL10	group_2934	48/67	71.6	54/674	8.0	63.6	1.83e-31	4.25e-30	hypothetical protein
+KL10	group_4376	47/67	70.1	44/674	6.5	63.6	4.69e-33	1.16e-31	hypothetical protein
+KL10	group_4074	54/67	80.6	115/674	17.1	63.5	2.72e-26	4.54e-25	hypothetical protein
+KL10	group_3796	50/67	74.6	75/674	11.1	63.5	6.47e-29	1.22e-27	hypothetical protein
+KL10	group_3163	50/67	74.6	75/674	11.1	63.5	6.47e-29	1.22e-27	hypothetical protein
+KL10	group_3122	50/67	74.6	75/674	11.1	63.5	6.47e-29	1.22e-27	hypothetical protein
+KL10	group_3050	50/67	74.6	75/674	11.1	63.5	6.47e-29	1.22e-27	hypothetical protein
+KL10	group_3610	49/67	73.1	65/674	9.6	63.5	6.03e-30	1.22e-28	hypothetical protein
+KL10	group_4645	47/67	70.1	45/674	6.7	63.5	9.30e-33	2.26e-31	hypothetical protein
+KL10	group_7029	50/67	74.6	76/674	11.3	63.4	1.04e-28	1.94e-27	hypothetical protein
+KL10	group_3185	50/67	74.6	76/674	11.3	63.4	1.04e-28	1.94e-27	hypothetical protein
+KL10	group_3734	48/67	71.6	56/674	8.3	63.3	6.01e-31	1.32e-29	hypothetical protein
+KL10	group_2611	48/67	71.6	56/674	8.3	63.3	6.01e-31	1.32e-29	hypothetical protein
+KL10	group_2387	43/67	64.2	6/674	0.9	63.3	9.18e-46	5.50e-44	hypothetical protein
+KL10	group_3505	50/67	74.6	77/674	11.4	63.2	1.68e-28	3.09e-27	hypothetical protein
+KL10	group_3199	50/67	74.6	77/674	11.4	63.2	1.68e-28	3.09e-27	hypothetical protein
+KL10	group_1882	48/67	71.6	57/674	8.5	63.2	1.07e-30	2.32e-29	hypothetical protein
+KL10	group_5636	43/67	64.2	8/674	1.2	63.0	3.90e-44	2.08e-42	hypothetical protein
+KL10	group_5311	43/67	64.2	8/674	1.2	63.0	3.90e-44	2.08e-42	hypothetical protein
+KL10	group_1391	43/67	64.2	8/674	1.2	63.0	3.90e-44	2.08e-42	hypothetical protein
+KL10	dnaC_2~~~dnaA_1~~~dnaC_3~~~dnaA_2	54/67	80.6	119/674	17.7	62.9	1.13e-25	1.79e-24	Replicative helicase loader DnaC;Chromosomal replication initiator protein DnaA;hypothetical protein
+KL10	group_5317	54/67	80.6	120/674	17.8	62.8	1.60e-25	2.52e-24	hypothetical protein
+KL10	group_4005	50/67	74.6	80/674	11.9	62.8	6.72e-28	1.21e-26	IS481 family transposase ISKpn27
+KL10	group_2037	48/67	71.6	60/674	8.9	62.7	5.87e-30	1.19e-28	hypothetical protein
+KL10	group_8211	42/67	62.7	0/674	0.0	62.7	2.26e-51	2.09e-49	hypothetical protein
+KL10	era_3	43/67	64.2	11/674	1.6	62.5	5.29e-42	2.46e-40	hypothetical protein;GTPase Era
+KL10	group_1823	43/67	64.2	11/674	1.6	62.5	5.29e-42	2.46e-40	Putative flavoprotein monooxygenase
+KL10	group_1785	43/67	64.2	11/674	1.6	62.5	5.29e-42	2.46e-40	hypothetical protein
+KL10	group_843	43/67	64.2	11/674	1.6	62.5	5.29e-42	2.46e-40	hypothetical protein
+KL10	zur_2	43/67	64.2	12/674	1.8	62.4	2.34e-41	1.01e-39	Zinc uptake regulation protein
+KL10	mdtH_3	42/67	62.7	2/674	0.3	62.4	1.99e-48	1.38e-46	Multidrug resistance protein MdtH
+KL10	group_1848	49/67	73.1	73/674	10.8	62.3	3.43e-28	6.25e-27	hypothetical protein
+KL10	group_1726	49/67	73.1	73/674	10.8	62.3	3.43e-28	6.25e-27	hypothetical protein
+KL10	group_5671	48/67	71.6	63/674	9.3	62.3	3.00e-29	5.83e-28	hypothetical protein
+KL10	group_5717	54/67	80.6	124/674	18.4	62.2	6.30e-25	9.65e-24	hypothetical protein
+KL10	group_4709	54/67	80.6	124/674	18.4	62.2	6.30e-25	9.65e-24	hypothetical protein
+KL10	group_4076	54/67	80.6	124/674	18.4	62.2	6.30e-25	9.65e-24	hypothetical protein
+KL10	group_4750	54/67	80.6	124/674	18.4	62.2	6.30e-25	9.65e-24	hypothetical protein;Anti-CBASS protein Acb1
+KL10	group_2864	49/67	73.1	74/674	11.0	62.2	5.54e-28	1.00e-26	hypothetical protein
+KL10	recD2~~~recD2_1	49/67	73.1	74/674	11.0	62.2	5.54e-28	1.00e-26	hypothetical protein;ATP-dependent RecD2 DNA helicase
+KL10	group_5695	54/67	80.6	125/674	18.5	62.1	8.82e-25	1.32e-23	hypothetical protein
+KL10	group_4681	54/67	80.6	125/674	18.5	62.1	8.82e-25	1.32e-23	hypothetical protein
+KL10	group_4185	54/67	80.6	125/674	18.5	62.1	8.82e-25	1.32e-23	hypothetical protein
+KL10	group_4069	54/67	80.6	125/674	18.5	62.1	8.82e-25	1.32e-23	hypothetical protein
+KL10	group_4068	54/67	80.6	125/674	18.5	62.1	8.82e-25	1.32e-23	hypothetical protein
+KL10	group_1496	54/67	80.6	125/674	18.5	62.1	8.82e-25	1.32e-23	hypothetical protein
+KL10	group_2933	50/67	74.6	85/674	12.6	62.0	6.19e-27	1.05e-25	hypothetical protein
+KL10	group_2610	50/67	74.6	85/674	12.6	62.0	6.19e-27	1.05e-25	hypothetical protein
+KL10	group_3252	49/67	73.1	75/674	11.1	62.0	8.91e-28	1.60e-26	hypothetical protein
+KL10	group_6958	48/67	71.6	65/674	9.6	62.0	8.59e-29	1.61e-27	hypothetical protein
+KL10	group_3208	49/67	73.1	76/674	11.3	61.9	1.42e-27	2.54e-26	hypothetical protein
+KL10	group_4745	54/67	80.6	128/674	19.0	61.6	2.38e-24	3.51e-23	hypothetical protein
+KL10	group_3948	49/67	73.1	78/674	11.6	61.6	3.58e-27	6.16e-26	hypothetical protein
+KL10	group_3955	49/67	73.1	78/674	11.6	61.6	3.58e-27	6.16e-26	hypothetical protein
+KL10	group_4470	49/67	73.1	78/674	11.6	61.6	3.58e-27	6.16e-26	hypothetical protein
+KL10	group_6481	47/67	70.1	58/674	8.6	61.5	2.75e-29	5.38e-28	hypothetical protein
+KL10	group_5230	42/67	62.7	8/674	1.2	61.5	9.10e-43	4.45e-41	hypothetical protein
+KL10	group_1543	42/67	62.7	8/674	1.2	61.5	9.10e-43	4.45e-41	hypothetical protein
+KL10	group_2574	51/67	76.1	99/674	14.7	61.4	1.50e-25	2.36e-24	hypothetical protein
+KL10	group_3947	49/67	73.1	79/674	11.7	61.4	5.63e-27	9.60e-26	hypothetical protein
+KL10	dsbC_2~~~dsbC_1	49/67	73.1	79/674	11.7	61.4	5.63e-27	9.60e-26	Thiol:disulfide interchange protein DsbC;hypothetical protein
+KL10	group_3956	49/67	73.1	79/674	11.7	61.4	5.63e-27	9.60e-26	hypothetical protein
+KL10	group_4478	47/67	70.1	59/674	8.8	61.4	4.80e-29	9.16e-28	hypothetical protein
+KL10	allB	44/67	65.7	30/674	4.5	61.2	4.77e-34	1.21e-32	hypothetical protein;Allantoinase
+KL10	hemB_3~~~hemB_2	44/67	65.7	30/674	4.5	61.2	4.77e-34	1.21e-32	Delta-aminolevulinic acid dehydratase
+KL10	group_4561	41/67	61.2	0/674	0.0	61.2	6.07e-50	4.85e-48	hypothetical protein
+KL10	ligA_3	41/67	61.2	0/674	0.0	61.2	6.07e-50	4.85e-48	DNA ligase
+KL10	group_2664	48/67	71.6	71/674	10.5	61.1	1.74e-27	3.09e-26	hypothetical protein
+KL10	group_6689	44/67	65.7	31/674	4.6	61.1	1.11e-33	2.78e-32	hypothetical protein
+KL10	group_6437	44/67	65.7	31/674	4.6	61.1	1.11e-33	2.78e-32	hypothetical protein
+KL10	group_2620	48/67	71.6	72/674	10.7	61.0	2.81e-27	4.91e-26	hypothetical protein
+KL10	group_3944	47/67	70.1	62/674	9.2	61.0	2.42e-28	4.44e-27	hypothetical protein
+KL10	group_4748	54/67	80.6	133/674	19.7	60.9	1.19e-23	1.71e-22	hypothetical protein
+KL10	yciC_3~~~yciC_1	43/67	64.2	22/674	3.3	60.9	4.57e-36	1.24e-34	Zinc chaperone YciC;hypothetical protein
+KL10	dksA_2	43/67	64.2	22/674	3.3	60.9	4.57e-36	1.24e-34	RNA polymerase-binding transcription factor DksA
+KL10	group_3137	49/67	73.1	83/674	12.3	60.8	3.30e-26	5.45e-25	hypothetical protein
+KL10	virB~~~virB_1	49/67	73.1	83/674	12.3	60.8	3.30e-26	5.45e-25	Virulence regulon transcriptional activator VirB
+KL10	group_2341	49/67	73.1	83/674	12.3	60.8	3.30e-26	5.45e-25	hypothetical protein
+KL10	group_3612	49/67	73.1	84/674	12.5	60.7	5.07e-26	8.23e-25	hypothetical protein
+KL10	group_3599	49/67	73.1	84/674	12.5	60.7	5.07e-26	8.23e-25	hypothetical protein
+KL10	group_3482	49/67	73.1	84/674	12.5	60.7	5.07e-26	8.23e-25	hypothetical protein
+KL10	group_3390	49/67	73.1	84/674	12.5	60.7	5.07e-26	8.23e-25	hypothetical protein
+KL10	group_3016	49/67	73.1	84/674	12.5	60.7	5.07e-26	8.23e-25	hypothetical protein
+KL10	group_2780	49/67	73.1	84/674	12.5	60.7	5.07e-26	8.23e-25	hypothetical protein
+KL10	group_4342	49/67	73.1	84/674	12.5	60.7	5.07e-26	8.23e-25	hypothetical protein
+KL10	group_2644	48/67	71.6	74/674	11.0	60.7	7.22e-27	1.22e-25	hypothetical protein
+KL10	group_2247	49/67	73.1	85/674	12.6	60.5	7.76e-26	1.24e-24	hypothetical protein
+KL10	group_3608	49/67	73.1	85/674	12.6	60.5	7.76e-26	1.24e-24	hypothetical protein
+KL10	group_3108	49/67	73.1	85/674	12.6	60.5	7.76e-26	1.24e-24	hypothetical protein
+KL10	group_2342	49/67	73.1	85/674	12.6	60.5	7.76e-26	1.24e-24	hypothetical protein
+KL10	ecoRIIR_1~~~ecoRIIR~~~ecoRIIR_2	49/67	73.1	85/674	12.6	60.5	7.76e-26	1.24e-24	Type II restriction enzyme EcoRII;hypothetical protein
+KL10	group_507	49/67	73.1	85/674	12.6	60.5	7.76e-26	1.24e-24	hypothetical protein
+KL10	group_3605	49/67	73.1	86/674	12.8	60.4	1.18e-25	1.87e-24	hypothetical protein
+KL10	flmA	47/67	70.1	66/674	9.8	60.4	1.91e-27	3.38e-26	Stable plasmid inheritance protein
+KL10	group_2880	47/67	70.1	66/674	9.8	60.4	1.91e-27	3.38e-26	hypothetical protein
+KL10	group_6728	45/67	67.2	46/674	6.8	60.3	4.23e-30	8.67e-29	hypothetical protein
+KL10	ecoRIIM_1	49/67	73.1	87/674	12.9	60.2	1.79e-25	2.81e-24	Type II methyltransferase M.EcoRII
+KL10	group_3954	48/67	71.6	78/674	11.6	60.1	4.49e-26	7.41e-25	hypothetical protein
+KL10	group_3924	47/67	70.1	68/674	10.1	60.1	5.16e-27	8.85e-26	hypothetical protein
+KL10	group_3618	43/67	64.2	29/674	4.3	59.9	3.36e-33	8.34e-32	hypothetical protein
+KL10	group_2546	47/67	70.1	70/674	10.4	59.8	1.36e-26	2.28e-25	hypothetical protein
+KL10	group_2400	47/67	70.1	70/674	10.4	59.8	1.36e-26	2.28e-25	hypothetical protein
+KL10	group_1876	47/67	70.1	70/674	10.4	59.8	1.36e-26	2.28e-25	hypothetical protein
+KL10	iucA	43/67	64.2	30/674	4.5	59.7	7.90e-33	1.93e-31	hypothetical protein;aerobactin synthase IucA
+KL10	group_389	43/67	64.2	30/674	4.5	59.7	7.90e-33	1.93e-31	hypothetical protein
+KL10	group_8213	40/67	59.7	0/674	0.0	59.7	1.58e-48	1.11e-46	hypothetical protein
+KL10	group_5792	40/67	59.7	0/674	0.0	59.7	1.58e-48	1.11e-46	hypothetical protein
+KL10	group_5099	40/67	59.7	0/674	0.0	59.7	1.58e-48	1.11e-46	hypothetical protein
+KL10	group_3887	47/67	70.1	71/674	10.5	59.6	2.19e-26	3.65e-25	hypothetical protein
+KL10	group_1285	47/67	70.1	71/674	10.5	59.6	2.19e-26	3.65e-25	hypothetical protein
+KL10	group_2942	47/67	70.1	71/674	10.5	59.6	2.19e-26	3.65e-25	hypothetical protein
+KL10	group_3946	46/67	68.7	61/674	9.1	59.6	1.87e-27	3.33e-26	DNA-binding protein H-NS;DNA-binding protein H-NS plasmid
+KL10	thrS_2	43/67	64.2	31/674	4.6	59.6	1.82e-32	4.38e-31	Threonine--tRNA ligase
+KL10	group_5854	40/67	59.7	1/674	0.1	59.6	6.22e-47	3.87e-45	hypothetical protein
+KL10	group_308	40/67	59.7	1/674	0.1	59.6	6.22e-47	3.87e-45	hypothetical protein
+KL10	group_6873	46/67	68.7	62/674	9.2	59.5	3.16e-27	5.47e-26	hypothetical protein
+KL10	group_3711	45/67	67.2	52/674	7.7	59.4	1.68e-28	3.09e-27	hypothetical protein
+KL10	parB~~~parB_2	41/67	61.2	12/674	1.8	59.4	1.04e-38	3.00e-37	hypothetical protein;Protein ParB
+KL10	group_6986	40/67	59.7	2/674	0.3	59.4	1.26e-45	7.22e-44	hypothetical protein
+KL10	group_6539	40/67	59.7	2/674	0.3	59.4	1.26e-45	7.22e-44	hypothetical protein
+KL10	group_1416	40/67	59.7	2/674	0.3	59.4	1.26e-45	7.22e-44	hypothetical protein
+KL10	group_3076	48/67	71.6	83/674	12.3	59.3	3.94e-25	6.10e-24	hypothetical protein
+KL10	group_6546	48/67	71.6	83/674	12.3	59.3	3.94e-25	6.10e-24	hypothetical protein
+KL10	group_3784	48/67	71.6	83/674	12.3	59.3	3.94e-25	6.10e-24	hypothetical protein
+KL10	group_3876	47/67	70.1	73/674	10.8	59.3	5.58e-26	9.00e-25	hypothetical protein
+KL10	group_3875	47/67	70.1	73/674	10.8	59.3	5.58e-26	9.00e-25	hypothetical protein
+KL10	group_3874	47/67	70.1	73/674	10.8	59.3	5.58e-26	9.00e-25	hypothetical protein
+KL10	dinG_3~~~dinG_5~~~dinG_2	47/67	70.1	73/674	10.8	59.3	5.58e-26	9.00e-25	3'-5' exonuclease DinG
+KL10	group_6905	46/67	68.7	63/674	9.3	59.3	5.29e-27	9.06e-26	hypothetical protein
+KL10	group_7306	40/67	59.7	3/674	0.4	59.3	1.73e-44	9.45e-43	hypothetical protein
+KL10	group_7323	40/67	59.7	3/674	0.4	59.3	1.73e-44	9.45e-43	hypothetical protein
+KL10	group_7312	40/67	59.7	3/674	0.4	59.3	1.73e-44	9.45e-43	hypothetical protein
+KL10	group_2960	40/67	59.7	3/674	0.4	59.3	1.73e-44	9.45e-43	hypothetical protein
+KL10	group_5448	49/67	73.1	94/674	13.9	59.2	2.98e-24	4.37e-23	hypothetical protein
+KL10	group_2648	48/67	71.6	84/674	12.5	59.2	6.01e-25	9.26e-24	hypothetical protein
+KL10	group_3726	40/67	59.7	4/674	0.6	59.1	1.84e-43	9.37e-42	hypothetical protein
+KL10	group_3792	48/67	71.6	85/674	12.6	59.0	9.12e-25	1.36e-23	hypothetical protein
+KL10	group_3150	48/67	71.6	85/674	12.6	59.0	9.12e-25	1.36e-23	hypothetical protein
+KL10	group_2819	48/67	71.6	85/674	12.6	59.0	9.12e-25	1.36e-23	hypothetical protein
+KL10	group_1991	48/67	71.6	85/674	12.6	59.0	9.12e-25	1.36e-23	hypothetical protein
+KL10	group_3647	47/67	70.1	75/674	11.1	59.0	1.39e-25	2.20e-24	hypothetical protein
+KL10	group_7315	40/67	59.7	6/674	0.9	58.8	1.17e-41	5.21e-40	hypothetical protein
+KL10	group_3729	45/67	67.2	57/674	8.5	58.7	2.81e-27	4.91e-26	hypothetical protein
+KL10	rop~~~rop_1	40/67	59.7	7/674	1.0	58.7	7.58e-41	3.19e-39	Regulatory protein rop
+KL10	mbeC_2~~~mbeC	40/67	59.7	8/674	1.2	58.5	4.37e-40	1.75e-38	Mobilization protein MbeC
+KL10	group_3465	40/67	59.7	8/674	1.2	58.5	4.37e-40	1.75e-38	hypothetical protein
+KL10	group_4014	47/67	70.1	79/674	11.7	58.4	8.16e-25	1.24e-23	hypothetical protein
+KL10	group_3686	47/67	70.1	79/674	11.7	58.4	8.16e-25	1.24e-23	hypothetical protein
+KL10	group_1109	46/67	68.7	69/674	10.2	58.4	1.02e-25	1.62e-24	hypothetical protein
+KL10	group_4584	40/67	59.7	9/674	1.3	58.4	2.29e-39	7.31e-38	hypothetical protein
+KL10	group_4538	40/67	59.7	9/674	1.3	58.4	2.29e-39	7.31e-38	IS110 family transposase IS4321R
+KL10	group_2958	49/67	73.1	100/674	14.8	58.3	2.87e-23	4.08e-22	hypothetical protein
+KL10	group_1968	47/67	70.1	80/674	11.9	58.3	1.25e-24	1.86e-23	hypothetical protein
+KL10	group_6482	42/67	62.7	30/674	4.5	58.2	1.25e-31	2.92e-30	hypothetical protein
+KL10	group_6322	42/67	62.7	30/674	4.5	58.2	1.25e-31	2.92e-30	N(6)-hydroxylysine O-acetyltransferase
+KL10	group_6307	42/67	62.7	30/674	4.5	58.2	1.25e-31	2.92e-30	hypothetical protein
+KL10	group_5975	42/67	62.7	30/674	4.5	58.2	1.25e-31	2.92e-30	hypothetical protein
+KL10	def_2	42/67	62.7	30/674	4.5	58.2	1.25e-31	2.92e-30	Peptide deformylase
+KL10	group_5479	42/67	62.7	30/674	4.5	58.2	1.25e-31	2.92e-30	hypothetical protein
+KL10	group_1490	42/67	62.7	30/674	4.5	58.2	1.25e-31	2.92e-30	hypothetical protein
+KL10	group_3514	47/67	70.1	81/674	12.0	58.1	1.92e-24	2.83e-23	hypothetical protein
+KL10	group_3857	46/67	68.7	71/674	10.5	58.1	2.60e-25	4.06e-24	hypothetical protein
+KL10	group_2180	46/67	68.7	71/674	10.5	58.1	2.60e-25	4.06e-24	hypothetical protein
+KL10	group_6721	42/67	62.7	31/674	4.6	58.1	2.83e-31	6.39e-30	hypothetical protein;Quorum-quenching protein AidA
+KL10	group_5347	42/67	62.7	31/674	4.6	58.1	2.83e-31	6.39e-30	Tn3 family transposase ISYps3
+KL10	group_1508	42/67	62.7	31/674	4.6	58.1	2.83e-31	6.39e-30	Tn3 family transposase ISNpu13
+KL10	group_3820	46/67	68.7	72/674	10.7	58.0	4.12e-25	6.36e-24	Toxin HigB-1;hypothetical protein
+KL10	group_2745	46/67	68.7	72/674	10.7	58.0	4.12e-25	6.36e-24	hypothetical protein
+KL10	group_3144	40/67	59.7	12/674	1.8	57.9	2.05e-37	5.72e-36	hypothetical protein
+KL10	group_3094	40/67	59.7	12/674	1.8	57.9	2.05e-37	5.72e-36	hypothetical protein
+KL10	group_2977	40/67	59.7	12/674	1.8	57.9	2.05e-37	5.72e-36	hypothetical protein
+KL10	dnaC_1	40/67	59.7	12/674	1.8	57.9	2.05e-37	5.72e-36	Replicative helicase loader DnaC
+KL10	group_2019	47/67	70.1	83/674	12.3	57.8	4.43e-24	6.48e-23	hypothetical protein
+KL10	group_3863	46/67	68.7	73/674	10.8	57.8	6.50e-25	9.92e-24	hypothetical protein
+KL10	group_3862	46/67	68.7	73/674	10.8	57.8	6.50e-25	9.92e-24	hypothetical protein
+KL10	group_3775	40/67	59.7	13/674	1.9	57.8	8.03e-37	2.21e-35	hypothetical protein
+KL10	cbtA_2~~~cbtA	65/67	97.0	265/674	39.3	57.7	2.55e-22	3.58e-21	Cytoskeleton-binding toxin CbtA
+KL10	group_3139	47/67	70.1	84/674	12.5	57.7	6.69e-24	9.69e-23	hypothetical protein
+KL10	group_2658	47/67	70.1	84/674	12.5	57.7	6.69e-24	9.69e-23	hypothetical protein
+KL10	group_2178	47/67	70.1	84/674	12.5	57.7	6.69e-24	9.69e-23	hypothetical protein
+KL10	group_1619	47/67	70.1	84/674	12.5	57.7	6.69e-24	9.69e-23	hypothetical protein
+KL10	group_2622	46/67	68.7	74/674	11.0	57.7	1.02e-24	1.51e-23	hypothetical protein
+KL10	group_3885	46/67	68.7	74/674	11.0	57.7	1.02e-24	1.51e-23	hypothetical protein
+KL10	group_4294	51/67	76.1	125/674	18.5	57.6	1.26e-21	1.74e-20	hypothetical protein
+KL10	group_3634	40/67	59.7	14/674	2.1	57.6	2.98e-36	8.11e-35	hypothetical protein
+KL10	cbeA_2~~~cbeA	65/67	97.0	266/674	39.5	57.5	3.16e-22	4.41e-21	Cytoskeleton bundling-enhancing antitoxin CbeA
+KL10	umuD_2~~~umuD_1	47/67	70.1	85/674	12.6	57.5	1.01e-23	1.45e-22	Protein UmuD
+KL10	group_3085	47/67	70.1	85/674	12.6	57.5	1.01e-23	1.45e-22	hypothetical protein
+KL10	group_2967	47/67	70.1	85/674	12.6	57.5	1.01e-23	1.45e-22	hypothetical protein
+KL10	group_2961	47/67	70.1	85/674	12.6	57.5	1.01e-23	1.45e-22	hypothetical protein
+KL10	group_3645	46/67	68.7	75/674	11.1	57.5	1.59e-24	2.35e-23	hypothetical protein
+KL10	group_2962	43/67	64.2	45/674	6.7	57.5	4.23e-28	7.69e-27	hypothetical protein
+KL10	group_4312	65/67	97.0	267/674	39.6	57.4	3.91e-22	5.44e-21	hypothetical protein
+KL10	group_4758	65/67	97.0	267/674	39.6	57.4	3.91e-22	5.44e-21	hypothetical protein
+KL10	group_2585	46/67	68.7	76/674	11.3	57.4	2.47e-24	3.62e-23	hypothetical protein
+KL10	group_6891	46/67	68.7	76/674	11.3	57.4	2.47e-24	3.62e-23	hypothetical protein
+KL10	group_2623	45/67	67.2	66/674	9.8	57.4	2.82e-25	4.39e-24	hypothetical protein
+KL10	group_4760	65/67	97.0	268/674	39.8	57.3	4.83e-22	6.71e-21	hypothetical protein
+KL10	group_4471	46/67	68.7	77/674	11.4	57.2	3.81e-24	5.58e-23	hypothetical protein
+KL10	group_4284	51/67	76.1	128/674	19.0	57.1	3.20e-21	4.40e-20	hypothetical protein
+KL10	group_3716	43/67	64.2	48/674	7.1	57.1	2.66e-27	4.67e-26	hypothetical protein
+KL10	group_4761	65/67	97.0	270/674	40.1	57.0	7.37e-22	1.02e-20	hypothetical protein
+KL10	group_4283	51/67	76.1	129/674	19.1	57.0	4.34e-21	5.94e-20	hypothetical protein
+KL10	group_4502	49/67	73.1	109/674	16.2	57.0	6.86e-22	9.49e-21	hypothetical protein
+KL10	group_2433	41/67	61.2	28/674	4.2	57.0	3.55e-31	8.00e-30	hypothetical protein
+KL10	group_6182	39/67	58.2	8/674	1.2	57.0	9.04e-39	2.62e-37	hypothetical protein
+KL10	pvuIIM	45/67	67.2	70/674	10.4	56.8	1.85e-24	2.73e-23	hypothetical protein;Type II methyltransferase M.PvuII
+KL10	group_2858	41/67	61.2	30/674	4.5	56.7	1.88e-30	3.97e-29	hypothetical protein
+KL10	group_2412	41/67	61.2	30/674	4.5	56.7	1.88e-30	3.97e-29	Alcohol dehydrogenase
+KL10	group_726	41/67	61.2	30/674	4.5	56.7	1.88e-30	3.97e-29	Aerobactin synthase;NIS family aerobactin synthetase IucC
+KL10	group_107	41/67	61.2	30/674	4.5	56.7	1.88e-30	3.97e-29	hypothetical protein
+KL10	group_2129	38/67	56.7	0/674	0.0	56.7	9.58e-46	5.60e-44	hypothetical protein
+KL10	group_6063	38/67	56.7	0/674	0.0	56.7	9.58e-46	5.60e-44	hypothetical protein
+KL10	group_5783	38/67	56.7	0/674	0.0	56.7	9.58e-46	5.60e-44	hypothetical protein
+KL10	group_570	38/67	56.7	0/674	0.0	56.7	9.58e-46	5.60e-44	hypothetical protein;putative protein
+KL10	group_1985	56/67	83.6	182/674	27.0	56.6	7.92e-20	1.05e-18	hypothetical protein
+KL10	group_6977	41/67	61.2	31/674	4.6	56.6	4.20e-30	8.63e-29	hypothetical protein
+KL10	group_6744	41/67	61.2	31/674	4.6	56.6	4.20e-30	8.63e-29	hypothetical protein
+KL10	decR_2	41/67	61.2	31/674	4.6	56.6	4.20e-30	8.63e-29	DNA-binding transcriptional activator DecR
+KL10	group_3814	41/67	61.2	31/674	4.6	56.6	4.20e-30	8.63e-29	hypothetical protein
+KL10	group_1478	41/67	61.2	31/674	4.6	56.6	4.20e-30	8.63e-29	hypothetical protein
+KL10	group_1470	41/67	61.2	31/674	4.6	56.6	4.20e-30	8.63e-29	hypothetical protein
+KL10	group_1136	41/67	61.2	31/674	4.6	56.6	4.20e-30	8.63e-29	hypothetical protein
+KL10	group_829	41/67	61.2	31/674	4.6	56.6	4.20e-30	8.63e-29	hypothetical protein
+KL10	group_144	41/67	61.2	31/674	4.6	56.6	4.20e-30	8.63e-29	hypothetical protein
+KL10	group_3840	45/67	67.2	72/674	10.7	56.5	4.58e-24	6.68e-23	hypothetical protein
+KL10	group_4712	57/67	85.1	193/674	28.6	56.4	1.07e-19	1.40e-18	hypothetical protein
+KL10	group_4169	53/67	79.1	153/674	22.7	56.4	4.48e-20	5.93e-19	hypothetical protein
+KL10	traJ_2~~~traJ	51/67	76.1	133/674	19.7	56.4	1.44e-20	1.95e-19	Protein TraJ
+KL10	group_3606	46/67	68.7	83/674	12.3	56.3	4.69e-23	6.66e-22	hypothetical protein
+KL10	traC_1~~~traC_2	46/67	68.7	83/674	12.3	56.3	4.69e-23	6.66e-22	Protein TraC
+KL10	group_3861	45/67	67.2	73/674	10.8	56.3	7.14e-24	1.03e-22	hypothetical protein
+KL10	cea	38/67	56.7	3/674	0.4	56.3	9.03e-42	4.03e-40	Colicin-E1
+KL10	group_7307	38/67	56.7	3/674	0.4	56.3	9.03e-42	4.03e-40	hypothetical protein
+KL10	group_4767	42/67	62.7	44/674	6.5	56.2	2.91e-27	5.06e-26	IS110 family transposase IS1663;hypothetical protein
+KL10	group_3733	46/67	68.7	85/674	12.6	56.0	1.05e-22	1.47e-21	hypothetical protein
+KL10	group_3159	46/67	68.7	85/674	12.6	56.0	1.05e-22	1.47e-21	hypothetical protein
+KL10	group_3183	46/67	68.7	85/674	12.6	56.0	1.05e-22	1.47e-21	hypothetical protein
+KL10	group_2018	46/67	68.7	85/674	12.6	56.0	1.05e-22	1.47e-21	hypothetical protein
+KL10	group_2752	45/67	67.2	75/674	11.1	56.0	1.71e-23	2.46e-22	hypothetical protein
+KL10	group_3378	41/67	61.2	35/674	5.2	56.0	8.81e-29	1.65e-27	IS5 family transposase ISPan1;IS5 family transposase IS903
+KL10	group_4756	51/67	76.1	136/674	20.2	55.9	3.46e-20	4.58e-19	hypothetical protein
+KL10	group_4676	51/67	76.1	136/674	20.2	55.9	3.46e-20	4.58e-19	hypothetical protein
+KL10	group_3802	45/67	67.2	76/674	11.3	55.9	2.63e-23	3.76e-22	hypothetical protein
+KL10	group_3617	65/67	97.0	279/674	41.4	55.6	4.76e-21	6.51e-20	hypothetical protein
+KL10	group_4781	41/67	61.2	38/674	5.6	55.6	7.35e-28	1.32e-26	hypothetical protein
+KL10	group_4749	65/67	97.0	280/674	41.5	55.5	5.84e-21	7.95e-20	hypothetical protein
+KL10	vapC_2	40/67	59.7	28/674	4.2	55.5	5.27e-30	1.07e-28	tRNA(fMet)-specific endonuclease VapC;hypothetical protein
+KL10	group_1520	38/67	56.7	8/674	1.2	55.5	1.80e-37	5.08e-36	hypothetical protein
+KL10	group_3750	40/67	59.7	29/674	4.3	55.4	1.20e-29	2.41e-28	hypothetical protein
+KL10	group_6126	40/67	59.7	29/674	4.3	55.4	1.20e-29	2.41e-28	hypothetical protein
+KL10	group_4546	41/67	61.2	40/674	5.9	55.3	2.82e-27	4.92e-26	hypothetical protein
+KL10	group_2426	41/67	61.2	40/674	5.9	55.3	2.82e-27	4.92e-26	hypothetical protein
+KL10	group_2692	40/67	59.7	30/674	4.5	55.3	2.70e-29	5.28e-28	hypothetical protein
+KL10	group_2080	40/67	59.7	30/674	4.5	55.3	2.70e-29	5.28e-28	hypothetical protein
+KL10	iucD	40/67	59.7	30/674	4.5	55.3	2.70e-29	5.28e-28	L-lysine N6-monooxygenase
+KL10	smc_4~~~smc~~~smc_2~~~smc_1~~~smc_3	51/67	76.1	142/674	21.1	55.1	1.89e-19	2.47e-18	Chromosome partition protein Smc;hypothetical protein
+KL10	group_5614	40/67	59.7	31/674	4.6	55.1	5.94e-29	1.13e-27	hypothetical protein
+KL10	group_3191	45/67	67.2	82/674	12.2	55.0	3.15e-22	4.40e-21	hypothetical protein
+KL10	group_3694	40/67	59.7	32/674	4.7	55.0	1.28e-28	2.38e-27	hypothetical protein
+KL10	pifC~~~pifC_1~~~pifC_2	40/67	59.7	33/674	4.9	54.8	2.73e-28	5.00e-27	Transcriptional repressor PifC;hypothetical protein
+KL10	iutA_2	40/67	59.7	34/674	5.0	54.7	5.71e-28	1.03e-26	Ferric aerobactin receptor;hypothetical protein;ferric aerobactin receptor IutA
+KL10	hisI_1~~~hisI_2	43/67	64.2	65/674	9.6	54.5	2.09e-23	2.99e-22	Phosphoribosyl-AMP cyclohydrolase
+KL10	group_3781	44/67	65.7	76/674	11.3	54.4	2.66e-22	3.72e-21	hypothetical protein
+KL10	group_4000	51/67	76.1	148/674	22.0	54.2	9.62e-19	1.25e-17	IS3 family transposase IS2;IS3 family transposase ISAve3;IS3 family transposase ISEc36;IS3 family transposase ISAs17;IS3 family transposase ISEc27
+KL10	group_4642	53/67	79.1	168/674	24.9	54.2	2.17e-18	2.79e-17	IS1182 family transposase ISKpn6;hypothetical protein
+KL10	bla_2~~~bla_4	53/67	79.1	168/674	24.9	54.2	2.17e-18	2.79e-17	Carbapenem-hydrolyzing beta-lactamase KPC
+KL10	group_4728	39/67	58.2	28/674	4.2	54.1	7.47e-29	1.40e-27	hypothetical protein
+KL10	group_381	55/67	82.1	190/674	28.2	53.9	5.17e-18	6.38e-17	hypothetical protein
+KL10	group_4410	41/67	61.2	49/674	7.3	53.9	6.81e-25	1.04e-23	hypothetical protein
+KL10	group_4409	41/67	61.2	49/674	7.3	53.9	6.81e-25	1.04e-23	hypothetical protein
+KL10	group_4411	41/67	61.2	50/674	7.4	53.8	1.19e-24	1.77e-23	hypothetical protein
+KL10	group_5393	51/67	76.1	151/674	22.4	53.7	2.12e-18	2.74e-17	hypothetical protein
+KL10	group_4719	51/67	76.1	151/674	22.4	53.7	2.12e-18	2.74e-17	hypothetical protein
+KL10	group_4692	51/67	76.1	151/674	22.4	53.7	2.12e-18	2.74e-17	hypothetical protein
+KL10	group_4288	51/67	76.1	151/674	22.4	53.7	2.12e-18	2.74e-17	hypothetical protein
+KL10	group_3991	51/67	76.1	151/674	22.4	53.7	2.12e-18	2.74e-17	hypothetical protein
+KL10	sopB_1~~~sopB~~~sopB_4	51/67	76.1	151/674	22.4	53.7	2.12e-18	2.74e-17	Protein SopB;hypothetical protein
+KL10	group_4755	51/67	76.1	152/674	22.6	53.6	2.75e-18	3.47e-17	hypothetical protein
+KL10	sppA_2~~~sppA_1	51/67	76.1	152/674	22.6	53.6	2.75e-18	3.47e-17	hypothetical protein;Putative signal peptide peptidase SppA
+KL10	group_5737	51/67	76.1	152/674	22.6	53.6	2.75e-18	3.47e-17	hypothetical protein
+KL10	group_5714	51/67	76.1	152/674	22.6	53.6	2.75e-18	3.47e-17	hypothetical protein
+KL10	group_5395	51/67	76.1	152/674	22.6	53.6	2.75e-18	3.47e-17	hypothetical protein
+KL10	group_4751	51/67	76.1	152/674	22.6	53.6	2.75e-18	3.47e-17	hypothetical protein
+KL10	group_4718	51/67	76.1	152/674	22.6	53.6	2.75e-18	3.47e-17	hypothetical protein
+KL10	group_4694	51/67	76.1	152/674	22.6	53.6	2.75e-18	3.47e-17	hypothetical protein
+KL10	dinG_2~~~dinG_3	51/67	76.1	152/674	22.6	53.6	2.75e-18	3.47e-17	3'-5' exonuclease DinG;Putative bifunctional exonuclease/endonuclease protein
+KL10	group_4508	51/67	76.1	152/674	22.6	53.6	2.75e-18	3.47e-17	hypothetical protein
+KL10	group_4293	51/67	76.1	152/674	22.6	53.6	2.75e-18	3.47e-17	hypothetical protein
+KL10	group_4289	51/67	76.1	152/674	22.6	53.6	2.75e-18	3.47e-17	hypothetical protein
+KL10	group_4282	51/67	76.1	152/674	22.6	53.6	2.75e-18	3.47e-17	hypothetical protein
+KL10	group_2850	51/67	76.1	152/674	22.6	53.6	2.75e-18	3.47e-17	hypothetical protein
+KL10	group_1808	38/67	56.7	22/674	3.3	53.5	5.43e-30	1.10e-28	hypothetical protein
+KL10	group_4287	51/67	76.1	153/674	22.7	53.4	3.56e-18	4.45e-17	hypothetical protein
+KL10	group_4286	51/67	76.1	153/674	22.7	53.4	3.56e-18	4.45e-17	hypothetical protein
+KL10	group_5743	51/67	76.1	153/674	22.7	53.4	3.56e-18	4.45e-17	hypothetical protein
+KL10	group_4766	51/67	76.1	153/674	22.7	53.4	3.56e-18	4.45e-17	hypothetical protein
+KL10	group_4759	51/67	76.1	153/674	22.7	53.4	3.56e-18	4.45e-17	hypothetical protein
+KL10	group_4723	51/67	76.1	153/674	22.7	53.4	3.56e-18	4.45e-17	hypothetical protein
+KL10	group_5389	51/67	76.1	153/674	22.7	53.4	3.56e-18	4.45e-17	hypothetical protein
+KL10	group_4764	51/67	76.1	154/674	22.8	53.3	4.60e-18	5.69e-17	hypothetical protein
+KL10	group_4762	51/67	76.1	154/674	22.8	53.3	4.60e-18	5.69e-17	hypothetical protein
+KL10	group_5401	51/67	76.1	154/674	22.8	53.3	4.60e-18	5.69e-17	hypothetical protein
+KL10	group_4778	51/67	76.1	154/674	22.8	53.3	4.60e-18	5.69e-17	hypothetical protein
+KL10	group_4635	51/67	76.1	154/674	22.8	53.3	4.60e-18	5.69e-17	hypothetical protein
+KL10	group_4292	51/67	76.1	154/674	22.8	53.3	4.60e-18	5.69e-17	hypothetical protein
+KL10	group_4291	51/67	76.1	154/674	22.8	53.3	4.60e-18	5.69e-17	hypothetical protein
+KL10	group_4290	51/67	76.1	154/674	22.8	53.3	4.60e-18	5.69e-17	hypothetical protein
+KL10	apxIB~~~ltxB~~~mchF	38/67	56.7	23/674	3.4	53.3	1.38e-29	2.75e-28	Toxin RTX-I translocation ATP-binding protein;Leukotoxin export ATP-binding protein LtxB;hypothetical protein;microcin H47 export transporter peptidase/ATP-binding subunit MchF
+KL10	group_6227	38/67	56.7	24/674	3.6	53.2	3.42e-29	6.62e-28	hypothetical protein
+KL10	group_1809	38/67	56.7	24/674	3.6	53.2	3.42e-29	6.62e-28	Colicin V secretion protein CvaA
+KL10	group_4765	51/67	76.1	155/674	23.0	53.1	5.94e-18	7.32e-17	hypothetical protein
+KL10	group_2685	40/67	59.7	45/674	6.7	53.0	7.68e-25	1.17e-23	hypothetical protein
+KL10	group_2925	37/67	55.2	15/674	2.2	53.0	5.30e-32	1.27e-30	hypothetical protein
+KL10	group_3953	42/67	62.7	66/674	9.8	52.9	3.34e-22	4.66e-21	hypothetical protein
+KL10	group_3760	39/67	58.2	36/674	5.3	52.9	2.99e-26	4.97e-25	IS3 family transposase ISSty2;hypothetical protein
+KL10	group_4583	48/67	71.6	128/674	19.0	52.7	2.23e-18	2.87e-17	hypothetical protein
+KL10	group_3949	43/67	64.2	78/674	11.6	52.6	5.68e-21	7.75e-20	hypothetical protein
+KL10	group_2501	37/67	55.2	18/674	2.7	52.6	1.50e-30	3.19e-29	IS200/IS605 family transposase ISKpn41
+KL10	dinI_3~~~dinI_2	59/67	88.1	240/674	35.6	52.5	2.76e-17	3.39e-16	DNA damage-inducible protein I;hypothetical protein
+KL10	group_5400	49/67	73.1	139/674	20.6	52.5	5.86e-18	7.22e-17	hypothetical protein
+KL10	group_1948	38/67	56.7	30/674	4.5	52.3	4.88e-27	8.39e-26	hypothetical protein
+KL10	group_5612	37/67	55.2	22/674	3.3	52.0	7.83e-29	1.47e-27	hypothetical protein
+KL10	group_6998	67/67	100.0	324/674	48.1	51.9	1.34e-20	1.81e-19	hypothetical protein
+KL10	group_3609	43/67	64.2	83/674	12.3	51.9	3.94e-20	5.22e-19	hypothetical protein
+KL10	group_3951	42/67	62.7	73/674	10.8	51.9	6.81e-21	9.26e-20	hypothetical protein
+KL10	group_2647	43/67	64.2	85/674	12.6	51.6	8.31e-20	1.09e-18	hypothetical protein
+KL10	group_1639	67/67	100.0	327/674	48.5	51.5	2.34e-20	3.12e-19	hypothetical protein
+KL10	group_3950	42/67	62.7	76/674	11.3	51.4	2.30e-20	3.06e-19	hypothetical protein
+KL10	group_3083	48/67	71.6	138/674	20.5	51.2	3.45e-17	4.23e-16	hypothetical protein
+KL10	group_4650	56/67	83.6	219/674	32.5	51.1	3.15e-16	3.79e-15	Zinc-type alcohol dehydrogenase-like protein;hypothetical protein
+KL10	group_2500	36/67	53.7	18/674	2.7	51.1	2.24e-29	4.43e-28	IS200/IS605 family transposase ISKpn41;IS200/IS605 family transposase ISAs26
+KL10	group_4233	48/67	71.6	140/674	20.8	50.9	5.82e-17	7.13e-16	hypothetical protein
+KL10	yciC_2~~~yciC_3	43/67	64.2	90/674	13.4	50.8	5.00e-19	6.51e-18	Zinc chaperone YciC
+KL10	group_6536	34/67	50.7	0/674	0.0	50.7	2.42e-40	1.01e-38	hypothetical protein
+KL10	group_901	34/67	50.7	0/674	0.0	50.7	2.42e-40	1.01e-38	hypothetical protein
+KL10	group_4586	58/67	86.6	243/674	36.1	50.5	4.86e-16	5.83e-15	hypothetical protein
+KL10	aadA_1~~~aadA	63/67	94.0	294/674	43.6	50.4	3.84e-17	4.71e-16	hypothetical protein;Aminoglycoside (3'') (9) adenylyltransferase
+KL10	group_4232	48/67	71.6	143/674	21.2	50.4	1.26e-16	1.52e-15	Antitoxin TacA1;hypothetical protein
+KL10	group_1654	67/67	100.0	335/674	49.7	50.3	1.02e-19	1.34e-18	hypothetical protein
+KL10	group_176	67/67	100.0	335/674	49.7	50.3	1.02e-19	1.34e-18	hypothetical protein
+KL10	group_2435	45/67	67.2	114/674	16.9	50.3	1.79e-17	2.21e-16	hypothetical protein
+KL10	group_1988	42/67	62.7	84/674	12.5	50.2	4.80e-19	6.26e-18	hypothetical protein
+KL10	hdeB_1	67/67	100.0	336/674	49.9	50.1	1.23e-19	1.61e-18	Acid stress chaperone HdeB
+KL10	group_2609	50/67	74.6	166/674	24.6	50.0	6.48e-16	7.74e-15	hypothetical protein
+KL10	evgA	67/67	100.0	338/674	50.1	49.9	1.76e-19	2.30e-18	hypothetical protein;DNA-binding transcriptional activator EvgA
+KL10	group_7304	41/67	61.2	77/674	11.4	49.8	2.90e-19	3.78e-18	hypothetical protein
+KL10	group_4710	36/67	53.7	28/674	4.2	49.6	1.64e-25	2.58e-24	hypothetical protein
+KL10	group_4713	57/67	85.1	240/674	35.6	49.5	2.37e-15	2.81e-14	hypothetical protein
+KL10	umuC_2~~~umuC_7~~~umuC_3~~~umuC_4~~~umuC_1	47/67	70.1	140/674	20.8	49.4	4.15e-16	4.99e-15	Protein UmuC
+KL10	group_2931	50/67	74.6	171/674	25.4	49.3	2.02e-15	2.39e-14	hypothetical protein
+KL10	repB_3~~~repB_2~~~repB_1	47/67	70.1	141/674	20.9	49.2	5.34e-16	6.39e-15	RepFIB replication protein A
+KL10	group_2202	47/67	70.1	144/674	21.4	48.8	1.13e-15	1.34e-14	hypothetical protein
+KL10	repA_1~~~repA	62/67	92.5	297/674	44.1	48.5	9.02e-16	1.08e-14	Replication protein RepA
+KL10	group_2839	49/67	73.1	167/674	24.8	48.4	5.53e-15	6.42e-14	hypothetical protein
+KL10	group_2409	49/67	73.1	168/674	24.9	48.2	6.91e-15	8.01e-14	hypothetical protein
+KL10	repB_2~~~repB_3~~~repB_1	48/67	71.6	158/674	23.4	48.2	4.72e-15	5.58e-14	RepFIB replication protein A
+KL10	mcdA	62/67	92.5	301/674	44.7	47.9	1.82e-15	2.16e-14	Maintenance of carboxysome distribution protein A
+KL10	group_3070	49/67	73.1	171/674	25.4	47.8	1.33e-14	1.53e-13	hypothetical protein
+KL10	group_65	49/67	73.1	171/674	25.4	47.8	1.33e-14	1.53e-13	hypothetical protein
+KL10	mcbB	32/67	47.8	2/674	0.3	47.5	5.19e-35	1.37e-33	Microcin B17-processing protein McbB
+KL10	mcbC	32/67	47.8	2/674	0.3	47.5	5.19e-35	1.37e-33	Microcin B17-processing protein McbC
+KL10	group_1853	48/67	71.6	166/674	24.6	47.0	2.82e-14	3.24e-13	hypothetical protein
+KL10	group_3172	48/67	71.6	167/674	24.8	46.9	3.51e-14	4.01e-13	hypothetical protein
+KL10	group_3133	48/67	71.6	167/674	24.8	46.9	3.51e-14	4.01e-13	hypothetical protein
+KL10	group_4234	48/67	71.6	167/674	24.8	46.9	3.51e-14	4.01e-13	hypothetical protein
+KL10	group_3664	32/67	47.8	6/674	0.9	46.9	2.10e-31	4.83e-30	hypothetical protein
+KL10	group_1445	58/67	86.6	268/674	39.8	46.8	4.80e-14	5.48e-13	hypothetical protein
+KL10	group_4417	34/67	50.7	28/674	4.2	46.6	2.25e-23	3.21e-22	hypothetical protein
+KL10	relE_3~~~relE_2	36/67	53.7	49/674	7.3	46.5	6.94e-20	9.17e-19	mRNA interferase toxin RelE
+KL10	group_4598	62/67	92.5	311/674	46.1	46.4	1.01e-14	1.16e-13	hypothetical protein
+KL10	group_2726	43/67	64.2	120/674	17.8	46.4	4.50e-15	5.32e-14	hypothetical protein
+KL10	group_1955	45/67	67.2	142/674	21.1	46.1	2.82e-14	3.24e-13	hypothetical protein
+KL10	group_5693	46/67	68.7	153/674	22.7	46.0	5.87e-14	6.69e-13	Toxin Res
+KL10	xre	46/67	68.7	153/674	22.7	46.0	5.87e-14	6.69e-13	Antitoxin Xre
+KL10	group_4783	51/67	76.1	204/674	30.3	45.9	2.82e-13	3.20e-12	hypothetical protein
+KL10	group_4214	58/67	86.6	277/674	41.1	45.5	2.24e-13	2.55e-12	hypothetical protein
+KL10	group_3629	31/67	46.3	5/674	0.7	45.5	5.89e-31	1.30e-29	hypothetical protein;Pentapeptide repeat protein
+KL10	znuC_2~~~albC	31/67	46.3	6/674	0.9	45.4	3.45e-30	7.25e-29	High-affinity zinc uptake system ATP-binding protein ZnuC;hypothetical protein;Putative ABC transporter ATP-binding protein AlbC
+KL10	group_2722	41/67	61.2	109/674	16.2	45.0	9.15e-15	1.06e-13	hypothetical protein
+KL10	group_4178	56/67	83.6	261/674	38.7	44.9	7.61e-13	8.55e-12	hypothetical protein
+KL10	group_4737	58/67	86.6	282/674	41.8	44.7	5.16e-13	5.81e-12	hypothetical protein
+KL10	group_2432	40/67	59.7	102/674	15.1	44.6	8.04e-15	9.31e-14	hypothetical protein
+KL10	group_4162	58/67	86.6	284/674	42.1	44.4	7.16e-13	8.05e-12	hypothetical protein
+KL10	group_2063	40/67	59.7	103/674	15.3	44.4	1.07e-14	1.23e-13	hypothetical protein
+KL10	group_3294	46/67	68.7	165/674	24.5	44.2	7.74e-13	8.68e-12	hypothetical protein
+KL10	umuC_1~~~umuC_2~~~umuC_3~~~umuC_4~~~umuC_5	56/67	83.6	266/674	39.5	44.1	1.75e-12	1.94e-11	Protein UmuC
+KL10	traM_2~~~traM_1~~~traM	51/67	76.1	216/674	32.0	44.1	2.58e-12	2.85e-11	Relaxosome protein TraM
+KL10	mcbD	30/67	44.8	6/674	0.9	43.9	5.51e-29	1.05e-27	Microcin B17-processing protein McbD
+KL10	group_1443	58/67	86.6	289/674	42.9	43.7	1.61e-12	1.80e-11	hypothetical protein
+KL10	klcA_5~~~klcA_2~~~klcA_3	58/67	86.6	289/674	42.9	43.7	1.61e-12	1.80e-11	Antirestriction protein KlcA;hypothetical protein
+KL10	group_3314	46/67	68.7	168/674	24.9	43.7	1.43e-12	1.60e-11	hypothetical protein
+KL10	group_4161	58/67	86.6	290/674	43.0	43.5	1.89e-12	2.09e-11	Plasmid segregation protein ParM
+KL10	group_4353	58/67	86.6	292/674	43.3	43.2	2.59e-12	2.86e-11	hypothetical protein
+KL10	group_4163	58/67	86.6	292/674	43.3	43.2	2.59e-12	2.86e-11	hypothetical protein
+KL10	group_5106	41/67	61.2	121/674	18.0	43.2	2.07e-13	2.36e-12	hypothetical protein
+KL10	yceD_4	41/67	61.2	122/674	18.1	43.1	2.65e-13	3.01e-12	General stress protein 16U
+KL10	group_2434	41/67	61.2	123/674	18.2	42.9	3.38e-13	3.83e-12	hypothetical protein
+KL10	group_3871	41/67	61.2	124/674	18.4	42.8	4.30e-13	4.85e-12	hypothetical protein
+KL10	terW	41/67	61.2	124/674	18.4	42.8	4.30e-13	4.85e-12	putative tellurium resistance transcriptional regulator TerW
+KL10	group_3901	41/67	61.2	124/674	18.4	42.8	4.30e-13	4.85e-12	hypothetical protein
+KL10	group_3813	41/67	61.2	125/674	18.5	42.6	5.46e-13	6.15e-12	hypothetical protein
+KL10	group_4779	51/67	76.1	227/674	33.7	42.4	1.73e-11	1.89e-10	hypothetical protein
+KL10	group_4757	51/67	76.1	228/674	33.8	42.3	2.05e-11	2.23e-10	hypothetical protein
+KL10	group_4782	51/67	76.1	228/674	33.8	42.3	2.05e-11	2.23e-10	hypothetical protein
+KL10	group_4688	58/67	86.6	300/674	44.5	42.1	9.03e-12	9.90e-11	hypothetical protein
+KL10	yceC~~~yceD_2	41/67	61.2	129/674	19.1	42.1	1.39e-12	1.56e-11	Stress response protein SCP2;General stress protein 16U
+KL10	group_4164	58/67	86.6	301/674	44.7	41.9	1.05e-11	1.15e-10	hypothetical protein
+KL10	group_3894	41/67	61.2	130/674	19.3	41.9	1.75e-12	1.94e-11	hypothetical protein
+KL10	group_3882	41/67	61.2	130/674	19.3	41.9	1.75e-12	1.94e-11	hypothetical protein
+KL10	group_3881	41/67	61.2	130/674	19.3	41.9	1.75e-12	1.94e-11	hypothetical protein
+KL10	stiP	41/67	61.2	130/674	19.3	41.9	1.75e-12	1.94e-11	Cysteine protease StiP
+KL10	group_3872	41/67	61.2	130/674	19.3	41.9	1.75e-12	1.94e-11	hypothetical protein
+KL10	group_3870	41/67	61.2	130/674	19.3	41.9	1.75e-12	1.94e-11	hypothetical protein
+KL10	group_3939	30/67	44.8	22/674	3.3	41.5	3.30e-21	4.53e-20	hypothetical protein
+KL10	lacZ_2~~~lacZ_3~~~lacZ_4	55/67	82.1	274/674	40.7	41.4	3.80e-11	4.13e-10	Beta-galactosidase;hypothetical protein
+KL10	lacY_2~~~lacY_3	55/67	82.1	274/674	40.7	41.4	3.80e-11	4.13e-10	Lactose permease
+KL10	group_316	53/67	79.1	255/674	37.8	41.3	5.89e-11	6.38e-10	hypothetical protein
+KL10	group_4512	29/67	43.3	19/674	2.8	40.5	3.02e-21	4.15e-20	hypothetical protein
+KL10	group_3522	29/67	43.3	19/674	2.8	40.5	3.02e-21	4.15e-20	hypothetical protein
+KL10	yceD_4~~~yceD_2	40/67	59.7	130/674	19.3	40.4	8.98e-12	9.85e-11	General stress protein 16U;hypothetical protein
+KL10	alx_2~~~alx_1	40/67	59.7	130/674	19.3	40.4	8.98e-12	9.85e-11	Putative membrane-bound redox modulator Alx;hypothetical protein
+KL10	group_3873	40/67	59.7	130/674	19.3	40.4	8.98e-12	9.85e-11	hypothetical protein
+KL10	ccrMIM~~~yhdJ	58/67	86.6	312/674	46.3	40.3	5.47e-11	5.93e-10	DNA methyltransferase CcrM;hypothetical protein;DNA adenine methyltransferase YhdJ
+KL10	ycbX_2	29/67	43.3	20/674	3.0	40.3	7.00e-21	9.51e-20	putative protein YcbX
+KL10	group_8216	27/67	40.3	0/674	0.0	40.3	2.36e-31	5.40e-30	hypothetical protein
+KL10	lacI_2~~~lacI_3~~~lacI_4	54/67	80.6	272/674	40.4	40.2	1.52e-10	1.65e-09	Lactose operon repressor
+KL10	group_4483	29/67	43.3	21/674	3.1	40.2	1.58e-20	2.11e-19	hypothetical protein
+KL10	group_4482	29/67	43.3	21/674	3.1	40.2	1.58e-20	2.11e-19	hypothetical protein
+KL10	group_4516	29/67	43.3	21/674	3.1	40.2	1.58e-20	2.11e-19	hypothetical protein
+KL10	group_4515	29/67	43.3	21/674	3.1	40.2	1.58e-20	2.11e-19	hypothetical protein
+KL10	group_4514	29/67	43.3	21/674	3.1	40.2	1.58e-20	2.11e-19	hypothetical protein
+KL10	group_4485	29/67	43.3	21/674	3.1	40.2	1.58e-20	2.11e-19	hypothetical protein
+KL10	group_4484	29/67	43.3	21/674	3.1	40.2	1.58e-20	2.11e-19	hypothetical protein
+KL10	group_3941	29/67	43.3	21/674	3.1	40.2	1.58e-20	2.11e-19	hypothetical protein
+KL10	group_3471	29/67	43.3	21/674	3.1	40.2	1.58e-20	2.11e-19	hypothetical protein
+KL10	group_4513	29/67	43.3	21/674	3.1	40.2	1.58e-20	2.11e-19	hypothetical protein
+KL10	group_4704	63/67	94.0	364/674	54.0	40.0	3.81e-12	4.19e-11	hypothetical protein
+KL10	group_4648	31/67	46.3	42/674	6.2	40.0	8.83e-17	1.07e-15	hypothetical protein
+KL10	group_4647	31/67	46.3	42/674	6.2	40.0	8.83e-17	1.07e-15	hypothetical protein
+KL10	dsbC_2	31/67	46.3	42/674	6.2	40.0	8.83e-17	1.07e-15	Thiol:disulfide interchange protein DsbC
+KL10	traC_2~~~traC_3	31/67	46.3	42/674	6.2	40.0	8.83e-17	1.07e-15	Protein TraC
+KL10	group_4463	31/67	46.3	42/674	6.2	40.0	8.83e-17	1.07e-15	hypothetical protein
+KL10	group_4462	31/67	46.3	42/674	6.2	40.0	8.83e-17	1.07e-15	hypothetical protein
+KL10	group_4461	31/67	46.3	42/674	6.2	40.0	8.83e-17	1.07e-15	hypothetical protein
+KL10	pdeG_3	31/67	46.3	42/674	6.2	40.0	8.83e-17	1.07e-15	putative cyclic di-GMP phosphodiesterase PdeG;hypothetical protein
+KL10	group_4373	31/67	46.3	43/674	6.4	39.9	1.44e-16	1.74e-15	hypothetical protein
+KL10	group_4372	31/67	46.3	43/674	6.4	39.9	1.44e-16	1.74e-15	hypothetical protein
+KL10	group_4371	31/67	46.3	43/674	6.4	39.9	1.44e-16	1.74e-15	hypothetical protein
+KL10	group_4776	62/67	92.5	358/674	53.1	39.4	1.53e-11	1.68e-10	hypothetical protein
+KL10	fecA_6~~~fecA_5~~~fecA_4~~~fecA_3~~~fecA	47/67	70.1	208/674	30.9	39.3	4.10e-10	4.41e-09	Fe(3+) dicitrate transport protein FecA
+KL10	fecB_1~~~fecB	47/67	70.1	208/674	30.9	39.3	4.10e-10	4.41e-09	hypothetical protein;Fe(3+) dicitrate-binding periplasmic protein FecB
+KL10	fecE_3~~~fecE_4~~~fecE_2~~~fecE_5	47/67	70.1	208/674	30.9	39.3	4.10e-10	4.41e-09	Fe(3+) dicitrate transport ATP-binding protein FecE
+KL10	fecC~~~fecC_1	47/67	70.1	208/674	30.9	39.3	4.10e-10	4.41e-09	Fe(3+) dicitrate transport system permease protein FecC
+KL10	yceD_3	39/67	58.2	130/674	19.3	38.9	4.37e-11	4.74e-10	General stress protein 16U;hypothetical protein
+KL10	group_3384	30/67	44.8	41/674	6.1	38.7	4.20e-16	5.04e-15	hypothetical protein
+KL10	group_649	30/67	44.8	41/674	6.1	38.7	4.20e-16	5.04e-15	hypothetical protein
+KL10	group_4307	52/67	77.6	264/674	39.2	38.4	1.13e-09	1.21e-08	hypothetical protein
+KL10	fecI	47/67	70.1	214/674	31.8	38.4	1.07e-09	1.15e-08	Ferric citrate uptake sigma factor FecI
+KL10	group_3476	30/67	44.8	43/674	6.4	38.4	1.10e-15	1.30e-14	hypothetical protein
+KL10	yfbR_2~~~yfbR_1	30/67	44.8	43/674	6.4	38.4	1.10e-15	1.30e-14	5'-deoxynucleotidase YfbR;hypothetical protein
+KL10	group_4627	58/67	86.6	326/674	48.4	38.2	4.03e-10	4.36e-09	hypothetical protein
+KL10	fecD	46/67	68.7	208/674	30.9	37.8	1.78e-09	1.91e-08	Fe(3+) dicitrate transport system permease protein FecD
+KL10	group_3689	46/67	68.7	211/674	31.3	37.4	2.84e-09	3.04e-08	hypothetical protein
+KL10	group_3569	29/67	43.3	40/674	5.9	37.3	1.95e-15	2.31e-14	hypothetical protein
+KL10	group_4459	29/67	43.3	42/674	6.2	37.1	5.03e-15	5.85e-14	hypothetical protein
+KL10	group_4458	29/67	43.3	42/674	6.2	37.1	5.03e-15	5.85e-14	hypothetical protein
+KL10	group_4457	29/67	43.3	42/674	6.2	37.1	5.03e-15	5.85e-14	hypothetical protein
+KL10	group_4456	29/67	43.3	42/674	6.2	37.1	5.03e-15	5.85e-14	hypothetical protein
+KL10	group_3561	29/67	43.3	42/674	6.2	37.1	5.03e-15	5.85e-14	hypothetical protein
+KL10	group_3498	29/67	43.3	42/674	6.2	37.1	5.03e-15	5.85e-14	hypothetical protein
+KL10	group_3497	29/67	43.3	42/674	6.2	37.1	5.03e-15	5.85e-14	hypothetical protein
+KL10	group_3302	29/67	43.3	42/674	6.2	37.1	5.03e-15	5.85e-14	hypothetical protein
+KL10	cobS_2	29/67	43.3	42/674	6.2	37.1	5.03e-15	5.85e-14	Aerobic cobaltochelatase subunit CobS
+KL10	group_2036	29/67	43.3	42/674	6.2	37.1	5.03e-15	5.85e-14	hypothetical protein
+KL10	ssb	29/67	43.3	42/674	6.2	37.1	5.03e-15	5.85e-14	Single-stranded DNA-binding protein
+KL10	group_4460	29/67	43.3	42/674	6.2	37.1	5.03e-15	5.85e-14	hypothetical protein
+KL10	group_3145	29/67	43.3	42/674	6.2	37.1	5.03e-15	5.85e-14	hypothetical protein
+KL10	fecR_2~~~fecR_1~~~fecR	46/67	68.7	214/674	31.8	36.9	4.49e-09	4.80e-08	Ferric citrate uptake sigma factor regulator FecR;hypothetical protein
+KL10	group_4608	59/67	88.1	349/674	51.8	36.3	1.57e-09	1.68e-08	hypothetical protein
+KL10	group_4618	56/67	83.6	322/674	47.8	35.8	6.59e-09	7.04e-08	Fertility inhibition protein
+KL10	group_4346	43/67	64.2	191/674	28.3	35.8	8.29e-09	8.84e-08	hypothetical protein
+KL10	group_8210	24/67	35.8	0/674	0.0	35.8	1.17e-27	2.10e-26	hypothetical protein
+KL10	ccmM_2~~~ccmM	42/67	62.7	196/674	29.1	33.6	6.58e-08	7.00e-07	Carboxysome assembly protein CcmM
+KL10	group_4347	42/67	62.7	196/674	29.1	33.6	6.58e-08	7.00e-07	hypothetical protein
+KL10	group_2489	47/67	70.1	248/674	36.8	33.4	1.37e-07	1.46e-06	hypothetical protein
+KL10	group_1786	22/67	32.8	0/674	0.0	32.8	3.05e-25	4.75e-24	hypothetical protein
+KL10	group_2706	22/67	32.8	1/674	0.1	32.7	6.60e-24	9.62e-23	hypothetical protein
+KL10	group_2833	22/67	32.8	2/674	0.3	32.5	7.45e-23	1.05e-21	hypothetical protein
+KL10	group_2386	22/67	32.8	2/674	0.3	32.5	7.45e-23	1.05e-21	hypothetical protein
+KL10	group_1044	22/67	32.8	2/674	0.3	32.5	7.45e-23	1.05e-21	hypothetical protein
+KL10	group_3772	22/67	32.8	3/674	0.4	32.4	5.84e-22	8.09e-21	hypothetical protein
+KL10	intA_1~~~intA_5	22/67	32.8	3/674	0.4	32.4	5.84e-22	8.09e-21	Prophage integrase IntA
+KL10	cdiA2_2~~~cdiA_2~~~cdiA_1~~~cdiA2	57/67	85.1	356/674	52.8	32.3	9.78e-08	1.04e-06	hypothetical protein;tRNA nuclease CdiA-2;16S rRNA endonuclease CdiA
+KL10	group_3312	22/67	32.8	4/674	0.6	32.2	3.56e-21	4.88e-20	hypothetical protein
+KL10	group_3140	22/67	32.8	5/674	0.7	32.1	1.81e-20	2.41e-19	hypothetical protein
+KL10	cdiA2~~~cdiA2_1	57/67	85.1	361/674	53.6	31.5	1.76e-07	1.87e-06	tRNA nuclease CdiA-2;hypothetical protein
+KL10	pemI	51/67	76.1	301/674	44.7	31.5	5.65e-07	5.97e-06	Antitoxin PemI
+KL10	pemK	51/67	76.1	302/674	44.8	31.3	6.34e-07	6.70e-06	Endoribonuclease PemK
+KL10	group_4736	51/67	76.1	303/674	45.0	31.2	7.12e-07	7.51e-06	hypothetical protein
+KL10	group_2903	38/67	56.7	172/674	25.5	31.2	2.92e-07	3.09e-06	Creatinase;hypothetical protein
+KL10	group_3723	23/67	34.3	22/674	3.3	31.1	2.04e-14	2.35e-13	IS200/IS605 family transposase IS609;IS200/IS605 family transposase ISKpn41
+KL10	group_4715	63/67	94.0	427/674	63.4	30.7	1.79e-08	1.90e-07	hypothetical protein
+KL112	group_211	278/286	97.2	0/455	0.0	97.2	3.93e-197	3.79e-193	hypothetical protein
+KL112	group_511	273/286	95.5	0/455	0.0	95.5	5.60e-189	2.70e-185	hypothetical protein
+KL112	group_435	270/286	94.4	1/455	0.2	94.2	4.53e-182	1.46e-178	hypothetical protein
+KL112	group_865	268/286	93.7	1/455	0.2	93.5	3.27e-179	7.87e-176	hypothetical protein
+KL112	group_4336	266/286	93.0	1/455	0.2	92.8	1.91e-176	3.69e-173	hypothetical protein
+KL112	group_3439	261/286	91.3	0/455	0.0	91.3	2.93e-172	4.70e-169	Teichuronic acid biosynthesis protein TuaB;hypothetical protein
+KL112	group_2476	252/286	88.1	0/455	0.0	88.1	2.28e-161	3.14e-158	hypothetical protein
+KL112	vgrG2b_3~~~vgrG1~~~vgrG2b_1~~~vgrG2b_2	275/286	96.2	161/455	35.4	60.8	7.19e-71	8.66e-68	Type VI secretion system spike protein VgrG2b;hypothetical protein;Actin cross-linking toxin VgrG1
+KL112	rfbP~~~rfbP_1~~~rfbP_2	281/286	98.3	181/455	39.8	58.5	9.09e-71	9.74e-68	Undecaprenyl-phosphate galactose phosphotransferase
+KL112	group_120	270/286	94.4	178/455	39.1	55.3	1.59e-58	1.54e-55	hypothetical protein
+KL112	group_4661	200/286	69.9	96/455	21.1	48.8	1.59e-40	4.95e-38	hypothetical protein;IS3 family transposase IS1222
+KL112	group_45	268/286	93.7	215/455	47.3	46.5	9.17e-44	4.02e-41	hypothetical protein
+KL112	group_42	267/286	93.4	213/455	46.8	46.5	1.61e-43	6.73e-41	hypothetical protein
+KL112	group_4772	175/286	61.2	67/455	14.7	46.5	1.59e-39	4.61e-37	hypothetical protein
+KL112	group_136	268/286	93.7	223/455	49.0	44.7	3.03e-41	1.08e-38	hypothetical protein
+KL112	group_4693	175/286	61.2	87/455	19.1	42.1	1.85e-31	2.63e-29	IS3 family transposase ISSen4;hypothetical protein;IS3 family transposase ISRaq1;IS3 family transposase ISKpn34
+KL112	repA~~~repA_1~~~repA_3	169/286	59.1	80/455	17.6	41.5	2.69e-31	3.76e-29	Replication initiation protein
+KL112	group_4588	136/286	47.6	32/455	7.0	40.5	1.01e-37	2.03e-35	Group II intron-encoded protein LtrA;hypothetical protein
+KL112	ecoRIIM	179/286	62.6	101/455	22.2	40.4	2.01e-28	2.55e-26	Type II methyltransferase M.EcoRII
+KL112	ecoRIIR~~~ecoRIIR_2	177/286	61.9	100/455	22.0	39.9	7.09e-28	8.88e-26	Type II restriction enzyme EcoRII;hypothetical protein
+KL112	hns_2~~~hns_1	116/286	40.6	4/455	0.9	39.7	4.75e-50	3.82e-47	DNA-binding protein H-NS
+KL112	group_3360	115/286	40.2	4/455	0.9	39.3	1.67e-49	1.15e-46	hypothetical protein
+KL112	res	113/286	39.5	3/455	0.7	38.9	9.61e-50	7.13e-47	hypothetical protein;Type III restriction-modification enzyme EcoP15I Res subunit
+KL112	group_4621	161/286	56.3	80/455	17.6	38.7	9.12e-28	1.13e-25	hypothetical protein
+KL112	group_3337	111/286	38.8	1/455	0.2	38.6	1.04e-51	9.16e-49	hypothetical protein
+KL112	group_3543	122/286	42.7	22/455	4.8	37.8	4.14e-37	7.68e-35	IS3 family transposase ISEhe3
+KL112	group_2840	110/286	38.5	3/455	0.7	37.8	4.09e-48	2.07e-45	hypothetical protein
+KL112	intA_2~~~intA_4~~~intA_3	110/286	38.5	3/455	0.7	37.8	4.09e-48	2.07e-45	Prophage integrase IntA
+KL112	group_2418	110/286	38.5	3/455	0.7	37.8	4.09e-48	2.07e-45	hypothetical protein
+KL112	group_3072	109/286	38.1	2/455	0.4	37.7	5.25e-49	3.16e-46	hypothetical protein
+KL112	group_3506	109/286	38.1	2/455	0.4	37.7	5.25e-49	3.16e-46	hypothetical protein
+KL112	group_1622	218/286	76.2	176/455	38.7	37.5	3.35e-24	3.80e-22	hypothetical protein
+KL112	group_6972	114/286	39.9	11/455	2.4	37.4	1.49e-41	5.53e-39	IS1 family transposase ISPmi3
+KL112	group_2841	107/286	37.4	3/455	0.7	36.8	1.67e-46	7.67e-44	hypothetical protein
+KL112	group_3673	122/286	42.7	27/455	5.9	36.7	5.96e-34	9.91e-32	hypothetical protein;IS3 family transposase ISEhe3
+KL112	group_6024	112/286	39.2	11/455	2.4	36.7	1.57e-40	4.95e-38	hypothetical protein
+KL112	group_5294	112/286	39.2	11/455	2.4	36.7	1.57e-40	4.95e-38	hypothetical protein
+KL112	group_2429	114/286	39.9	16/455	3.5	36.3	1.92e-37	3.64e-35	hypothetical protein
+KL112	cscB_1~~~cscB_2	114/286	39.9	16/455	3.5	36.3	1.92e-37	3.64e-35	Sucrose permease
+KL112	group_6613	107/286	37.4	6/455	1.3	36.1	7.26e-43	2.80e-40	hypothetical protein
+KL112	group_3761	107/286	37.4	6/455	1.3	36.1	7.26e-43	2.80e-40	hypothetical protein
+KL112	group_4979	110/286	38.5	11/455	2.4	36.0	1.62e-39	4.61e-37	hypothetical protein
+KL112	group_40	110/286	38.5	11/455	2.4	36.0	1.62e-39	4.61e-37	IS3 family transposase IS1222
+KL112	group_3283	130/286	45.5	44/455	9.7	35.8	9.39e-29	1.21e-26	hypothetical protein
+KL112	group_6329	109/286	38.1	11/455	2.4	35.7	5.18e-39	1.16e-36	hypothetical protein
+KL112	gntP	109/286	38.1	11/455	2.4	35.7	5.18e-39	1.16e-36	High-affinity gluconate transporter
+KL112	lutC	109/286	38.1	11/455	2.4	35.7	5.18e-39	1.16e-36	Lactate utilization protein C
+KL112	group_2274	109/286	38.1	11/455	2.4	35.7	5.18e-39	1.16e-36	hypothetical protein
+KL112	dld_2	109/286	38.1	11/455	2.4	35.7	5.18e-39	1.16e-36	Quinone-dependent D-lactate dehydrogenase
+KL112	lutA_2~~~lutA_1~~~lutA	109/286	38.1	11/455	2.4	35.7	5.18e-39	1.16e-36	Lactate utilization protein A
+KL112	lutB	109/286	38.1	11/455	2.4	35.7	5.18e-39	1.16e-36	hypothetical protein;Lactate utilization protein B
+KL112	higA_3~~~higA_2	109/286	38.1	11/455	2.4	35.7	5.18e-39	1.16e-36	Antitoxin HigA
+KL112	group_1741	108/286	37.8	10/455	2.2	35.6	2.12e-39	5.85e-37	hypothetical protein
+KL112	group_4695	115/286	40.2	22/455	4.8	35.4	9.55e-34	1.56e-31	IS110 family transposase ISEsa2;IS110 family transposase ISCfr13
+KL112	group_574	102/286	35.7	1/455	0.2	35.4	8.03e-47	3.87e-44	hypothetical protein
+KL112	group_4179	133/286	46.5	51/455	11.2	35.3	5.46e-27	6.67e-25	hypothetical protein;IS3 family transposase ISEc52
+KL112	lutP	108/286	37.8	11/455	2.4	35.3	1.65e-38	3.61e-36	L-lactate permease
+KL112	rhlE_2	211/286	73.8	177/455	38.9	34.9	5.99e-21	6.21e-19	hypothetical protein;ATP-dependent RNA helicase RhlE
+KL112	group_6530	211/286	73.8	177/455	38.9	34.9	5.99e-21	6.21e-19	Type I restriction enzyme EcoBI specificity subunit
+KL112	higB	113/286	39.5	21/455	4.6	34.9	1.88e-33	2.98e-31	mRNA interferase toxin HigB
+KL112	group_1537	106/286	37.1	10/455	2.2	34.9	2.15e-38	4.51e-36	hypothetical protein
+KL112	group_147	106/286	37.1	10/455	2.2	34.9	2.15e-38	4.51e-36	hypothetical protein
+KL112	group_4008	131/286	45.8	50/455	11.0	34.8	1.44e-26	1.74e-24	Tn3 family transposase IS3000;hypothetical protein
+KL112	cra_2	106/286	37.1	11/455	2.4	34.6	1.64e-37	3.22e-35	Catabolite repressor/activator
+KL112	parD	108/286	37.8	15/455	3.3	34.5	2.88e-35	4.95e-33	Antitoxin ParD;hypothetical protein
+KL112	group_6691	282/286	98.6	293/455	64.4	34.2	9.25e-35	1.57e-32	hypothetical protein
+KL112	group_164	101/286	35.3	5/455	1.1	34.2	7.04e-41	2.42e-38	hypothetical protein
+KL112	group_1284	111/286	38.8	22/455	4.8	34.0	7.05e-32	1.02e-29	hypothetical protein
+KL112	group_326	103/286	36.0	9/455	2.0	34.0	8.34e-38	1.71e-35	hypothetical protein
+KL112	group_1322	111/286	38.8	23/455	5.1	33.8	2.94e-31	4.05e-29	hypothetical protein
+KL112	group_259	123/286	43.0	44/455	9.7	33.3	8.76e-26	1.04e-23	hypothetical protein
+KL112	group_1527	101/286	35.3	9/455	2.0	33.3	8.24e-37	1.50e-34	hypothetical protein
+KL112	group_2411	124/286	43.4	46/455	10.1	33.2	2.42e-25	2.84e-23	hypothetical protein
+KL112	finO_1~~~finO_2~~~finO	125/286	43.7	51/455	11.2	32.5	1.02e-23	1.12e-21	Fertility inhibition protein
+KL112	group_602	105/286	36.7	19/455	4.2	32.5	4.91e-31	6.40e-29	hypothetical protein
+KL112	group_4345	98/286	34.3	9/455	2.0	32.3	2.47e-35	4.33e-33	hypothetical protein
+KL112	group_4344	98/286	34.3	9/455	2.0	32.3	2.47e-35	4.33e-33	hypothetical protein
+KL112	group_4240	117/286	40.9	41/455	9.0	31.9	1.28e-24	1.47e-22	hypothetical protein
+KL112	hspA	116/286	40.6	40/455	8.8	31.8	1.20e-24	1.39e-22	6-hydroxy-3-succinoylpyridine 3-monooxygenase HspA
+KL112	group_4704	220/286	76.9	207/455	45.5	31.4	8.49e-18	8.71e-16	hypothetical protein
+KL112	group_3912	96/286	33.6	10/455	2.2	31.4	1.74e-33	2.80e-31	hypothetical protein
+KL112	group_4212	165/286	57.7	120/455	26.4	31.3	1.45e-17	1.46e-15	hypothetical protein
+KL112	group_4611	115/286	40.2	41/455	9.0	31.2	8.27e-24	9.17e-22	hypothetical protein
+KL112	arsA_1	96/286	33.6	11/455	2.4	31.1	1.19e-32	1.74e-30	hypothetical protein;Arsenical pump-driving ATPase
+KL112	group_6362	95/286	33.2	10/455	2.2	31.0	5.26e-33	7.80e-31	hypothetical protein
+KL112	group_5039	95/286	33.2	10/455	2.2	31.0	5.26e-33	7.80e-31	hypothetical protein
+KL112	group_1425	95/286	33.2	10/455	2.2	31.0	5.26e-33	7.80e-31	hypothetical protein
+KL112	group_491	95/286	33.2	10/455	2.2	31.0	5.26e-33	7.80e-31	hypothetical protein
+KL112	group_4209	113/286	39.5	39/455	8.6	30.9	7.21e-24	8.09e-22	hypothetical protein
+KL112	arsA~~~arsA_2	96/286	33.6	13/455	2.9	30.7	4.46e-31	5.89e-29	arsenite efflux transporter ATPase subunit ArsA;hypothetical protein;Arsenical pump-driving ATPase
+KL112	group_6158	96/286	33.6	13/455	2.9	30.7	4.46e-31	5.89e-29	hypothetical protein
+KL112	arsD	96/286	33.6	13/455	2.9	30.7	4.46e-31	5.89e-29	Arsenical resistance operon trans-acting repressor ArsD
+KL112	group_605	233/286	81.5	232/455	51.0	30.5	9.55e-18	9.70e-16	hypothetical protein
+KL112	clsB_2~~~clsB_3~~~pld	111/286	38.8	39/455	8.6	30.2	4.57e-23	4.90e-21	Cardiolipin synthase B;Phospholipase D
+KL112	group_4786	113/286	39.5	43/455	9.5	30.1	3.50e-22	3.71e-20	hypothetical protein
+KL112	group_4210	108/286	37.8	35/455	7.7	30.1	1.24e-23	1.35e-21	hypothetical protein
+KL19	rffH_1~~~rffH_3~~~rffH_2	124/124	100.0	1/617	0.2	99.8	1.44e-142	3.47e-139	Glucose-1-phosphate thymidylyltransferase 2
+KL19	rffG_1~~~rffG_3~~~rffG_2	124/124	100.0	1/617	0.2	99.8	1.44e-142	3.47e-139	dTDP-glucose 46-dehydratase 2
+KL19	rfbD_2~~~rfbD	124/124	100.0	1/617	0.2	99.8	1.44e-142	3.47e-139	dTDP-4-dehydrorhamnose reductase
+KL19	rfbC_2~~~rfbC	124/124	100.0	1/617	0.2	99.8	1.44e-142	3.47e-139	dTDP-4-dehydrorhamnose 35-epimerase
+KL19	group_6010	124/124	100.0	3/617	0.5	99.5	3.84e-139	7.40e-136	hypothetical protein
+KL19	arnC_3	123/124	99.2	2/617	0.3	98.9	5.50e-138	6.63e-135	hypothetical protein;Undecaprenyl-phosphate 4-deoxy-4-formamido-L-arabinose transferase
+KL19	ykoT	123/124	99.2	2/617	0.3	98.9	5.50e-138	6.63e-135	putative glycosyltransferase YkoT
+KL19	group_770	123/124	99.2	2/617	0.3	98.9	5.50e-138	6.63e-135	hypothetical protein
+KL19	mshA	121/124	97.6	0/617	0.0	97.6	4.55e-137	4.88e-134	D-inositol-3-phosphate glycosyltransferase
+KL19	group_4791	120/124	96.8	0/617	0.0	96.8	7.07e-135	6.82e-132	hypothetical protein
+KL19	group_6768	119/124	96.0	0/617	0.0	96.0	8.79e-133	6.06e-130	hypothetical protein
+KL19	group_3379	119/124	96.0	0/617	0.0	96.0	8.79e-133	6.06e-130	hypothetical protein
+KL19	group_2235	119/124	96.0	0/617	0.0	96.0	8.79e-133	6.06e-130	hypothetical protein
+KL19	group_783	119/124	96.0	0/617	0.0	96.0	8.79e-133	6.06e-130	hypothetical protein
+KL19	group_933	117/124	94.4	0/617	0.0	94.4	8.14e-129	5.23e-126	Teichuronic acid biosynthesis protein TuaB
+KL19	group_5243	84/124	67.7	0/617	0.0	67.7	2.12e-80	1.13e-77	hypothetical protein
+KL19	group_5178	84/124	67.7	0/617	0.0	67.7	2.12e-80	1.13e-77	hypothetical protein
+KL19	group_704	84/124	67.7	0/617	0.0	67.7	2.12e-80	1.13e-77	hypothetical protein
+KL19	group_3748	84/124	67.7	4/617	0.6	67.1	3.85e-74	1.69e-71	hypothetical protein
+KL19	group_6946	83/124	66.9	0/617	0.0	66.9	3.40e-79	1.56e-76	hypothetical protein
+KL19	group_5344	83/124	66.9	0/617	0.0	66.9	3.40e-79	1.56e-76	hypothetical protein
+KL19	group_533	83/124	66.9	0/617	0.0	66.9	3.40e-79	1.56e-76	hypothetical protein
+KL19	flu_1~~~flu_3~~~flu	79/124	63.7	1/617	0.2	63.5	1.35e-72	3.03e-70	Antigen 43
+KL19	group_4314	79/124	63.7	1/617	0.2	63.5	1.35e-72	3.03e-70	hypothetical protein
+KL19	klcA_4~~~klcA	79/124	63.7	1/617	0.2	63.5	1.35e-72	3.03e-70	Antirestriction protein KlcA
+KL19	group_4313	84/124	67.7	28/617	4.5	63.2	7.02e-55	1.13e-52	hypothetical protein
+KL19	group_4797	78/124	62.9	0/617	0.0	62.9	2.61e-73	6.29e-71	hypothetical protein
+KL19	group_3132	78/124	62.9	0/617	0.0	62.9	2.61e-73	6.29e-71	hypothetical protein
+KL19	group_2776	78/124	62.9	0/617	0.0	62.9	2.61e-73	6.29e-71	hypothetical protein
+KL19	group_1707	78/124	62.9	0/617	0.0	62.9	2.61e-73	6.29e-71	hypothetical protein
+KL19	hsdS_1	78/124	62.9	0/617	0.0	62.9	2.61e-73	6.29e-71	Type I restriction enzyme EcoR124I/EcoR124II specificity subunit
+KL19	group_1372	78/124	62.9	0/617	0.0	62.9	2.61e-73	6.29e-71	hypothetical protein
+KL19	intS_1	78/124	62.9	0/617	0.0	62.9	2.61e-73	6.29e-71	Prophage integrase IntS
+KL19	group_1032	78/124	62.9	0/617	0.0	62.9	2.61e-73	6.29e-71	hypothetical protein
+KL19	group_870	78/124	62.9	0/617	0.0	62.9	2.61e-73	6.29e-71	hypothetical protein
+KL19	group_639	78/124	62.9	0/617	0.0	62.9	2.61e-73	6.29e-71	hypothetical protein
+KL19	group_333	78/124	62.9	0/617	0.0	62.9	2.61e-73	6.29e-71	hypothetical protein
+KL19	group_248	78/124	62.9	0/617	0.0	62.9	2.61e-73	6.29e-71	hypothetical protein
+KL19	hsdM_1	78/124	62.9	0/617	0.0	62.9	2.61e-73	6.29e-71	hypothetical protein;Type I restriction enzyme EcoR124I/EcoR124II methylase subunit
+KL19	hsdR_1	78/124	62.9	0/617	0.0	62.9	2.61e-73	6.29e-71	Type I restriction enzyme EcoR124I/EcoR124II endonuclease subunit
+KL19	group_5379	78/124	62.9	0/617	0.0	62.9	2.61e-73	6.29e-71	hypothetical protein
+KL19	group_4955	78/124	62.9	0/617	0.0	62.9	2.61e-73	6.29e-71	hypothetical protein
+KL19	cap5	78/124	62.9	0/617	0.0	62.9	2.61e-73	6.29e-71	CD-NTase-associated protein 5
+KL19	cdnG	78/124	62.9	0/617	0.0	62.9	2.61e-73	6.29e-71	c-di-GMP synthase
+KL19	group_5689	78/124	62.9	6/617	1.0	61.9	6.91e-65	1.31e-62	hypothetical protein
+KL19	group_4774	97/124	78.2	106/617	17.2	61.0	1.83e-39	1.70e-37	hypothetical protein
+KL19	group_82	74/124	59.7	0/617	0.0	59.7	9.26e-69	1.90e-66	hypothetical protein
+KL19	group_6574	74/124	59.7	0/617	0.0	59.7	9.26e-69	1.90e-66	hypothetical protein
+KL19	group_1226	74/124	59.7	0/617	0.0	59.7	9.26e-69	1.90e-66	hypothetical protein
+KL19	group_852	74/124	59.7	0/617	0.0	59.7	9.26e-69	1.90e-66	hypothetical protein
+KL19	group_798	74/124	59.7	2/617	0.3	59.4	2.26e-65	4.36e-63	hypothetical protein
+KL19	group_2029	74/124	59.7	2/617	0.3	59.4	2.26e-65	4.36e-63	hypothetical protein
+KL19	group_549	74/124	59.7	2/617	0.3	59.4	2.26e-65	4.36e-63	hypothetical protein
+KL19	group_2371	74/124	59.7	6/617	1.0	58.7	1.75e-60	3.25e-58	hypothetical protein
+KL19	group_3262	74/124	59.7	8/617	1.3	58.4	1.78e-58	3.18e-56	hypothetical protein
+KL19	intA_1~~~intA_4~~~intA_2~~~intA_5~~~intA_3	74/124	59.7	10/617	1.6	58.1	1.18e-56	1.93e-54	Prophage integrase IntA
+KL19	group_1613	74/124	59.7	10/617	1.6	58.1	1.18e-56	1.93e-54	hypothetical protein
+KL19	group_4697	98/124	79.0	134/617	21.7	57.3	8.43e-34	6.51e-32	IS110 family transposase ISEc21;hypothetical protein
+KL19	group_4000	91/124	73.4	108/617	17.5	55.9	1.95e-33	1.49e-31	IS3 family transposase IS2;IS3 family transposase ISAve3;IS3 family transposase ISEc36;IS3 family transposase ISAs17;IS3 family transposase ISEc27
+KL19	group_1639	123/124	99.2	271/617	43.9	55.3	2.98e-37	2.68e-35	hypothetical protein
+KL19	mucR	81/124	65.3	62/617	10.0	55.3	2.28e-37	2.07e-35	Bifunctional diguanylate cyclase/cyclic di-GMP phosphodiesterase MucR
+KL19	group_418	81/124	65.3	62/617	10.0	55.3	2.28e-37	2.07e-35	hypothetical protein
+KL19	group_3631	70/124	56.5	8/617	1.3	55.2	2.95e-54	4.67e-52	hypothetical protein
+KL19	group_4211	86/124	69.4	88/617	14.3	55.1	4.13e-34	3.27e-32	hypothetical protein
+KL19	group_4685	84/124	67.7	81/617	13.1	54.6	2.80e-34	2.25e-32	hypothetical protein
+KL19	group_1654	123/124	99.2	279/617	45.2	54.0	5.58e-36	4.68e-34	hypothetical protein
+KL19	group_176	123/124	99.2	279/617	45.2	54.0	5.58e-36	4.68e-34	hypothetical protein
+KL19	group_1754	80/124	64.5	65/617	10.5	54.0	1.60e-35	1.32e-33	hypothetical protein
+KL19	hdeB_1	123/124	99.2	280/617	45.4	53.8	8.00e-36	6.65e-34	Acid stress chaperone HdeB
+KL19	evgA	123/124	99.2	282/617	45.7	53.5	1.64e-35	1.34e-33	hypothetical protein;DNA-binding transcriptional activator EvgA
+KL19	group_436	80/124	64.5	69/617	11.2	53.3	2.69e-34	2.18e-32	hypothetical protein
+KL19	group_6288	80/124	64.5	70/617	11.3	53.2	5.35e-34	4.16e-32	hypothetical protein
+KL19	group_2514	66/124	53.2	0/617	0.0	53.2	4.95e-60	9.01e-58	hypothetical protein
+KL19	group_1919	79/124	63.7	67/617	10.9	52.9	4.81e-34	3.77e-32	hypothetical protein
+KL19	group_4004	67/124	54.0	7/617	1.1	52.9	4.15e-52	5.64e-50	hypothetical protein
+KL19	rep_1~~~uvrD_1~~~pcrA	80/124	64.5	73/617	11.8	52.7	4.01e-33	3.02e-31	ATP-dependent DNA helicase Rep;hypothetical protein;DNA helicase II;ATP-dependent DNA helicase PcrA
+KL19	group_2629	80/124	64.5	73/617	11.8	52.7	4.01e-33	3.02e-31	OLD nuclease;hypothetical protein
+KL19	klcA_5	67/124	54.0	8/617	1.3	52.7	3.56e-51	4.65e-49	Antirestriction protein KlcA
+KL19	group_4571	67/124	54.0	8/617	1.3	52.7	3.56e-51	4.65e-49	hypothetical protein
+KL19	group_4003	67/124	54.0	8/617	1.3	52.7	3.56e-51	4.65e-49	hypothetical protein
+KL19	group_5578	66/124	53.2	4/617	0.6	52.6	3.18e-54	4.95e-52	ISL3 family transposase ISEc38
+KL19	group_1979	66/124	53.2	7/617	1.1	52.1	4.33e-51	5.57e-49	hypothetical protein
+KL19	group_1465	79/124	63.7	72/617	11.7	52.0	1.43e-32	1.07e-30	hypothetical protein
+KL19	group_6666	66/124	53.2	9/617	1.5	51.8	2.79e-49	3.32e-47	hypothetical protein
+KL19	group_3319	66/124	53.2	9/617	1.5	51.8	2.79e-49	3.32e-47	hypothetical protein
+KL19	group_3176	66/124	53.2	9/617	1.5	51.8	2.79e-49	3.32e-47	hypothetical protein
+KL19	group_428	66/124	53.2	9/617	1.5	51.8	2.79e-49	3.32e-47	hypothetical protein
+KL19	group_1129	64/124	51.6	0/617	0.0	51.6	6.40e-58	1.12e-55	hypothetical protein
+KL19	group_5419	63/124	50.8	0/617	0.0	50.8	7.11e-57	1.20e-54	hypothetical protein
+KL19	group_5136	63/124	50.8	0/617	0.0	50.8	7.11e-57	1.20e-54	hypothetical protein
+KL19	yciC_2~~~yciC_3	74/124	59.7	59/617	9.6	50.1	2.61e-32	1.93e-30	Zinc chaperone YciC
+KL19	group_6998	117/124	94.4	274/617	44.4	49.9	2.66e-28	1.45e-26	hypothetical protein
+KL19	group_4005	72/124	58.1	58/617	9.4	48.7	5.55e-31	4.02e-29	IS481 family transposase ISKpn27
+KL19	group_2927	63/124	50.8	13/617	2.1	48.7	3.22e-43	3.61e-41	hypothetical protein
+KL19	dinI_1~~~dinI_2	63/124	50.8	13/617	2.1	48.7	3.22e-43	3.61e-41	DNA damage-inducible protein I;hypothetical protein
+KL19	group_4166	80/124	64.5	104/617	16.9	47.7	1.69e-25	8.90e-24	Transcriptional regulator
+KL19	group_2561	59/124	47.6	0/617	0.0	47.6	9.39e-53	1.29e-50	hypothetical protein
+KL19	group_7035	59/124	47.6	0/617	0.0	47.6	9.39e-53	1.29e-50	hypothetical protein
+KL19	group_1251	59/124	47.6	0/617	0.0	47.6	9.39e-53	1.29e-50	hypothetical protein
+KL19	group_1095	59/124	47.6	0/617	0.0	47.6	9.39e-53	1.29e-50	hypothetical protein
+KL19	group_321	59/124	47.6	0/617	0.0	47.6	9.39e-53	1.29e-50	hypothetical protein
+KL19	group_6123	59/124	47.6	0/617	0.0	47.6	9.39e-53	1.29e-50	hypothetical protein
+KL19	group_5175	59/124	47.6	0/617	0.0	47.6	9.39e-53	1.29e-50	hypothetical protein
+KL19	group_4851	59/124	47.6	0/617	0.0	47.6	9.39e-53	1.29e-50	hypothetical protein
+KL19	mntB_3	80/124	64.5	106/617	17.2	47.3	4.44e-25	2.33e-23	Manganese transport system ATP-binding protein MntB
+KL19	smc_1~~~smc_2~~~smc	59/124	47.6	2/617	0.3	47.3	1.41e-49	1.77e-47	Chromosome partition protein Smc;hypothetical protein
+KL19	group_1352	59/124	47.6	2/617	0.3	47.3	1.41e-49	1.77e-47	hypothetical protein
+KL19	cysS_1	80/124	64.5	107/617	17.3	47.2	7.15e-25	3.37e-23	Cysteine--tRNA ligase;hypothetical protein
+KL19	yciC_2~~~yciC~~~yciC_1	80/124	64.5	107/617	17.3	47.2	7.15e-25	3.37e-23	hypothetical protein;Zinc chaperone YciC
+KL19	mntB_9~~~mntC	80/124	64.5	107/617	17.3	47.2	7.15e-25	3.37e-23	Manganese transport system membrane protein MntB;Manganese transport system membrane protein MntC
+KL19	mntB_1~~~mntB_2	80/124	64.5	107/617	17.3	47.2	7.15e-25	3.37e-23	Manganese transport system membrane protein MntB
+KL19	thrS_1	80/124	64.5	107/617	17.3	47.2	7.15e-25	3.37e-23	Threonine--tRNA ligase
+KL19	btuF_2~~~btuF_1	80/124	64.5	107/617	17.3	47.2	7.15e-25	3.37e-23	Vitamin B12-binding protein
+KL19	allB~~~pyrC_1	80/124	64.5	107/617	17.3	47.2	7.15e-25	3.37e-23	Allantoinase;Dihydroorotase
+KL19	aztC_1	80/124	64.5	107/617	17.3	47.2	7.15e-25	3.37e-23	hypothetical protein;High-affinity zinc uptake system protein AztC
+KL19	group_6304	80/124	64.5	107/617	17.3	47.2	7.15e-25	3.37e-23	hypothetical protein
+KL19	intS~~~intA_6	80/124	64.5	107/617	17.3	47.2	7.15e-25	3.37e-23	Prophage integrase IntS;hypothetical protein;Prophage integrase IntA
+KL19	scaC	80/124	64.5	107/617	17.3	47.2	7.15e-25	3.37e-23	Manganese import ATP-binding protein ScaC
+KL19	yfhA	80/124	64.5	107/617	17.3	47.2	7.15e-25	3.37e-23	putative siderophore transport system permease protein YfhA
+KL19	mntB_1	80/124	64.5	107/617	17.3	47.2	7.15e-25	3.37e-23	Manganese transport system membrane protein MntB
+KL19	group_3255	80/124	64.5	107/617	17.3	47.2	7.15e-25	3.37e-23	hypothetical protein
+KL19	group_3131	80/124	64.5	107/617	17.3	47.2	7.15e-25	3.37e-23	Putative metal ABC transporter substrate-binding protein Hpf
+KL19	hemB_1	80/124	64.5	107/617	17.3	47.2	7.15e-25	3.37e-23	Delta-aminolevulinic acid dehydratase
+KL19	group_1822	80/124	64.5	107/617	17.3	47.2	7.15e-25	3.37e-23	Putative flavoprotein monooxygenase
+KL19	mnmC_2	80/124	64.5	107/617	17.3	47.2	7.15e-25	3.37e-23	tRNA 5-methylaminomethyl-2-thiouridine biosynthesis bifunctional protein MnmC
+KL19	aztD_1~~~aztD_2~~~aztD	80/124	64.5	107/617	17.3	47.2	7.15e-25	3.37e-23	Zinc chaperone AztD;hypothetical protein
+KL19	group_714	80/124	64.5	107/617	17.3	47.2	7.15e-25	3.37e-23	hypothetical protein
+KL19	group_742	80/124	64.5	107/617	17.3	47.2	7.15e-25	3.37e-23	hypothetical protein
+KL19	group_826	80/124	64.5	108/617	17.5	47.0	1.15e-24	5.27e-23	hypothetical protein
+KL19	group_6736	80/124	64.5	108/617	17.5	47.0	1.15e-24	5.27e-23	hypothetical protein
+KL19	group_4222	80/124	64.5	108/617	17.5	47.0	1.15e-24	5.27e-23	hypothetical protein
+KL19	group_206	80/124	64.5	108/617	17.5	47.0	1.15e-24	5.27e-23	hypothetical protein
+KL19	group_5850	59/124	47.6	4/617	0.6	46.9	3.77e-47	4.38e-45	hypothetical protein
+KL19	group_2234	59/124	47.6	4/617	0.6	46.9	3.77e-47	4.38e-45	hypothetical protein
+KL19	traV_1~~~traV~~~traV_2	78/124	62.9	101/617	16.4	46.5	1.14e-24	5.27e-23	Protein TraV
+KL19	dksA_1	80/124	64.5	111/617	18.0	46.5	4.63e-24	2.12e-22	RNA polymerase-binding transcription factor DksA
+KL19	group_5960	59/124	47.6	7/617	1.1	46.4	3.66e-44	4.20e-42	hypothetical protein
+KL19	group_2772	59/124	47.6	10/617	1.6	46.0	1.19e-41	1.31e-39	hypothetical protein
+KL19	dnaT_1~~~dnaT_2	59/124	47.6	11/617	1.8	45.8	6.83e-41	7.40e-39	Replication restart protein DnaT
+KL19	group_3702	59/124	47.6	11/617	1.8	45.8	6.83e-41	7.40e-39	hypothetical protein
+KL19	group_3357	59/124	47.6	12/617	1.9	45.6	3.65e-40	3.42e-38	hypothetical protein
+KL19	group_2559	59/124	47.6	12/617	1.9	45.6	3.65e-40	3.42e-38	hypothetical protein
+KL19	group_2542	59/124	47.6	12/617	1.9	45.6	3.65e-40	3.42e-38	hypothetical protein
+KL19	group_1585	59/124	47.6	12/617	1.9	45.6	3.65e-40	3.42e-38	hypothetical protein
+KL19	iscR_2	59/124	47.6	12/617	1.9	45.6	3.65e-40	3.42e-38	HTH-type transcriptional regulator IscR
+KL19	group_3216	59/124	47.6	12/617	1.9	45.6	3.65e-40	3.42e-38	hypothetical protein
+KL19	group_3209	59/124	47.6	12/617	1.9	45.6	3.65e-40	3.42e-38	hypothetical protein
+KL19	group_3200	59/124	47.6	12/617	1.9	45.6	3.65e-40	3.42e-38	hypothetical protein
+KL19	group_3186	59/124	47.6	12/617	1.9	45.6	3.65e-40	3.42e-38	hypothetical protein
+KL19	group_3164	59/124	47.6	12/617	1.9	45.6	3.65e-40	3.42e-38	hypothetical protein
+KL19	group_3123	59/124	47.6	12/617	1.9	45.6	3.65e-40	3.42e-38	hypothetical protein
+KL19	lexA_2~~~lexA_3~~~lexA_1	59/124	47.6	12/617	1.9	45.6	3.65e-40	3.42e-38	LexA repressor
+KL19	group_2240	59/124	47.6	12/617	1.9	45.6	3.65e-40	3.42e-38	hypothetical protein
+KL19	dinI_2~~~dinI_4	59/124	47.6	12/617	1.9	45.6	3.65e-40	3.42e-38	DNA damage-inducible protein I
+KL19	traJ_2~~~traJ	77/124	62.1	107/617	17.3	44.8	9.82e-23	4.47e-21	Protein TraJ
+KL19	group_3858	59/124	47.6	18/617	2.9	44.7	2.55e-36	2.18e-34	hypothetical protein
+KL19	clpP_1~~~clpP_3~~~clpP_2	59/124	47.6	18/617	2.9	44.7	2.55e-36	2.18e-34	ATP-dependent Clp protease proteolytic subunit;hypothetical protein
+KL19	group_3822	59/124	47.6	18/617	2.9	44.7	2.55e-36	2.18e-34	hypothetical protein
+KL19	group_3787	59/124	47.6	18/617	2.9	44.7	2.55e-36	2.18e-34	hypothetical protein
+KL19	group_3758	59/124	47.6	18/617	2.9	44.7	2.55e-36	2.18e-34	hypothetical protein
+KL19	group_3746	59/124	47.6	18/617	2.9	44.7	2.55e-36	2.18e-34	hypothetical protein
+KL19	group_2177	59/124	47.6	22/617	3.6	44.0	3.87e-34	3.09e-32	hypothetical protein
+KL19	group_1505	96/124	77.4	207/617	33.5	43.9	1.23e-19	5.35e-18	hypothetical protein
+KL19	group_6247	96/124	77.4	208/617	33.7	43.7	1.68e-19	7.04e-18	hypothetical protein
+KL19	group_1175	95/124	76.6	205/617	33.2	43.4	3.18e-19	1.26e-17	hypothetical protein;ATP/GTP phosphatase
+KL19	group_2742	59/124	47.6	26/617	4.2	43.4	3.49e-32	2.55e-30	Lysozyme RrrD
+KL19	group_2425	59/124	47.6	26/617	4.2	43.4	3.49e-32	2.55e-30	hypothetical protein
+KL19	rfbP~~~rfbP_1~~~rfbP_2	122/124	98.4	340/617	55.1	43.3	1.28e-25	6.80e-24	Undecaprenyl-phosphate galactose phosphotransferase
+KL19	group_6618	96/124	77.4	211/617	34.2	43.2	4.27e-19	1.67e-17	hypothetical protein
+KL19	htpX_2	96/124	77.4	211/617	34.2	43.2	4.27e-19	1.67e-17	Protease HtpX
+KL19	yciC_5~~~yciC_2~~~yciC~~~yciC_1	80/124	64.5	132/617	21.4	43.1	3.24e-20	1.45e-18	Zinc chaperone YciC;hypothetical protein
+KL19	group_1897	95/124	76.6	209/617	33.9	42.7	1.10e-18	4.27e-17	hypothetical protein
+KL19	group_2866	96/124	77.4	215/617	34.8	42.6	1.45e-18	5.60e-17	hypothetical protein
+KL19	clpK~~~clpB_2~~~clpB1	96/124	77.4	215/617	34.8	42.6	1.45e-18	5.60e-17	hypothetical protein;heat shock survival AAA family ATPase ClpK;Chaperone protein ClpB;Chaperone protein ClpB 1
+KL19	group_268	78/124	62.9	125/617	20.3	42.6	4.26e-20	1.89e-18	hypothetical protein
+KL19	group_4560	112/124	90.3	295/617	47.8	42.5	1.84e-20	8.27e-19	IS5 family transposase IS5;IS5 family transposase ISKpn26;IS5 family transposase ISEc68;hypothetical protein
+KL19	nagC_3~~~glk_2	78/124	62.9	127/617	20.6	42.3	9.34e-20	4.10e-18	hypothetical protein;DNA-binding transcriptional dual regulator NagC;Glucokinase
+KL19	group_5634	78/124	62.9	127/617	20.6	42.3	9.34e-20	4.10e-18	hypothetical protein
+KL19	galP_1~~~csbC	78/124	62.9	127/617	20.6	42.3	9.34e-20	4.10e-18	Galactose-proton symporter;putative metabolite transport protein CsbC
+KL19	group_6778	78/124	62.9	128/617	20.7	42.2	1.38e-19	5.80e-18	hypothetical protein
+KL19	group_6699	78/124	62.9	128/617	20.7	42.2	1.38e-19	5.80e-18	hypothetical protein
+KL19	srlR_3	78/124	62.9	128/617	20.7	42.2	1.38e-19	5.80e-18	Glucitol operon repressor
+KL19	tacA1~~~tacA1_2	78/124	62.9	128/617	20.7	42.2	1.38e-19	5.80e-18	Antitoxin TacA1
+KL19	gltC_4	78/124	62.9	128/617	20.7	42.2	1.38e-19	5.80e-18	Transcriptional dual regulator GltC
+KL19	ppsC_2	78/124	62.9	128/617	20.7	42.2	1.38e-19	5.80e-18	Phenolphthiocerol/phthiocerol polyketide synthase subunit C
+KL19	group_2408	78/124	62.9	128/617	20.7	42.2	1.38e-19	5.80e-18	Glutamine--fructose-6-phosphate aminotransferase [isomerizing]
+KL19	argE_2	78/124	62.9	128/617	20.7	42.2	1.38e-19	5.80e-18	Acetylornithine deacetylase
+KL19	group_4502	70/124	56.5	88/617	14.3	42.2	8.38e-22	3.80e-20	hypothetical protein
+KL19	yibF_2	78/124	62.9	129/617	20.9	42.0	2.02e-19	8.20e-18	hypothetical protein;putative GST-like protein YibF
+KL19	potH_2	78/124	62.9	129/617	20.9	42.0	2.02e-19	8.20e-18	hypothetical protein;Putrescine transport system permease protein PotH
+KL19	uup_5~~~potA_4~~~uup_4	78/124	62.9	129/617	20.9	42.0	2.02e-19	8.20e-18	ATP-binding protein Uup;Spermidine/putrescine import ATP-binding protein PotA;hypothetical protein
+KL19	group_5799	78/124	62.9	129/617	20.9	42.0	2.02e-19	8.20e-18	3-aminoacrylate deaminase RutC
+KL19	aroQ_2	78/124	62.9	129/617	20.9	42.0	2.02e-19	8.20e-18	3-dehydroquinate dehydratase
+KL19	group_5008	78/124	62.9	129/617	20.9	42.0	2.02e-19	8.20e-18	hypothetical protein
+KL19	potC_2	78/124	62.9	129/617	20.9	42.0	2.02e-19	8.20e-18	Spermidine/putrescine transport system permease protein PotC
+KL19	ghrA_3	78/124	62.9	129/617	20.9	42.0	2.02e-19	8.20e-18	Glyoxylate/hydroxypyruvate reductase A
+KL19	group_6729	78/124	62.9	130/617	21.1	41.8	2.96e-19	1.18e-17	hypothetical protein
+KL19	group_6391	78/124	62.9	130/617	21.1	41.8	2.96e-19	1.18e-17	hypothetical protein
+KL19	group_824	78/124	62.9	130/617	21.1	41.8	2.96e-19	1.18e-17	hypothetical protein
+KL19	lldD_3	78/124	62.9	130/617	21.1	41.8	2.96e-19	1.18e-17	L-lactate dehydrogenase
+KL19	hsdM_3~~~hsdM_2~~~hsdM~~~hsdM_1	102/124	82.3	252/617	40.8	41.4	5.39e-18	2.04e-16	Type I restriction enzyme EcoKI methylase subunit;hypothetical protein
+KL19	group_6969	102/124	82.3	252/617	40.8	41.4	5.39e-18	2.04e-16	hypothetical protein
+KL19	group_6909	82/124	66.1	153/617	24.8	41.3	3.58e-18	1.37e-16	hypothetical protein
+KL19	tacT1~~~tacT1_2	78/124	62.9	133/617	21.6	41.3	9.15e-19	3.57e-17	tRNA-acetylating toxin 1
+KL19	group_6051	82/124	66.1	154/617	25.0	41.2	5.03e-18	1.92e-16	hypothetical protein
+KL19	hsdR_2~~~hsdR_1~~~hsdR_4~~~hsdR	102/124	82.3	254/617	41.2	41.1	9.44e-18	3.56e-16	hypothetical protein;Type I restriction enzyme EcoKI endonuclease subunit
+KL19	group_3617	100/124	80.6	244/617	39.5	41.1	1.35e-17	5.04e-16	hypothetical protein
+KL19	group_4579	87/124	70.2	180/617	29.2	41.0	1.95e-17	7.19e-16	IS481 family transposase ISKpn28;hypothetical protein
+KL19	group_2290	103/124	83.1	260/617	42.1	40.9	1.00e-17	3.74e-16	IS3 family transposase ISKpn38
+KL19	group_3847	78/124	62.9	136/617	22.0	40.9	2.75e-18	1.06e-16	hypothetical protein
+KL19	umuC_1~~~umuC_2~~~umuC_3~~~umuC_4~~~umuC_5	96/124	77.4	226/617	36.6	40.8	3.68e-17	1.35e-15	Protein UmuC
+KL19	group_6759	82/124	66.1	156/617	25.3	40.8	9.90e-18	3.72e-16	hypothetical protein
+KL19	group_4330	82/124	66.1	158/617	25.6	40.5	1.93e-17	7.16e-16	hypothetical protein
+KL19	ccdB~~~ccdB_2	84/124	67.7	169/617	27.4	40.4	4.16e-17	1.52e-15	Toxin CcdB
+KL19	ccdA~~~ccdA_2	84/124	67.7	169/617	27.4	40.4	4.16e-17	1.52e-15	Antitoxin CcdA;hypothetical protein
+KL19	group_4273	55/124	44.4	25/617	4.1	40.3	2.56e-29	1.45e-27	hypothetical protein
+KL19	group_2523	82/124	66.1	161/617	26.1	40.0	5.16e-17	1.88e-15	hypothetical protein
+KL19	ccmM_2~~~ccmM	81/124	65.3	157/617	25.4	39.9	5.60e-17	2.02e-15	Carboxysome assembly protein CcmM
+KL19	group_4347	81/124	65.3	157/617	25.4	39.9	5.60e-17	2.02e-15	hypothetical protein
+KL19	aac3Vb~~~aac3Vb_1	97/124	78.2	238/617	38.6	39.7	2.40e-16	8.40e-15	Aminoglycoside N(3)-acetyltransferase III;hypothetical protein
+KL19	group_4346	80/124	64.5	154/617	25.0	39.6	8.29e-17	2.98e-15	hypothetical protein
+KL19	group_4773	104/124	83.9	274/617	44.4	39.5	8.93e-17	3.20e-15	hypothetical protein
+KL19	group_4785	82/124	66.1	164/617	26.6	39.5	1.35e-16	4.83e-15	hypothetical protein
+KL19	tmrB~~~tmrB_1	96/124	77.4	235/617	38.1	39.3	4.54e-16	1.57e-14	Tunicamycin resistance protein;hypothetical protein
+KL19	group_3391	79/124	63.7	152/617	24.6	39.1	1.69e-16	5.97e-15	hypothetical protein
+KL19	group_5146	79/124	63.7	152/617	24.6	39.1	1.69e-16	5.97e-15	hypothetical protein
+KL19	group_2512	81/124	65.3	163/617	26.4	38.9	3.83e-16	1.33e-14	hypothetical protein
+KL19	pemI	99/124	79.8	253/617	41.0	38.8	7.22e-16	2.49e-14	Antitoxin PemI
+KL19	group_3385	79/124	63.7	154/617	25.0	38.8	3.23e-16	1.12e-14	hypothetical protein
+KL19	group_4642	77/124	62.1	144/617	23.3	38.8	1.79e-16	6.31e-15	IS1182 family transposase ISKpn6;hypothetical protein
+KL19	bla_2~~~bla_4	77/124	62.1	144/617	23.3	38.8	1.79e-16	6.31e-15	Carbapenem-hydrolyzing beta-lactamase KPC
+KL19	pemK	99/124	79.8	254/617	41.2	38.7	9.41e-16	3.23e-14	Endoribonuclease PemK
+KL19	group_4736	99/124	79.8	255/617	41.3	38.5	1.22e-15	4.18e-14	hypothetical protein
+KL19	group_4610	82/124	66.1	172/617	27.9	38.3	1.60e-15	5.46e-14	hypothetical protein
+KL19	cmlA_1	52/124	41.9	24/617	3.9	38.0	2.43e-27	1.31e-25	Chloramphenicol acetyltransferase 2
+KL19	group_8785	52/124	41.9	24/617	3.9	38.0	2.43e-27	1.31e-25	hypothetical protein
+KL19	group_3697	58/124	46.8	59/617	9.6	37.2	2.51e-20	1.12e-18	hypothetical protein
+KL19	traM_2~~~traM_1~~~traM	83/124	66.9	184/617	29.8	37.1	1.44e-14	4.82e-13	Relaxosome protein TraM
+KL19	group_2835	79/124	63.7	165/617	26.7	37.0	9.73e-15	3.28e-13	hypothetical protein
+KL19	group_1450	84/124	67.7	192/617	31.1	36.6	3.75e-14	1.21e-12	hypothetical protein
+KL19	group_4713	87/124	70.2	210/617	34.0	36.1	1.05e-13	3.25e-12	hypothetical protein
+KL19	group_4784	114/124	91.9	345/617	55.9	36.0	2.27e-16	7.94e-15	IS66 family transposase ISEc78;IS66 family transposase ISCfr14;hypothetical protein;IS66 family transposase ISEc22;IS66 family transposase ISKpn24;IS66 family transposase ISEc23;IS66 family transposase ISKox1;IS66 family transposase ISEcl6;IS66 family transposase ISSgsp1;IS66 family transposase ISEc8
+KL19	ptxD	82/124	66.1	186/617	30.1	36.0	8.90e-14	2.77e-12	Phosphonate dehydrogenase
+KL19	cmpR_2	82/124	66.1	186/617	30.1	36.0	8.90e-14	2.77e-12	hypothetical protein;HTH-type transcriptional activator CmpR
+KL19	group_4712	79/124	63.7	171/617	27.7	36.0	5.58e-14	1.75e-12	hypothetical protein
+KL19	rhlE_2	102/124	82.3	286/617	46.4	35.9	3.89e-14	1.24e-12	hypothetical protein;ATP-dependent RNA helicase RhlE
+KL19	group_6530	102/124	82.3	286/617	46.4	35.9	3.89e-14	1.24e-12	Type I restriction enzyme EcoBI specificity subunit
+KL19	repA_1~~~repA	97/124	78.2	262/617	42.5	35.8	1.18e-13	3.59e-12	Replication protein RepA
+KL19	phnC_2~~~glnQ_6	82/124	66.1	187/617	30.3	35.8	1.17e-13	3.58e-12	Phosphate-import ATP-binding protein PhnC;Glutamine transport ATP-binding protein GlnQ
+KL19	group_4040	82/124	66.1	187/617	30.3	35.8	1.17e-13	3.58e-12	Phosphate-import permease protein PhnE
+KL19	ptxB	82/124	66.1	187/617	30.3	35.8	1.17e-13	3.58e-12	putative phosphite transport system-binding protein PtxB
+KL19	group_3440	81/124	65.3	183/617	29.7	35.7	1.35e-13	4.09e-12	hypothetical protein
+KL19	arsA_2	86/124	69.4	208/617	33.7	35.6	2.17e-13	6.55e-12	Arsenical pump-driving ATPase
+KL19	arsA_3~~~arsA_1	86/124	69.4	209/617	33.9	35.5	2.81e-13	8.42e-12	Arsenical pump-driving ATPase;hypothetical protein
+KL19	group_4142	86/124	69.4	209/617	33.9	35.5	2.81e-13	8.42e-12	ISL3 family transposase ISEc38
+KL19	aqpZ_2	86/124	69.4	210/617	34.0	35.3	3.63e-13	1.08e-11	Aquaporin Z
+KL19	arsD_2~~~arsD_1	86/124	69.4	211/617	34.2	35.2	4.69e-13	1.38e-11	Arsenical resistance operon trans-acting repressor ArsD
+KL19	group_3485	86/124	69.4	211/617	34.2	35.2	4.69e-13	1.38e-11	NADPH-dependent FMN reductase ArsH
+KL19	sigL	86/124	69.4	211/617	34.2	35.2	4.69e-13	1.38e-11	ECF RNA polymerase sigma factor SigL
+KL19	group_3246	77/124	62.1	166/617	26.9	35.2	1.57e-13	4.77e-12	IS5 family transposase ISPa16;IS5 family transposase ISThi1;hypothetical protein
+KL19	mcdA	97/124	78.2	266/617	43.1	35.1	3.08e-13	9.20e-12	Maintenance of carboxysome distribution protein A
+KL19	group_3669	87/124	70.2	217/617	35.2	35.0	6.27e-13	1.82e-11	IS200/IS605 family transposase IS609
+KL19	group_2943	86/124	69.4	212/617	34.4	35.0	6.04e-13	1.76e-11	hypothetical protein
+KL19	arsD_1~~~arsD~~~arsD_2	86/124	69.4	212/617	34.4	35.0	6.04e-13	1.76e-11	Arsenical resistance operon trans-acting repressor ArsD
+KL19	group_3557	86/124	69.4	212/617	34.4	35.0	6.04e-13	1.76e-11	hypothetical protein
+KL19	group_2076	85/124	68.5	208/617	33.7	34.8	7.38e-13	2.13e-11	ISL3 family transposase ISEc38;hypothetical protein
+KL19	arsA_1~~~arsA_3	86/124	69.4	214/617	34.7	34.7	9.97e-13	2.86e-11	arsenite efflux transporter ATPase subunit ArsA;hypothetical protein;Arsenical pump-driving ATPase
+KL19	group_962	79/124	63.7	179/617	29.0	34.7	5.12e-13	1.51e-11	hypothetical protein
+KL19	group_2941	86/124	69.4	215/617	34.8	34.5	1.28e-12	3.63e-11	hypothetical protein;Phosphinothricin N-acetyltransferase;L-methionine sulfoximine/L-methionine sulfone acetyltransferase
+KL19	group_2732	79/124	63.7	180/617	29.2	34.5	6.70e-13	1.94e-11	hypothetical protein
+KL19	group_372	69/124	55.6	131/617	21.2	34.4	7.70e-14	2.41e-12	hypothetical protein
+KL19	arsB_3~~~arsB_2~~~arsB_1~~~arsB_pKW301	81/124	65.3	192/617	31.1	34.2	1.46e-12	4.12e-11	Arsenical pump membrane protein;arsenite efflux transporter membrane subunit ArsB
+KL19	group_6623	79/124	63.7	183/617	29.7	34.1	1.48e-12	4.12e-11	hypothetical protein
+KL19	group_1863	79/124	63.7	183/617	29.7	34.1	1.48e-12	4.12e-11	hypothetical protein
+KL19	group_1854	79/124	63.7	183/617	29.7	34.1	1.48e-12	4.12e-11	hypothetical protein
+KL19	group_1227	79/124	63.7	183/617	29.7	34.1	1.48e-12	4.12e-11	hypothetical protein
+KL19	group_1013	79/124	63.7	183/617	29.7	34.1	1.48e-12	4.12e-11	hypothetical protein
+KL19	group_963	79/124	63.7	183/617	29.7	34.1	1.48e-12	4.12e-11	hypothetical protein
+KL19	group_1622	101/124	81.5	293/617	47.5	34.0	8.11e-13	2.34e-11	hypothetical protein
+KL19	arsC_5~~~arsC_2	86/124	69.4	218/617	35.3	34.0	2.67e-12	7.17e-11	Arsenate reductase
+KL19	group_1950	86/124	69.4	218/617	35.3	34.0	2.67e-12	7.17e-11	hypothetical protein
+KL19	vgrG2b_3~~~vgrG1~~~vgrG2b_1~~~vgrG2b_2	108/124	87.1	328/617	53.2	33.9	1.09e-13	3.38e-12	Type VI secretion system spike protein VgrG2b;hypothetical protein;Actin cross-linking toxin VgrG1
+KL19	group_2846	81/124	65.3	194/617	31.4	33.9	2.44e-12	6.65e-11	hypothetical protein
+KL19	group_4700	79/124	63.7	184/617	29.8	33.9	1.92e-12	5.25e-11	hypothetical protein
+KL19	group_4100	79/124	63.7	184/617	29.8	33.9	1.92e-12	5.25e-11	hypothetical protein
+KL19	group_2815	79/124	63.7	184/617	29.8	33.9	1.92e-12	5.25e-11	hypothetical protein
+KL19	group_2731	79/124	63.7	184/617	29.8	33.9	1.92e-12	5.25e-11	hypothetical protein
+KL19	group_2730	79/124	63.7	184/617	29.8	33.9	1.92e-12	5.25e-11	hypothetical protein
+KL19	group_381	76/124	61.3	169/617	27.4	33.9	1.19e-12	3.39e-11	hypothetical protein
+KL19	merC~~~merC_2~~~merC_1	98/124	79.0	279/617	45.2	33.8	1.73e-12	4.80e-11	Mercuric transport protein MerC;hypothetical protein
+KL19	umuC_1~~~umuC_3~~~umuC_2~~~umuC_5~~~umuC_4	94/124	75.8	259/617	42.0	33.8	2.76e-12	7.38e-11	Protein UmuC
+KL19	group_162	86/124	69.4	220/617	35.7	33.7	4.33e-12	1.15e-10	hypothetical protein
+KL19	group_7065	84/124	67.7	210/617	34.0	33.7	3.97e-12	1.06e-10	hypothetical protein
+KL19	group_3823	85/124	68.5	215/617	34.8	33.7	4.18e-12	1.11e-10	hypothetical protein
+KL19	group_3361	79/124	63.7	185/617	30.0	33.7	2.49e-12	6.73e-11	hypothetical protein
+KL19	group_2565	79/124	63.7	185/617	30.0	33.7	2.49e-12	6.73e-11	hypothetical protein
+KL19	group_2395	79/124	63.7	185/617	30.0	33.7	2.49e-12	6.73e-11	hypothetical protein
+KL19	group_864	84/124	67.7	212/617	34.4	33.4	6.46e-12	1.71e-10	hypothetical protein
+KL19	group_1146	84/124	67.7	212/617	34.4	33.4	6.46e-12	1.71e-10	hypothetical protein
+KL19	group_4761	90/124	72.6	245/617	39.7	32.9	1.37e-11	3.62e-10	hypothetical protein
+KL19	umuD_1~~~umuD_4~~~umuD_2	92/124	74.2	256/617	41.5	32.7	1.56e-11	4.11e-10	Protein UmuD
+KL19	group_6708	84/124	67.7	216/617	35.0	32.7	1.68e-11	4.35e-10	hypothetical protein
+KL19	group_2427	84/124	67.7	216/617	35.0	32.7	1.68e-11	4.35e-10	hypothetical protein
+KL19	dnaC_2	84/124	67.7	216/617	35.0	32.7	1.68e-11	4.35e-10	Replicative helicase loader DnaC
+KL19	group_2428	84/124	67.7	216/617	35.0	32.7	1.68e-11	4.35e-10	hypothetical protein
+KL19	tacT1~~~tacT1_1	86/124	69.4	227/617	36.8	32.6	2.24e-11	5.80e-10	tRNA-acetylating toxin 1
+KL19	group_1017	84/124	67.7	217/617	35.2	32.6	2.12e-11	5.49e-10	hypothetical protein
+KL19	group_4184	62/124	50.0	108/617	17.5	32.5	2.10e-13	6.36e-12	hypothetical protein
+KL19	group_4216	54/124	43.5	71/617	11.5	32.0	3.49e-15	1.18e-13	hypothetical protein
+KL19	group_5340	54/124	43.5	71/617	11.5	32.0	3.49e-15	1.18e-13	hypothetical protein
+KL19	group_4113	83/124	66.9	216/617	35.0	31.9	5.12e-11	1.32e-09	hypothetical protein
+KL19	group_6009	83/124	66.9	217/617	35.2	31.8	6.44e-11	1.65e-09	hypothetical protein
+KL19	ftsI_4~~~ftsI_3	41/124	33.1	8/617	1.3	31.8	4.30e-27	2.29e-25	Peptidoglycan DD-transpeptidase FtsI
+KL19	bla_3~~~bla_2	41/124	33.1	8/617	1.3	31.8	4.30e-27	2.29e-25	Beta-lactamase TEM
+KL19	group_6452	40/124	32.3	3/617	0.5	31.8	1.82e-30	1.23e-28	hypothetical protein
+KL19	luxQ~~~rcsC_4	40/124	32.3	3/617	0.5	31.8	1.82e-30	1.23e-28	Autoinducer 2 sensor kinase/phosphatase LuxQ;Sensor histidine kinase RcsC
+KL19	group_2279	40/124	32.3	3/617	0.5	31.8	1.82e-30	1.23e-28	hypothetical protein
+KL19	group_1458	40/124	32.3	3/617	0.5	31.8	1.82e-30	1.23e-28	hypothetical protein;Protein TraI
+KL19	group_536	40/124	32.3	3/617	0.5	31.8	1.82e-30	1.23e-28	hypothetical protein
+KL19	group_5602	40/124	32.3	3/617	0.5	31.8	1.82e-30	1.23e-28	hypothetical protein
+KL19	group_3851	40/124	32.3	3/617	0.5	31.8	1.82e-30	1.23e-28	hypothetical protein
+KL19	group_2992	40/124	32.3	3/617	0.5	31.8	1.82e-30	1.23e-28	hypothetical protein
+KL19	group_1943	40/124	32.3	3/617	0.5	31.8	1.82e-30	1.23e-28	hypothetical protein
+KL19	group_6538	40/124	32.3	3/617	0.5	31.8	1.82e-30	1.23e-28	hypothetical protein
+KL19	group_4217	55/124	44.4	78/617	12.6	31.7	1.88e-14	6.25e-13	hypothetical protein
+KL19	group_3028	81/124	65.3	208/617	33.7	31.6	7.24e-11	1.85e-09	hypothetical protein
+KL19	group_4586	83/124	66.9	218/617	35.3	31.6	8.08e-11	2.06e-09	hypothetical protein
+KL19	parM_2~~~parM_1	55/124	44.4	79/617	12.8	31.6	2.83e-14	9.23e-13	Plasmid segregation protein ParM
+KL19	group_4220	55/124	44.4	79/617	12.8	31.6	2.83e-14	9.23e-13	hypothetical protein
+KL19	group_4264	54/124	43.5	74/617	12.0	31.6	1.29e-14	4.32e-13	hypothetical protein
+KL19	group_2551	54/124	43.5	74/617	12.0	31.6	1.29e-14	4.32e-13	hypothetical protein
+KL19	group_3643	40/124	32.3	4/617	0.6	31.6	1.76e-29	1.01e-27	hypothetical protein
+KL19	group_3903	40/124	32.3	4/617	0.6	31.6	1.76e-29	1.01e-27	hypothetical protein
+KL19	group_3902	40/124	32.3	4/617	0.6	31.6	1.76e-29	1.01e-27	hypothetical protein
+KL19	group_3900	40/124	32.3	4/617	0.6	31.6	1.76e-29	1.01e-27	hypothetical protein
+KL19	group_3899	40/124	32.3	4/617	0.6	31.6	1.76e-29	1.01e-27	hypothetical protein
+KL19	group_3898	40/124	32.3	4/617	0.6	31.6	1.76e-29	1.01e-27	hypothetical protein
+KL19	group_3893	40/124	32.3	4/617	0.6	31.6	1.76e-29	1.01e-27	hypothetical protein
+KL19	group_3892	40/124	32.3	4/617	0.6	31.6	1.76e-29	1.01e-27	hypothetical protein
+KL19	group_3891	40/124	32.3	4/617	0.6	31.6	1.76e-29	1.01e-27	hypothetical protein
+KL19	group_3890	40/124	32.3	4/617	0.6	31.6	1.76e-29	1.01e-27	hypothetical protein
+KL19	group_3889	40/124	32.3	4/617	0.6	31.6	1.76e-29	1.01e-27	hypothetical protein
+KL19	group_3888	40/124	32.3	4/617	0.6	31.6	1.76e-29	1.01e-27	hypothetical protein
+KL19	group_3880	40/124	32.3	4/617	0.6	31.6	1.76e-29	1.01e-27	hypothetical protein
+KL19	group_3879	40/124	32.3	4/617	0.6	31.6	1.76e-29	1.01e-27	hypothetical protein
+KL19	group_3878	40/124	32.3	4/617	0.6	31.6	1.76e-29	1.01e-27	hypothetical protein
+KL19	group_3869	40/124	32.3	4/617	0.6	31.6	1.76e-29	1.01e-27	hypothetical protein
+KL19	group_3868	40/124	32.3	4/617	0.6	31.6	1.76e-29	1.01e-27	hypothetical protein
+KL19	group_3867	40/124	32.3	4/617	0.6	31.6	1.76e-29	1.01e-27	hypothetical protein
+KL19	group_3854	40/124	32.3	4/617	0.6	31.6	1.76e-29	1.01e-27	hypothetical protein
+KL19	group_3853	40/124	32.3	4/617	0.6	31.6	1.76e-29	1.01e-27	hypothetical protein
+KL19	group_3852	40/124	32.3	4/617	0.6	31.6	1.76e-29	1.01e-27	hypothetical protein
+KL19	group_3808	40/124	32.3	4/617	0.6	31.6	1.76e-29	1.01e-27	hypothetical protein
+KL19	group_3807	40/124	32.3	4/617	0.6	31.6	1.76e-29	1.01e-27	hypothetical protein
+KL19	group_3646	40/124	32.3	4/617	0.6	31.6	1.76e-29	1.01e-27	hypothetical protein
+KL19	group_3623	40/124	32.3	4/617	0.6	31.6	1.76e-29	1.01e-27	hypothetical protein;Phospholipase D
+KL19	umuD_3	40/124	32.3	4/617	0.6	31.6	1.76e-29	1.01e-27	Protein UmuD
+KL19	group_5346	55/124	44.4	80/617	13.0	31.4	4.25e-14	1.34e-12	hypothetical protein
+KL19	xerC_3~~~xerC_4	55/124	44.4	80/617	13.0	31.4	4.25e-14	1.34e-12	Tyrosine recombinase XerC
+KL19	stbB~~~stbB_1	55/124	44.4	80/617	13.0	31.4	4.25e-14	1.34e-12	Protein StbB;hypothetical protein
+KL19	group_4218	55/124	44.4	80/617	13.0	31.4	4.25e-14	1.34e-12	hypothetical protein
+KL19	group_7031	54/124	43.5	75/617	12.2	31.4	1.97e-14	6.47e-13	hypothetical protein
+KL19	group_1739	54/124	43.5	75/617	12.2	31.4	1.97e-14	6.47e-13	hypothetical protein
+KL19	klcA_2~~~klcA_3	54/124	43.5	75/617	12.2	31.4	1.97e-14	6.47e-13	Antirestriction protein KlcA
+KL19	ymoA	54/124	43.5	75/617	12.2	31.4	1.97e-14	6.47e-13	Modulating protein YmoA
+KL19	umuC_2~~~umuC_4	40/124	32.3	5/617	0.8	31.4	1.40e-28	7.68e-27	Protein UmuC
+KL19	group_4226	40/124	32.3	5/617	0.8	31.4	1.40e-28	7.68e-27	hypothetical protein
+KL19	group_5348	40/124	32.3	5/617	0.8	31.4	1.40e-28	7.68e-27	hypothetical protein
+KL19	group_4225	40/124	32.3	5/617	0.8	31.4	1.40e-28	7.68e-27	hypothetical protein
+KL19	group_4224	40/124	32.3	5/617	0.8	31.4	1.40e-28	7.68e-27	hypothetical protein
+KL19	group_4223	40/124	32.3	5/617	0.8	31.4	1.40e-28	7.68e-27	hypothetical protein
+KL19	group_315	84/124	67.7	225/617	36.5	31.3	1.31e-10	3.33e-09	hypothetical protein
+KL19	group_4620	60/124	48.4	106/617	17.2	31.2	1.19e-12	3.39e-11	hypothetical protein
+KL19	group_5915	54/124	43.5	76/617	12.3	31.2	3.00e-14	9.66e-13	hypothetical protein
+KL19	group_2455	54/124	43.5	76/617	12.3	31.2	3.00e-14	9.66e-13	hypothetical protein
+KL19	group_7052	54/124	43.5	76/617	12.3	31.2	3.00e-14	9.66e-13	hypothetical protein
+KL19	group_3976	83/124	66.9	221/617	35.8	31.1	1.59e-10	4.00e-09	hypothetical protein
+KL19	group_5610	59/124	47.6	102/617	16.5	31.0	1.02e-12	2.91e-11	hypothetical protein
+KL19	cdiA2_2~~~cdiA_2~~~cdiA_1~~~cdiA2	101/124	81.5	312/617	50.6	30.9	5.20e-11	1.33e-09	hypothetical protein;tRNA nuclease CdiA-2;16S rRNA endonuclease CdiA
+KL19	group_2295	83/124	66.9	223/617	36.1	30.8	2.47e-10	6.18e-09	hypothetical protein
+KL19	group_4776	102/124	82.3	318/617	51.5	30.7	5.19e-11	1.33e-09	hypothetical protein
+KL19	group_3972	83/124	66.9	224/617	36.3	30.6	3.07e-10	7.65e-09	hypothetical protein
+KL19	tacA1~~~tacA1_1	86/124	69.4	239/617	38.7	30.6	3.21e-10	7.98e-09	Antitoxin TacA1
+KL19	dinI_2~~~dinI_3	82/124	66.1	219/617	35.5	30.6	2.96e-10	7.38e-09	DNA damage-inducible protein I
+KL19	group_4758	87/124	70.2	245/617	39.7	30.5	3.94e-10	9.74e-09	hypothetical protein
+KL19	group_3667	84/124	67.7	230/617	37.3	30.5	3.91e-10	9.69e-09	hypothetical protein
+KL19	group_4168	76/124	61.3	190/617	30.8	30.5	2.32e-10	5.83e-09	hypothetical protein
+KL19	group_4106	83/124	66.9	226/617	36.6	30.3	4.73e-10	1.13e-08	hypothetical protein
+KL19	group_3983	83/124	66.9	226/617	36.6	30.3	4.73e-10	1.13e-08	hypothetical protein
+KL19	group_3982	83/124	66.9	226/617	36.6	30.3	4.73e-10	1.13e-08	hypothetical protein
+KL19	group_3981	83/124	66.9	226/617	36.6	30.3	4.73e-10	1.13e-08	hypothetical protein
+KL19	group_3980	83/124	66.9	226/617	36.6	30.3	4.73e-10	1.13e-08	hypothetical protein
+KL19	group_3979	83/124	66.9	226/617	36.6	30.3	4.73e-10	1.13e-08	hypothetical protein
+KL19	group_3978	83/124	66.9	226/617	36.6	30.3	4.73e-10	1.13e-08	hypothetical protein
+KL19	group_3974	83/124	66.9	226/617	36.6	30.3	4.73e-10	1.13e-08	hypothetical protein
+KL19	group_3973	83/124	66.9	226/617	36.6	30.3	4.73e-10	1.13e-08	hypothetical protein
+KL19	group_3616	83/124	66.9	226/617	36.6	30.3	4.73e-10	1.13e-08	hypothetical protein
+KL19	group_3615	83/124	66.9	226/617	36.6	30.3	4.73e-10	1.13e-08	hypothetical protein
+KL19	group_3614	83/124	66.9	226/617	36.6	30.3	4.73e-10	1.13e-08	hypothetical protein
+KL19	group_4760	87/124	70.2	246/617	39.9	30.3	4.86e-10	1.16e-08	hypothetical protein
+KL19	group_3984	83/124	66.9	226/617	36.6	30.3	4.73e-10	1.13e-08	hypothetical protein
+KL19	ybcO_1~~~ybcO	82/124	66.1	221/617	35.8	30.3	4.57e-10	1.13e-08	Putative nuclease YbcO;hypothetical protein
+KL19	group_4783	74/124	59.7	181/617	29.3	30.3	2.29e-10	5.76e-09	hypothetical protein
+KL19	group_4156	43/124	34.7	27/617	4.4	30.3	2.37e-19	9.56e-18	hypothetical protein
+KL19	cdiA2~~~cdiA2_1	101/124	81.5	317/617	51.4	30.1	1.46e-10	3.70e-09	tRNA nuclease CdiA-2;hypothetical protein
+KL19	group_4599	83/124	66.9	227/617	36.8	30.1	5.87e-10	1.36e-08	hypothetical protein
+KL19	dam_2~~~dam_1	83/124	66.9	227/617	36.8	30.1	5.87e-10	1.36e-08	hypothetical protein;DNA adenine methylase
+KL19	group_4110	83/124	66.9	227/617	36.8	30.1	5.87e-10	1.36e-08	hypothetical protein
+KL19	ybiI_2~~~traR	83/124	66.9	227/617	36.8	30.1	5.87e-10	1.36e-08	putative protein YbiI;Protein TraR
+KL19	gpFI_1	83/124	66.9	227/617	36.8	30.1	5.87e-10	1.36e-08	Putative prophage major tail sheath protein;hypothetical protein
+KL19	group_3843	83/124	66.9	227/617	36.8	30.1	5.87e-10	1.36e-08	hypothetical protein
+KL19	group_3842	83/124	66.9	227/617	36.8	30.1	5.87e-10	1.36e-08	hypothetical protein
+KL19	group_3805	83/124	66.9	227/617	36.8	30.1	5.87e-10	1.36e-08	hypothetical protein
+KL19	group_5111	83/124	66.9	227/617	36.8	30.1	5.87e-10	1.36e-08	hypothetical protein
+KL19	group_4112	83/124	66.9	227/617	36.8	30.1	5.87e-10	1.36e-08	hypothetical protein
+KL19	group_4111	83/124	66.9	227/617	36.8	30.1	5.87e-10	1.36e-08	hypothetical protein
+KL19	group_3977	83/124	66.9	227/617	36.8	30.1	5.87e-10	1.36e-08	hypothetical protein
+KL24	wbdB	256/264	97.0	0/477	0.0	97.0	6.18e-192	5.96e-188	O-antigen chain mannosyltransferase B
+KL24	wcaJ~~~wcaJ_1~~~wcaJ_2	251/264	95.1	0/477	0.0	95.1	1.11e-183	5.34e-180	UDP-glucose:undecaprenyl-phosphate glucose-1-phosphate transferase
+KL24	group_1296	245/264	92.8	0/477	0.0	92.8	8.19e-175	2.63e-171	hypothetical protein
+KL24	group_2422	242/264	91.7	0/477	0.0	91.7	1.09e-170	2.11e-167	hypothetical protein
+KL24	group_2032	242/264	91.7	0/477	0.0	91.7	1.09e-170	2.11e-167	hypothetical protein
+KL24	tuaB	235/264	89.0	0/477	0.0	89.0	1.13e-161	1.82e-158	Teichuronic acid biosynthesis protein TuaB;hypothetical protein
+KL24	group_6512	226/264	85.6	0/477	0.0	85.6	4.55e-151	6.27e-148	hypothetical protein
+KL24	group_1821	221/264	83.7	0/477	0.0	83.7	1.47e-145	1.77e-142	hypothetical protein
+KL24	group_7043	177/264	67.0	27/477	5.7	61.4	2.96e-73	1.90e-70	Lon-like protease BrxL
+KL24	group_6907	177/264	67.0	27/477	5.7	61.4	2.96e-73	1.90e-70	hypothetical protein
+KL24	group_6272	177/264	67.0	27/477	5.7	61.4	2.96e-73	1.90e-70	hypothetical protein
+KL24	group_781	193/264	73.1	58/477	12.2	60.9	2.62e-64	1.20e-61	hypothetical protein
+KL24	group_4739	192/264	72.7	65/477	13.6	59.1	8.81e-60	2.66e-57	hypothetical protein
+KL24	group_4754	190/264	72.0	65/477	13.6	58.3	2.15e-58	5.92e-56	hypothetical protein
+KL24	group_4191	142/264	53.8	0/477	0.0	53.8	1.08e-78	1.04e-75	hypothetical protein
+KL24	group_4190	142/264	53.8	0/477	0.0	53.8	1.08e-78	1.04e-75	hypothetical protein
+KL24	group_6336	166/264	62.9	46/477	9.6	53.2	5.03e-53	1.01e-50	hypothetical protein
+KL24	group_734	166/264	62.9	46/477	9.6	53.2	5.03e-53	1.01e-50	hypothetical protein
+KL24	group_733	166/264	62.9	46/477	9.6	53.2	5.03e-53	1.01e-50	hypothetical protein
+KL24	group_140	166/264	62.9	46/477	9.6	53.2	5.03e-53	1.01e-50	hypothetical protein
+KL24	group_46	166/264	62.9	46/477	9.6	53.2	5.03e-53	1.01e-50	IS3 family transposase IS1222
+KL24	group_3018	179/264	67.8	72/477	15.1	52.7	7.97e-48	1.37e-45	hypothetical protein
+KL24	group_2364	179/264	67.8	72/477	15.1	52.7	7.97e-48	1.37e-45	hypothetical protein
+KL24	group_4732	145/264	54.9	11/477	2.3	52.6	1.78e-65	1.01e-62	hypothetical protein
+KL24	brxB	179/264	67.8	74/477	15.5	52.3	6.44e-47	1.04e-44	BREX protein BrxB
+KL24	brxA	179/264	67.8	74/477	15.5	52.3	6.44e-47	1.04e-44	BREX protein BrxA
+KL24	group_678	178/264	67.4	74/477	15.5	51.9	2.60e-46	3.91e-44	putative ATP-binding protein BrxC
+KL24	flu_2~~~flu_3	178/264	67.4	74/477	15.5	51.9	2.60e-46	3.91e-44	Antigen 43
+KL24	group_2853	178/264	67.4	74/477	15.5	51.9	2.60e-46	3.91e-44	hypothetical protein
+KL24	klcA_2	178/264	67.4	74/477	15.5	51.9	2.60e-46	3.91e-44	Antirestriction protein KlcA
+KL24	group_3620	177/264	67.0	73/477	15.3	51.7	3.70e-46	5.33e-44	hypothetical protein
+KL24	group_2825	176/264	66.7	72/477	15.1	51.6	5.23e-46	7.42e-44	hypothetical protein
+KL24	pglX~~~pglX_2~~~pglX_1	177/264	67.0	74/477	15.5	51.5	1.03e-45	1.43e-43	Adenine-specific methyltransferase BrxX;hypothetical protein
+KL24	pglZ	177/264	67.0	74/477	15.5	51.5	1.03e-45	1.43e-43	hypothetical protein;Alkaline phosphatase-like protein BrxZ
+KL24	group_205	176/264	66.7	73/477	15.3	51.4	1.47e-45	1.97e-43	hypothetical protein
+KL24	group_449	176/264	66.7	73/477	15.3	51.4	1.47e-45	1.97e-43	hypothetical protein
+KL24	era_2~~~era_3	178/264	67.4	77/477	16.1	51.3	5.44e-45	7.00e-43	hypothetical protein;GTPase Era
+KL24	group_5738	176/264	66.7	74/477	15.5	51.2	4.08e-45	5.31e-43	hypothetical protein
+KL24	group_274	176/264	66.7	74/477	15.5	51.2	4.08e-45	5.31e-43	hypothetical protein
+KL24	hha_2	174/264	65.9	72/477	15.1	50.8	8.05e-45	1.02e-42	Hemolysin expression-modulating protein Hha
+KL24	group_1604	134/264	50.8	0/477	0.0	50.8	2.89e-73	1.90e-70	hypothetical protein
+KL24	group_56	134/264	50.8	0/477	0.0	50.8	2.89e-73	1.90e-70	hypothetical protein
+KL24	group_1506	146/264	55.3	22/477	4.6	50.7	2.48e-56	6.30e-54	hypothetical protein
+KL24	group_6581	174/264	65.9	73/477	15.3	50.6	2.23e-44	2.80e-42	hypothetical protein
+KL24	group_1616	140/264	53.0	12/477	2.5	50.5	3.22e-61	1.03e-58	hypothetical protein
+KL24	group_4777	139/264	52.7	11/477	2.3	50.3	1.41e-61	4.68e-59	hypothetical protein
+KL24	group_929	172/264	65.2	73/477	15.3	49.8	3.26e-43	3.97e-41	hypothetical protein
+KL24	group_2671	132/264	50.0	1/477	0.2	49.8	6.47e-70	3.90e-67	hypothetical protein
+KL24	group_2120	135/264	51.1	7/477	1.5	49.7	2.32e-63	1.02e-60	hypothetical protein
+KL24	group_4706	141/264	53.4	22/477	4.6	48.8	2.99e-53	6.86e-51	hypothetical protein
+KL24	group_1637	133/264	50.4	8/477	1.7	48.7	6.13e-61	1.91e-58	hypothetical protein
+KL24	group_4582	151/264	57.2	42/477	8.8	48.4	2.85e-46	4.17e-44	hypothetical protein
+KL24	group_4194	131/264	49.6	8/477	1.7	47.9	1.12e-59	3.28e-57	hypothetical protein
+KL24	group_4193	129/264	48.9	8/477	1.7	47.2	2.01e-58	5.70e-56	hypothetical protein
+KL24	group_2642	139/264	52.7	27/477	5.7	47.0	1.77e-48	3.29e-46	hypothetical protein
+KL24	group_87	139/264	52.7	28/477	5.9	46.8	8.30e-48	1.40e-45	hypothetical protein
+KL24	group_2955	127/264	48.1	8/477	1.7	46.4	3.50e-57	9.14e-55	hypothetical protein
+KL24	group_3753	122/264	46.2	0/477	0.0	46.2	1.97e-65	1.06e-62	hypothetical protein
+KL24	group_7002	121/264	45.8	0/477	0.0	45.8	8.56e-65	4.13e-62	hypothetical protein
+KL24	group_1412	121/264	45.8	0/477	0.0	45.8	8.56e-65	4.13e-62	hypothetical protein
+KL24	group_4192	124/264	47.0	6/477	1.3	45.7	1.32e-57	3.55e-55	hypothetical protein
+KL24	group_3414	131/264	49.6	20/477	4.2	45.4	8.32e-49	1.57e-46	hypothetical protein
+KL24	group_3906	125/264	47.3	10/477	2.1	45.3	7.17e-54	1.69e-51	hypothetical protein
+KL24	group_5682	155/264	58.7	66/477	13.8	44.9	7.25e-37	7.94e-35	hypothetical protein
+KL24	group_6418	118/264	44.7	0/477	0.0	44.7	6.75e-63	2.71e-60	hypothetical protein
+KL24	group_2343	118/264	44.7	0/477	0.0	44.7	6.75e-63	2.71e-60	hypothetical protein
+KL24	group_5540	117/264	44.3	0/477	0.0	44.3	2.87e-62	9.87e-60	hypothetical protein
+KL24	group_4201	117/264	44.3	0/477	0.0	44.3	2.87e-62	9.87e-60	hypothetical protein
+KL24	group_1626	117/264	44.3	0/477	0.0	44.3	2.87e-62	9.87e-60	hypothetical protein
+KL24	group_99	117/264	44.3	0/477	0.0	44.3	2.87e-62	9.87e-60	hypothetical protein
+KL24	group_172	121/264	45.8	11/477	2.3	43.5	1.66e-50	3.26e-48	hypothetical protein
+KL24	group_1955	140/264	53.0	47/477	9.9	43.2	1.35e-37	1.50e-35	hypothetical protein
+KL24	group_7081	119/264	45.1	12/477	2.5	42.6	2.08e-48	3.78e-46	hypothetical protein
+KL24	group_4744	149/264	56.4	68/477	14.3	42.2	5.44e-33	5.76e-31	hypothetical protein
+KL24	group_4741	149/264	56.4	68/477	14.3	42.2	5.44e-33	5.76e-31	hypothetical protein
+KL24	group_4624	144/264	54.5	63/477	13.2	41.3	1.58e-32	1.63e-30	hypothetical protein
+KL24	rusA~~~rusA_2	144/264	54.5	63/477	13.2	41.3	1.58e-32	1.63e-30	Crossover junction endodeoxyribonuclease RusA
+KL24	dam_3~~~dam_2~~~dam_1	143/264	54.2	63/477	13.2	41.0	4.88e-32	4.91e-30	hypothetical protein;DNA adenine methylase
+KL24	group_2775	141/264	53.4	60/477	12.6	40.8	2.78e-32	2.82e-30	hypothetical protein
+KL24	group_1934	107/264	40.5	0/477	0.0	40.5	4.12e-56	1.02e-53	hypothetical protein
+KL24	group_4496	156/264	59.1	90/477	18.9	40.2	2.03e-28	1.92e-26	hypothetical protein
+KL24	group_2046	140/264	53.0	61/477	12.8	40.2	2.17e-31	2.14e-29	hypothetical protein
+KL24	group_4072	110/264	41.7	7/477	1.5	40.2	4.36e-48	7.79e-46	hypothetical protein
+KL24	group_4188	151/264	57.2	83/477	17.4	39.8	1.89e-28	1.81e-26	hypothetical protein
+KL24	group_4189	151/264	57.2	83/477	17.4	39.8	1.89e-28	1.81e-26	hypothetical protein
+KL24	group_3309	120/264	45.5	27/477	5.7	39.8	6.37e-38	7.14e-36	hypothetical protein
+KL24	group_6683	105/264	39.8	0/477	0.0	39.8	6.63e-55	1.60e-52	hypothetical protein
+KL24	evgA	210/264	79.5	195/477	40.9	38.7	3.29e-25	2.96e-23	hypothetical protein;DNA-binding transcriptional activator EvgA
+KL24	group_1654	209/264	79.2	193/477	40.5	38.7	3.46e-25	3.06e-23	hypothetical protein
+KL24	group_176	209/264	79.2	193/477	40.5	38.7	3.46e-25	3.06e-23	hypothetical protein
+KL24	group_245	102/264	38.6	0/477	0.0	38.6	4.13e-53	9.25e-51	hypothetical protein
+KL24	hdeB_1	209/264	79.2	194/477	40.7	38.5	6.04e-25	5.29e-23	Acid stress chaperone HdeB
+KL24	group_2548	111/264	42.0	17/477	3.6	38.5	8.03e-40	9.22e-38	hypothetical protein
+KL24	group_6998	204/264	77.3	187/477	39.2	38.1	3.67e-24	3.19e-22	hypothetical protein
+KL24	group_3736	103/264	39.0	5/477	1.0	38.0	2.75e-46	4.09e-44	hypothetical protein
+KL24	group_4583	127/264	48.1	49/477	10.3	37.8	3.44e-30	3.35e-28	hypothetical protein
+KL24	group_1639	203/264	76.9	191/477	40.0	36.9	9.55e-23	8.01e-21	hypothetical protein
+KL24	group_1423	180/264	68.2	149/477	31.2	36.9	1.84e-22	1.52e-20	hypothetical protein
+KL24	intA_3~~~intS	180/264	68.2	149/477	31.2	36.9	1.84e-22	1.52e-20	hypothetical protein;Prophage integrase IntA;Prophage integrase IntS
+KL24	group_3396	98/264	37.1	1/477	0.2	36.9	7.03e-49	1.36e-46	hypothetical protein
+KL24	group_4067	112/264	42.4	29/477	6.1	36.3	1.15e-32	1.21e-30	hypothetical protein
+KL24	group_3030	96/264	36.4	1/477	0.2	36.2	1.02e-47	1.69e-45	hypothetical protein
+KL24	cbeA_2~~~cbeA	179/264	67.8	152/477	31.9	35.9	2.59e-21	2.06e-19	Cytoskeleton bundling-enhancing antitoxin CbeA
+KL24	group_7030	112/264	42.4	31/477	6.5	35.9	1.41e-31	1.41e-29	hypothetical protein
+KL24	group_3403	126/264	47.7	57/477	11.9	35.8	1.78e-26	1.65e-24	hypothetical protein
+KL24	group_4312	179/264	67.8	153/477	32.1	35.7	4.46e-21	3.53e-19	hypothetical protein
+KL24	cbtA_2~~~cbtA	178/264	67.4	152/477	31.9	35.6	6.72e-21	5.27e-19	Cytoskeleton-binding toxin CbtA
+KL24	group_4760	179/264	67.8	154/477	32.3	35.5	7.67e-21	5.96e-19	hypothetical protein
+KL24	group_3323	127/264	48.1	60/477	12.6	35.5	8.63e-26	7.85e-24	hypothetical protein
+KL24	ylcG	96/264	36.4	5/477	1.0	35.3	2.51e-42	3.02e-40	hypothetical protein;putative protein YlcG
+KL24	group_4758	178/264	67.4	154/477	32.3	35.1	1.97e-20	1.51e-18	hypothetical protein
+KL24	group_4761	178/264	67.4	157/477	32.9	34.5	9.59e-20	7.28e-18	hypothetical protein
+KL24	group_2159	111/264	42.0	38/477	8.0	34.1	1.24e-27	1.16e-25	hypothetical protein
+KL24	group_4748	124/264	47.0	63/477	13.2	33.8	1.98e-23	1.71e-21	hypothetical protein
+KL24	umuD_1~~~umuD_4~~~umuD_2	181/264	68.6	167/477	35.0	33.6	1.02e-18	7.60e-17	Protein UmuD
+KL24	group_2716	90/264	34.1	3/477	0.6	33.5	2.13e-41	2.54e-39	hypothetical protein
+KL24	group_4321	89/264	33.7	1/477	0.2	33.5	1.02e-43	1.26e-41	hypothetical protein
+KL24	group_3419	170/264	64.4	148/477	31.0	33.4	1.22e-18	9.02e-17	hypothetical protein
+KL24	group_4071	112/264	42.4	43/477	9.0	33.4	7.13e-26	6.55e-24	hypothetical protein
+KL24	group_3785	121/264	45.8	60/477	12.6	33.3	3.24e-23	2.74e-21	hypothetical protein
+KL24	lexA_2	121/264	45.8	60/477	12.6	33.3	3.24e-23	2.74e-21	LexA repressor;putative HTH-type transcriptional regulator
+KL24	group_4721	89/264	33.7	4/477	0.8	32.9	1.30e-39	1.48e-37	hypothetical protein
+KL24	group_4298	88/264	33.3	3/477	0.6	32.7	2.73e-40	3.18e-38	Lysozyme RrrD
+KL24	umuC_1~~~umuC_3~~~umuC_2~~~umuC_5~~~umuC_4	181/264	68.6	172/477	36.1	32.5	1.17e-17	8.64e-16	Protein UmuC
+KL24	group_2344	120/264	45.5	62/477	13.0	32.5	4.10e-22	3.32e-20	hypothetical protein
+KL24	group_530	120/264	45.5	62/477	13.0	32.5	4.10e-22	3.32e-20	hypothetical protein
+KL24	group_3667	166/264	62.9	148/477	31.0	31.9	3.77e-17	2.76e-15	hypothetical protein
+KL24	group_2332	117/264	44.3	59/477	12.4	31.9	6.56e-22	5.27e-20	hypothetical protein
+KL24	group_3422	84/264	31.8	1/477	0.2	31.6	6.44e-41	7.57e-39	hypothetical protein
+KL24	hin_1~~~hin~~~hin_2~~~hin_3	122/264	46.2	72/477	15.1	31.1	1.00e-19	7.55e-18	hypothetical protein;DNA-invertase hin
+KL24	group_2434	110/264	41.7	54/477	11.3	30.3	8.41e-21	6.49e-19	hypothetical protein
+KL24	cdiA_1	82/264	31.1	5/477	1.0	30.0	1.02e-34	1.11e-32	16S rRNA endonuclease CdiA
