@@ -103,9 +103,10 @@ if not os.path.exists(os.path.join(TT_DATE_DIR, "timetree.nexus")):
     subprocess.run(cmd, check=True)
 
 # 3. Run TreeTime mugration on Region (5 continents) and Country (55 countries)
+DATED_NEX = os.path.join(TT_DATE_DIR, "timetree.nexus")
 DATED_NWK = os.path.join(TT_DATE_DIR, "timetree.nwk")
-if not os.path.exists(DATED_NWK):
-    t_nex = Phylo.read(os.path.join(TT_DATE_DIR, "timetree.nexus"), "nexus")
+if not os.path.exists(DATED_NWK) or os.path.getsize(DATED_NWK) < 100:
+    t_nex = Phylo.read(DATED_NEX, "nexus")
     write_clean_newick_iterative(t_nex, DATED_NWK)
 
 for attr in ("region", "country"):
