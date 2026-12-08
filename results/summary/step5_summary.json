@@ -1,0 +1,73 @@
+{
+  "query_utc": "2026-12-08T10:50:55Z",
+  "pw_kl19_ol2a2_raw": 1285,
+  "pw_kl19_ol2a2_dedup": 865,
+  "ref_kl19_chr": "NZ_CP064768.1",
+  "ref_kl19_len_bp": 5382058,
+  "tract_start_bp": 1659001,
+  "tract_end_bp": 1866000,
+  "tract_len_bp": 207000,
+  "n_genomes_analyzed": 9,
+  "tree_info": {
+    "n_taxa": 10,
+    "aln_sites": 154073,
+    "poly_sites": 1788,
+    "tree_file": "results/summary/step5_recomb_tract_ml.nwk"
+  },
+  "top_st_ranking": [
+    {
+      "group": "ST15_KL19-Clade1",
+      "role": "st15_kl19_ctrl",
+      "n_analyzed": 4,
+      "best_sample": "SAMEA3538439",
+      "best_kleb_ST": "ST15",
+      "best_tract_cov_pct": 76.19,
+      "best_tract_snps": 5,
+      "best_tract_snps_per_kb": 0.0317,
+      "best_tract_pct_id": 99.9931,
+      "best_tract_up_snps_per_kb": 0.0388,
+      "best_tract_dn_snps_per_kb": 0.0183,
+      "best_out_left_snps_per_kb": 0.04,
+      "best_out_right_snps_per_kb": 0.0,
+      "best_bg_pct_id": 99.9866,
+      "best_bg_snps_per_kb": 0.0428,
+      "is_external_non_cg15": false
+    },
+    {
+      "group": "ST15_KL19-Clade2",
+      "role": "st15_kl19_ctrl",
+      "n_analyzed": 4,
+      "best_sample": "SAMEA2273724",
+      "best_kleb_ST": "ST15",
+      "best_tract_cov_pct": 75.88,
+      "best_tract_snps": 5,
+      "best_tract_snps_per_kb": 0.0318,
+      "best_tract_pct_id": 99.99,
+      "best_tract_up_snps_per_kb": 0.0483,
+      "best_tract_dn_snps_per_kb": 0.0,
+      "best_out_left_snps_per_kb": 0.02,
+      "best_out_right_snps_per_kb": 0.0,
+      "best_bg_pct_id": 99.9756,
+      "best_bg_snps_per_kb": 0.1212,
+      "is_external_non_cg15": false
+    },
+    {
+      "group": "ST15_KL24",
+      "role": "st15_kl24_outgroup",
+      "n_analyzed": 1,
+      "best_sample": "SAMN22024781",
+      "best_kleb_ST": "ST15",
+      "best_tract_cov_pct": 82.8,
+      "best_tract_snps": 2208,
+      "best_tract_snps_per_kb": 12.8824,
+      "best_tract_pct_id": 98.6596,
+      "best_tract_up_snps_per_kb": 15.1224,
+      "best_tract_dn_snps_per_kb": 10.6074,
+      "best_out_left_snps_per_kb": 0.06,
+      "best_out_right_snps_per_kb": 1.4568,
+      "best_bg_pct_id": 99.9708,
+      "best_bg_snps_per_kb": 0.1764,
+      "is_external_non_cg15": false
+    }
+  ]
+}
