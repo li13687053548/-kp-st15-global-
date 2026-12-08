@@ -1,0 +1,255 @@
+{
+  "n_tips_input": 859,
+  "pruned_outliers": [
+    "Reference",
+    "SAMN05213496",
+    "SAMN10241275",
+    "SAMN10241276"
+  ],
+  "clock_rate_subs_per_site_per_year": 4.802e-07,
+  "clock_rate_snps_per_genome_per_year": 2.57,
+  "root_to_tip_r2": 0.09,
+  "global_ST15_mrca": {
+    "node": "NODE_0000000",
+    "date_ci": null
+  },
+  "clade_tMRCAs": {
+    "ST15-KL112": {
+      "n_target": 281,
+      "clade_hits": 281,
+      "clade_size": 286,
+      "F1": 0.9912,
+      "mrca_node": null,
+      "tMRCA_year": null,
+      "ci_low": null,
+      "ci_high": null
+    },
+    "ST15-KL19_all": {
+      "n_target": 124,
+      "clade_hits": 124,
+      "clade_size": 150,
+      "F1": 0.9051,
+      "mrca_node": null,
+      "tMRCA_year": null,
+      "ci_low": null,
+      "ci_high": null
+    },
+    "ST15-KL19_Clade1": {
+      "n_target": 103,
+      "clade_hits": 103,
+      "clade_size": 106,
+      "F1": 0.9856,
+      "mrca_node": null,
+      "tMRCA_year": null,
+      "ci_low": null,
+      "ci_high": null
+    },
+    "ST15-KL19_Clade2": {
+      "n_target": 21,
+      "clade_hits": 21,
+      "clade_size": 23,
+      "F1": 0.9545,
+      "mrca_node": null,
+      "tMRCA_year": null,
+      "ci_low": null,
+      "ci_high": null
+    },
+    "ST15-KL10": {
+      "n_target": 67,
+      "clade_hits": 67,
+      "clade_size": 67,
+      "F1": 1.0,
+      "mrca_node": null,
+      "tMRCA_year": null,
+      "ci_low": null,
+      "ci_high": null
+    },
+    "ST15-KL28": {
+      "n_target": 24,
+      "clade_hits": 23,
+      "clade_size": 23,
+      "F1": 0.9787,
+      "mrca_node": null,
+      "tMRCA_year": null,
+      "ci_low": null,
+      "ci_high": null
+    },
+    "ST15-KL48": {
+      "n_target": 21,
+      "clade_hits": 21,
+      "clade_size": 21,
+      "F1": 1.0,
+      "mrca_node": null,
+      "tMRCA_year": null,
+      "ci_low": null,
+      "ci_high": null
+    }
+  },
+  "ancestral_region_by_clade": {
+    "ST15-KL112": "Europe",
+    "ST15-KL19_all": "Asia",
+    "ST15-KL19_Clade1": "Asia",
+    "ST15-KL19_Clade2": "Asia",
+    "ST15-KL10": "Asia",
+    "ST15-KL28": "Asia",
+    "ST15-KL48": "Asia"
+  },
+  "ancestral_country_by_clade": {
+    "ST15-KL112": "GB",
+    "ST15-KL19_all": "GB",
+    "ST15-KL19_Clade1": "JP",
+    "ST15-KL19_Clade2": "GB",
+    "ST15-KL10": "VN",
+    "ST15-KL28": "TH",
+    "ST15-KL48": "PH"
+  },
+  "top_15_region_transitions": [
+    [
+      "Asia",
+      "Europe",
+      45
+    ],
+    [
+      "Asia",
+      "Americas",
+      38
+    ],
+    [
+      "Europe",
+      "Asia",
+      18
+    ],
+    [
+      "Asia",
+      "Oceania",
+      14
+    ],
+    [
+      "Europe",
+      "Americas",
+      8
+    ],
+    [
+      "Europe",
+      "Oceania",
+      8
+    ],
+    [
+      "Americas",
+      "Europe",
+      7
+    ],
+    [
+      "Americas",
+      "Asia",
+      5
+    ],
+    [
+      "Europe",
+      "Africa",
+      3
+    ],
+    [
+      "Asia",
+      "Africa",
+      3
+    ],
+    [
+      "Oceania",
+      "Americas",
+      3
+    ],
+    [
+      "Americas",
+      "Oceania",
+      2
+    ],
+    [
+      "Oceania",
+      "Asia",
+      1
+    ],
+    [
+      "Americas",
+      "Africa",
+      1
+    ]
+  ],
+  "top_15_country_transitions": [
+    [
+      "AU",
+      "US",
+      7
+    ],
+    [
+      "GB",
+      "US",
+      6
+    ],
+    [
+      "GB",
+      "JP",
+      5
+    ],
+    [
+      "JP",
+      "US",
+      4
+    ],
+    [
+      "SG",
+      "AU",
+      4
+    ],
+    [
+      "US",
+      "CA",
+      4
+    ],
+    [
+      "JP",
+      "GB",
+      3
+    ],
+    [
+      "JP",
+      "NO",
+      3
+    ],
+    [
+      "JP",
+      "PT",
+      3
+    ],
+    [
+      "GB",
+      "NO",
+      3
+    ],
+    [
+      "CN",
+      "JP",
+      3
+    ],
+    [
+      "GB",
+      "ES",
+      3
+    ],
+    [
+      "TH",
+      "AU",
+      3
+    ],
+    [
+      "AU",
+      "TH",
+      3
+    ],
+    [
+      "AU",
+      "SG",
+      3
+    ]
+  ]
+}

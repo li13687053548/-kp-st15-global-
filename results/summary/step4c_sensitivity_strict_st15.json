@@ -1,0 +1,51 @@
+{
+  "total_862": 862,
+  "strict_ST15_exact": 857,
+  "non_exact_ST15_count": 5,
+  "non_exact_ST15_list": [
+    {
+      "strain": "SAMEA2273641",
+      "ST": "ST15-1LV",
+      "K_locus": "KL112",
+      "O_locus": "OL2α.1"
+    },
+    {
+      "strain": "SAMEA2273675",
+      "ST": "ST15-2LV",
+      "K_locus": "KL24",
+      "O_locus": "OL2α.1"
+    },
+    {
+      "strain": "SAMEA2273812",
+      "ST": "ST15-1LV",
+      "K_locus": "KL24",
+      "O_locus": "OL2α.1"
+    },
+    {
+      "strain": "SAMEA2609402",
+      "ST": "ST15-1LV",
+      "K_locus": "KL112",
+      "O_locus": "OL2α.1"
+    },
+    {
+      "strain": "SAMN05213496",
+      "ST": "ST3622",
+      "K_locus": "KL112",
+      "O_locus": "OL2α.1"
+    }
+  ],
+  "strict_ST15_KL_counts": {
+    "KL112": 283,
+    "KL24": 262,
+    "KL19": 124,
+    "KL10": 67,
+    "KL28": 24,
+    "KL48": 21,
+    "KL39": 11,
+    "KL62": 9,
+    "KL110": 9,
+    "KL146": 8
+  },
+  "strict_ST15_KL19_OL2a2_pct": 100.0,
+  "strict_ST15_KL10_convergent_pct": 64.18
+}

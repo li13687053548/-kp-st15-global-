@@ -1,0 +1,392 @@
+{
+  "donor_blast_hits_total": 70,
+  "donor_top_hits": [
+    {
+      "query": "KL19_recomb_upstream_10kb_ref1740kb",
+      "acc": "CP188227",
+      "pct_id": 100.0,
+      "cov": 100.0,
+      "title": "Klebsiella pneumoniae strain HCH-K129 chromosome, complete genome"
+    },
+    {
+      "query": "KL19_recomb_upstream_10kb_ref1740kb",
+      "acc": "CP100106",
+      "pct_id": 100.0,
+      "cov": 100.0,
+      "title": "Klebsiella pneumoniae strain HSKP107 chromosome, complete genome"
+    },
+    {
+      "query": "KL19_recomb_upstream_10kb_ref1740kb",
+      "acc": "CP100072",
+      "pct_id": 100.0,
+      "cov": 100.0,
+      "title": "Klebsiella pneumoniae strain RJKP41 chromosome, complete genome"
+    },
+    {
+      "query": "KL19_recomb_upstream_10kb_ref1740kb",
+      "acc": "CP193989",
+      "pct_id": 100.0,
+      "cov": 100.0,
+      "title": "Klebsiella pneumoniae strain KP18 chromosome, complete genome"
+    },
+    {
+      "query": "KL19_recomb_upstream_10kb_ref1740kb",
+      "acc": "CP083443",
+      "pct_id": 100.0,
+      "cov": 100.0,
+      "title": "Klebsiella pneumoniae strain KP1711R chromosome, complete genome"
+    },
+    {
+      "query": "KL19_recomb_upstream_10kb_ref1740kb",
+      "acc": "CP182834",
+      "pct_id": 100.0,
+      "cov": 100.0,
+      "title": "Klebsiella pneumoniae strain KC187 chromosome, complete genome"
+    },
+    {
+      "query": "KL19_recomb_upstream_10kb_ref1740kb",
+      "acc": "CP141220",
+      "pct_id": 100.0,
+      "cov": 100.0,
+      "title": "Klebsiella pneumoniae strain SW\\\\KP1711R chromosome, complete genome"
+    },
+    {
+      "query": "KL19_recomb_upstream_10kb_ref1740kb",
+      "acc": "CP055210",
+      "pct_id": 100.0,
+      "cov": 100.0,
+      "title": "Klebsiella pneumoniae strain STEFF_2 chromosome, complete genome"
+    },
+    {
+      "query": "KL19_recomb_upstream_10kb_ref1740kb",
+      "acc": "CP100087",
+      "pct_id": 100.0,
+      "cov": 100.0,
+      "title": "Klebsiella pneumoniae strain HSKP8 chromosome, complete genome"
+    },
+    {
+      "query": "KL19_recomb_upstream_10kb_ref1740kb",
+      "acc": "CP091330",
+      "pct_id": 100.0,
+      "cov": 100.0,
+      "title": "Klebsiella pneumoniae strain CRK3022 chromosome, complete genome"
+    },
+    {
+      "query": "KL19_recomb_upstream_10kb_ref1740kb",
+      "acc": "CP157294",
+      "pct_id": 100.0,
+      "cov": 100.0,
+      "title": "Klebsiella pneumoniae strain CRKP11-RS chromosome, complete genome"
+    },
+    {
+      "query": "KL19_recomb_upstream_10kb_ref1740kb",
+      "acc": "CP146887",
+      "pct_id": 100.0,
+      "cov": 100.0,
+      "title": "Klebsiella pneumoniae strain KP1TCM chromosome, complete genome"
+    }
+  ],
+  "virulence_plasmid_vs_pSGH10": [
+    {
+      "sample": "SAMN08399993",
+      "K_locus": "KL10",
+      "Aerobactin": "iuc 1",
+      "Salmochelin": "-",
+      "RmpADC": "-",
+      "rmpA2": "rmpA2_4*-34%",
+      "pSGH10_covered_bp": 120029,
+      "pSGH10_cov_pct": 51.83
+    },
+    {
+      "sample": "SAMN08399996",
+      "K_locus": "KL10",
+      "Aerobactin": "iuc 1",
+      "Salmochelin": "-",
+      "RmpADC": "-",
+      "rmpA2": "rmpA2_4*-34%",
+      "pSGH10_covered_bp": 120492,
+      "pSGH10_cov_pct": 52.03
+    },
+    {
+      "sample": "SAMN08399997",
+      "K_locus": "KL10",
+      "Aerobactin": "iuc 1",
+      "Salmochelin": "-",
+      "RmpADC": "-",
+      "rmpA2": "rmpA2_4*-34%",
+      "pSGH10_covered_bp": 119314,
+      "pSGH10_cov_pct": 51.52
+    },
+    {
+      "sample": "SAMN08399998",
+      "K_locus": "KL10",
+      "Aerobactin": "iuc 1",
+      "Salmochelin": "-",
+      "RmpADC": "-",
+      "rmpA2": "rmpA2_4*-34%",
+      "pSGH10_covered_bp": 119574,
+      "pSGH10_cov_pct": 51.63
+    },
+    {
+      "sample": "SAMN08400000",
+      "K_locus": "KL10",
+      "Aerobactin": "iuc 1",
+      "Salmochelin": "-",
+      "RmpADC": "-",
+      "rmpA2": "-",
+      "pSGH10_covered_bp": 118512,
+      "pSGH10_cov_pct": 51.17
+    },
+    {
+      "sample": "SAMN08400001",
+      "K_locus": "KL10",
+      "Aerobactin": "iuc 1",
+      "Salmochelin": "-",
+      "RmpADC": "-",
+      "rmpA2": "rmpA2_4*-34%",
+      "pSGH10_covered_bp": 127224,
+      "pSGH10_cov_pct": 54.94
+    },
+    {
+      "sample": "SAMN08400002",
+      "K_locus": "KL10",
+      "Aerobactin": "iuc 1",
+      "Salmochelin": "-",
+      "RmpADC": "-",
+      "rmpA2": "-",
+      "pSGH10_covered_bp": 126968,
+      "pSGH10_cov_pct": 54.83
+    },
+    {
+      "sample": "SAMN08400004",
+      "K_locus": "KL10",
+      "Aerobactin": "iuc 1",
+      "Salmochelin": "-",
+      "RmpADC": "-",
+      "rmpA2": "rmpA2_4*-34%",
+      "pSGH10_covered_bp": 126491,
+      "pSGH10_cov_pct": 54.62
+    },
+    {
+      "sample": "SAMN08400006",
+      "K_locus": "KL10",
+      "Aerobactin": "iuc 1",
+      "Salmochelin": "-",
+      "RmpADC": "-",
+      "rmpA2": "rmpA2_4*-34%",
+      "pSGH10_covered_bp": 126773,
+      "pSGH10_cov_pct": 54.74
+    },
+    {
+      "sample": "SAMN08400007",
+      "K_locus": "KL10",
+      "Aerobactin": "iuc 1",
+      "Salmochelin": "-",
+      "RmpADC": "-",
+      "rmpA2": "rmpA2_4*-34%",
+      "pSGH10_covered_bp": 117559,
+      "pSGH10_cov_pct": 50.76
+    },
+    {
+      "sample": "SAMN08400009",
+      "K_locus": "KL10",
+      "Aerobactin": "iuc 1",
+      "Salmochelin": "-",
+      "RmpADC": "-",
+      "rmpA2": "rmpA2_4*-0%",
+      "pSGH10_covered_bp": 118011,
+      "pSGH10_cov_pct": 50.96
+    },
+    {
+      "sample": "SAMN08400011",
+      "K_locus": "KL10",
+      "Aerobactin": "iuc 1",
+      "Salmochelin": "-",
+      "RmpADC": "-",
+      "rmpA2": "rmpA2_4*-34%",
+      "pSGH10_covered_bp": 118431,
+      "pSGH10_cov_pct": 51.14
+    },
+    {
+      "sample": "SAMN19015857",
+      "K_locus": "KL19",
+      "Aerobactin": "iuc 5",
+      "Salmochelin": "-",
+      "RmpADC": "-",
+      "rmpA2": "-",
+      "pSGH10_covered_bp": 24539,
+      "pSGH10_cov_pct": 10.6
+    },
+    {
+      "sample": "SAMN19015888",
+      "K_locus": "KL19",
+      "Aerobactin": "iuc 5",
+      "Salmochelin": "-",
+      "RmpADC": "-",
+      "rmpA2": "-",
+      "pSGH10_covered_bp": 24807,
+      "pSGH10_cov_pct": 10.71
+    },
+    {
+      "sample": "SAMN19015929",
+      "K_locus": "KL19",
+      "Aerobactin": "iuc 1",
+      "Salmochelin": "-",
+      "RmpADC": "-",
+      "rmpA2": "rmpA2_8-60%",
+      "pSGH10_covered_bp": 111757,
+      "pSGH10_cov_pct": 48.26
+    },
+    {
+      "sample": "SAMN19015936",
+      "K_locus": "KL19",
+      "Aerobactin": "iuc 1 (truncated),iuc 5 (truncated)",
+      "Salmochelin": "-",
+      "RmpADC": "-",
+      "rmpA2": "rmpA2_8-60%",
+      "pSGH10_covered_bp": 110100,
+      "pSGH10_cov_pct": 47.54
+    },
+    {
+      "sample": "SAMN19015975",
+      "K_locus": "KL19",
+      "Aerobactin": "iuc 1",
+      "Salmochelin": "-",
+      "RmpADC": "-",
+      "rmpA2": "rmpA2_8-60%",
+      "pSGH10_covered_bp": 139369,
+      "pSGH10_cov_pct": 60.18
+    },
+    {
+      "sample": "SAMN19016049",
+      "K_locus": "KL19",
+      "Aerobactin": "iuc 5",
+      "Salmochelin": "-",
+      "RmpADC": "-",
+      "rmpA2": "-",
+      "pSGH10_covered_bp": 24807,
+      "pSGH10_cov_pct": 10.71
+    },
+    {
+      "sample": "SAMN19016111",
+      "K_locus": "KL19",
+      "Aerobactin": "iuc 1",
+      "Salmochelin": "-",
+      "RmpADC": "-",
+      "rmpA2": "rmpA2_8-60%",
+      "pSGH10_covered_bp": 130474,
+      "pSGH10_cov_pct": 56.34
+    },
+    {
+      "sample": "SAMEA111503416",
+      "K_locus": "KL112",
+      "Aerobactin": "iuc 1",
+      "Salmochelin": "-",
+      "RmpADC": "rmp 1; KpVP-1 (partial)",
+      "rmpA2": "-",
+      "pSGH10_covered_bp": 137513,
+      "pSGH10_cov_pct": 59.38
+    },
+    {
+      "sample": "SAMEA2609400",
+      "K_locus": "KL112",
+      "Aerobactin": "iuc 1",
+      "Salmochelin": "-",
+      "RmpADC": "-",
+      "rmpA2": "rmpA2_1-19%",
+      "pSGH10_covered_bp": 116620,
+      "pSGH10_cov_pct": 50.36
+    },
+    {
+      "sample": "SAMEA2609402",
+      "K_locus": "KL112",
+      "Aerobactin": "iuc 1",
+      "Salmochelin": "-",
+      "RmpADC": "-",
+      "rmpA2": "rmpA2_5-54%",
+      "pSGH10_covered_bp": 121253,
+      "pSGH10_cov_pct": 52.36
+    },
+    {
+      "sample": "SAMEA2609451",
+      "K_locus": "KL112",
+      "Aerobactin": "iuc 1",
+      "Salmochelin": "-",
+      "RmpADC": "-",
+      "rmpA2": "rmpA2_5-54%",
+      "pSGH10_covered_bp": 117806,
+      "pSGH10_cov_pct": 50.87
+    },
+    {
+      "sample": "SAMN06438352",
+      "K_locus": "KL112",
+      "Aerobactin": "iuc 1",
+      "Salmochelin": "-",
+      "RmpADC": "-",
+      "rmpA2": "-",
+      "pSGH10_covered_bp": 88222,
+      "pSGH10_cov_pct": 38.1
+    },
+    {
+      "sample": "SAMN06438381",
+      "K_locus": "KL112",
+      "Aerobactin": "iuc 1",
+      "Salmochelin": "-",
+      "RmpADC": "-",
+      "rmpA2": "rmpA2_5*-54%",
+      "pSGH10_covered_bp": 86508,
+      "pSGH10_cov_pct": 37.36
+    },
+    {
+      "sample": "SAMEA3720959",
+      "K_locus": "KL24",
+      "Aerobactin": "iuc 1",
+      "Salmochelin": "-",
+      "RmpADC": "-",
+      "rmpA2": "rmpA2_8*-60%",
+      "pSGH10_covered_bp": 107338,
+      "pSGH10_cov_pct": 46.35
+    },
+    {
+      "sample": "SAMEA5063299",
+      "K_locus": "KL24",
+      "Aerobactin": "iuc 1",
+      "Salmochelin": "-",
+      "RmpADC": "-",
+      "rmpA2": "rmpA2_8*-60%",
+      "pSGH10_covered_bp": 101630,
+      "pSGH10_cov_pct": 43.88
+    },
+    {
+      "sample": "SAMEA5063300",
+      "K_locus": "KL24",
+      "Aerobactin": "iuc 1",
+      "Salmochelin": "-",
+      "RmpADC": "-",
+      "rmpA2": "rmpA2_8*-60%",
+      "pSGH10_covered_bp": 116447,
+      "pSGH10_cov_pct": 50.28
+    },
+    {
+      "sample": "SAMN06437465",
+      "K_locus": "KL24",
+      "Aerobactin": "iuc 1",
+      "Salmochelin": "-",
+      "RmpADC": "-",
+      "rmpA2": "rmpA2_3-47%",
+      "pSGH10_covered_bp": 131822,
+      "pSGH10_cov_pct": 56.92
+    },
+    {
+      "sample": "SAMN19016188",
+      "K_locus": "KL24",
+      "Aerobactin": "iuc 1",
+      "Salmochelin": "-",
+      "RmpADC": "-",
+      "rmpA2": "rmpA2_2*-47%",
+      "pSGH10_covered_bp": 118219,
+      "pSGH10_cov_pct": 51.05
+    }
+  ],
+  "closed_carbapenemase_plasmids": []
+}
