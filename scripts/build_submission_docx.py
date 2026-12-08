@@ -416,11 +416,11 @@ def add_figure_pages(doc, legends):
     fig_specs = [
         ("Figure 1", "results/figures/Fig1_ST15_global_clonal_geography.png"),
         ("Figure 2", "results/figures/Fig2_ST15_phylogeny_recombination_pca.png"),
-        ("Figure 3", "results/figures/Fig3_ST15_pangenome_and_enrichment.png"),
-        ("Figure 4", "results/figures/Fig4_ST15_amr_virulence_plasmid_divergence.png"),
-        ("Figure 5", "results/figures/Fig5_ST15_KL19_clade1_vs_clade2.png"),
-        ("Figure 6", "results/figures/Fig6_ST15_coancestry_dating_dissemination_plasmid.png"),
-        ("Supplementary Figure S1", "results/figures/FigS1_KL19_recomb_haplotype_comparison.png"),
+        ("Figure 3", "results/figures/Fig3_ST15_KL19_recomb_haplotype_comparison.png"),
+        ("Figure 4", "results/figures/Fig4_ST15_pangenome_and_enrichment.png"),
+        ("Figure 5", "results/figures/Fig5_ST15_amr_virulence_plasmid_divergence.png"),
+        ("Figure 6", "results/figures/Fig6_ST15_KL19_clade1_vs_clade2.png"),
+        ("Figure 7", "results/figures/Fig7_ST15_coancestry_dating_dissemination_plasmid.png"),
     ]
     for key, img_path in fig_specs:
         doc.add_page_break()

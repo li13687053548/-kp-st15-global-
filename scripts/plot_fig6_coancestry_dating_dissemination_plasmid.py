@@ -215,9 +215,9 @@ axC.set_yticks(np.arange(5))
 axC.set_yticklabels([f"{r}\n(out={row_tot[i]})" for i, r in enumerate(regs)], fontweight="bold")
 axC.set_xticks(np.arange(5))
 axC.set_xticklabels([f"{r}\n(in={col_tot[i]})" for i, r in enumerate(regs)], fontweight="bold")
-axC.set_xlabel("Destination continent (TreeTime mugration across 859 genomes; total = 166 events)")
+axC.set_xlabel("Destination continent (TreeTime mugration, n = 859; total = 166 events)")
 axC.set_ylabel("Source continent")
-axC.set_title("C   Global Intercontinental Dissemination Matrix (Asia = 60.2% of Exports)", loc="left", pad=10)
+axC.set_title("C   Intercontinental Transitions (Raw: AS 60.2%; Balanced n=150: EU 44.9%, AS 40.0%)", loc="left", pad=10)
 cbC = fig.colorbar(imC, ax=axC, fraction=0.042, pad=0.03)
 cbC.set_label("Inferred transitions", fontsize=8.0)
 
@@ -282,6 +282,6 @@ axD.set_title("D   Convergent ~50% Virulence Plasmid Deletion Across ST15 vs pSG
 fig.suptitle("Co-Ancestry Structure, Dated Global Dissemination, and Convergent Virulence Plasmid Decay in K. pneumoniae ST15",
              fontsize=12.4, fontweight="bold", y=0.985)
 
-fig.savefig("results/figures/Fig6_ST15_coancestry_dating_dissemination_plasmid.png", dpi=300, bbox_inches="tight", facecolor="white")
-fig.savefig("results/figures/Fig6_ST15_coancestry_dating_dissemination_plasmid.pdf", bbox_inches="tight", facecolor="white")
-print("Saved Fig6_ST15_coancestry_dating_dissemination_plasmid.{png,pdf}")
+fig.savefig("results/figures/Fig7_ST15_coancestry_dating_dissemination_plasmid.png", dpi=300, bbox_inches="tight", facecolor="white")
+fig.savefig("results/figures/Fig7_ST15_coancestry_dating_dissemination_plasmid.pdf", bbox_inches="tight", facecolor="white")
+print("Saved Fig7_ST15_coancestry_dating_dissemination_plasmid.{png,pdf}")
