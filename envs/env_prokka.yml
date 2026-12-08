@@ -1,0 +1,7 @@
+name: kp_prokka
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - prokka
+  - parallel

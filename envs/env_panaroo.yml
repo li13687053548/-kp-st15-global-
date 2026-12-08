@@ -1,0 +1,9 @@
+name: kp_panaroo
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11
+  - panaroo
+  - scipy
+  - pandas

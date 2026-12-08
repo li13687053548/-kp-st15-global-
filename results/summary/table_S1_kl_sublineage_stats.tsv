@@ -1,0 +1,30 @@
+category	feature	KL24_n264	KL112_n286	KL19_n124	KL10_n67	test	p_value	q_value_BH
+AMR	Triple QRDR (gyrA S83F/D87A + parC S80I)	241/264 (91.3%)	283/286 (99.0%)	124/124 (100.0%)	67/67 (100.0%)	Chi2_4x2	2.97e-07	3.44e-07
+AMR	Any acquired carbapenemase	82/264 (31.1%)	177/286 (61.9%)	96/124 (77.4%)	61/67 (91.0%)	Chi2_4x2	2.14e-27	3.65e-27
+AMR	blaKPC-2 (Abricate ResFinder)	9/264 (3.4%)	39/286 (13.6%)	73/124 (58.9%)	53/67 (79.1%)	Chi2_4x2	1.26e-59	7.29e-59
+AMR	blaCTX-M-15 (Abricate ResFinder)	186/264 (70.5%)	251/286 (87.8%)	92/124 (74.2%)	11/67 (16.4%)	Chi2_4x2	2.31e-30	4.19e-30
+AMR	dfrA23 (Abricate ResFinder)	0/264 (0.0%)	0/286 (0.0%)	0/124 (0.0%)	41/67 (61.2%)	Chi2_4x2	2.60e-94	2.52e-93
+AMR	aac(3)-IId (Abricate ResFinder)	68/264 (25.8%)	9/286 (3.1%)	91/124 (73.4%)	10/67 (14.9%)	Chi2_4x2	3.61e-51	1.16e-50
+Virulence	ybt 10; ICEKp4	163/264 (61.7%)	31/286 (10.8%)	3/124 (2.4%)	0/67 (0.0%)	Chi2_4x2	3.95e-57	1.43e-56
+Virulence	ybt 14; ICEKp12	5/264 (1.9%)	0/286 (0.0%)	74/124 (59.7%)	0/67 (0.0%)	Chi2_4x2	3.13e-81	2.27e-80
+Virulence	ybt 16; ICEKp12	2/264 (0.8%)	66/286 (23.1%)	6/124 (4.8%)	0/67 (0.0%)	Chi2_4x2	1.61e-19	2.33e-19
+Virulence	ybt 17; ICEKp10 + clb 3	0/264 (0.0%)	33/286 (11.5%)	0/124 (0.0%)	0/67 (0.0%)	Chi2_4x2	7.05e-12	8.89e-12
+Virulence	Aerobactin (iuc+)	9/264 (3.4%)	17/286 (5.9%)	7/124 (5.6%)	43/67 (64.2%)	Chi2_4x2	2.15e-50	5.66e-50
+Virulence	rmpA2 intact	4/264 (1.5%)	8/286 (2.8%)	0/124 (0.0%)	0/67 (0.0%)	Chi2_4x2	1.30e-01	1.39e-01
+Virulence	rmpA2 truncated (decay)	5/264 (1.9%)	7/286 (2.4%)	4/124 (3.2%)	35/67 (52.2%)	Chi2_4x2	4.97e-51	1.44e-50
+Virulence	Salmochelin (iro+)	0/264 (0.0%)	0/286 (0.0%)	0/124 (0.0%)	0/67 (0.0%)	Chi2_4x2	1.00e+00	1.00e+00
+Virulence	RmpADC+	0/264 (0.0%)	1/286 (0.3%)	0/124 (0.0%)	0/67 (0.0%)	Chi2_4x2	6.61e-01	6.85e-01
+Convergence	Convergent Carbapenemase + iuc+	4/264 (1.5%)	14/286 (4.9%)	6/124 (4.8%)	43/67 (64.2%)	Chi2_4x2	3.29e-59	1.59e-58
+Plasmid	IncFII(pKP91)	16/264 (6.1%)	106/286 (37.1%)	5/124 (4.0%)	3/67 (4.5%)	Chi2_4x2	1.79e-26	2.88e-26
+Plasmid	IncFIB(pKPHS1)	22/264 (8.3%)	89/286 (31.1%)	3/124 (2.4%)	3/67 (4.5%)	Chi2_4x2	3.01e-18	4.02e-18
+Plasmid	ColpVC	124/264 (47.0%)	104/286 (36.4%)	1/124 (0.8%)	0/67 (0.0%)	Chi2_4x2	1.65e-25	2.51e-25
+Plasmid	repB(R1701)	56/264 (21.2%)	146/286 (51.0%)	96/124 (77.4%)	62/67 (92.5%)	Chi2_4x2	2.91e-37	6.49e-37
+Plasmid	IncFII(pSDP9R)	3/264 (1.1%)	0/286 (0.0%)	40/124 (32.3%)	0/67 (0.0%)	Chi2_4x2	3.66e-41	8.84e-41
+Plasmid	IncN	4/264 (1.5%)	6/286 (2.1%)	6/124 (4.8%)	54/67 (80.6%)	Chi2_4x2	2.08e-94	2.52e-93
+Plasmid	IncA/C2	17/264 (6.4%)	27/286 (9.4%)	4/124 (3.2%)	53/67 (79.1%)	Chi2_4x2	1.66e-58	6.89e-58
+Plasmid	IncFII(pHN7A8)	1/264 (0.4%)	0/286 (0.0%)	7/124 (5.6%)	50/67 (74.6%)	Chi2_4x2	2.46e-99	7.12e-98
+Plasmid	IncHI1B(pNDM-MAR)	74/264 (28.0%)	51/286 (17.8%)	29/124 (23.4%)	49/67 (73.1%)	Chi2_4x2	3.05e-18	4.02e-18
+Plasmid	IncFIB(Mar)	29/264 (11.0%)	35/286 (12.2%)	10/124 (8.1%)	47/67 (70.1%)	Chi2_4x2	7.13e-34	1.48e-33
+Burden	Kleborate num_resistance_genes	22 (14-30)	21 (13-32)	32 (22-36)	25 (18-30)	Kruskal_Wallis	2.05e-09	2.48e-09
+Burden	Abricate ResFinder gene count	13 (11-16)	14 (12-16)	16 (12-17)	13 (10-16)	Kruskal_Wallis	1.60e-04	1.78e-04
+Burden	Abricate PlasmidFinder replicon count	4 (2-5)	5 (3-6)	3 (3-4)	7 (6-7)	Kruskal_Wallis	3.44e-31	6.66e-31
