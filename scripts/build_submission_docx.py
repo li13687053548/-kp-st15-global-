@@ -381,7 +381,7 @@ def build_table1(doc):
         for j, val in enumerate(rvals):
             cell = table.rows[i].cells[j]
             cell.width = col_widths[j]
-            style_cell(cell, val, bold=(j == 0 and i in (1, 4)), align=WD_ALIGN_PARAGRAPH.LEFT if j == 0 else WD_ALIGN_PARAGRAPH.CENTER, size=8.2, shade=shade)
+            style_cell(cell, val, bold=False, align=WD_ALIGN_PARAGRAPH.LEFT if j == 0 else WD_ALIGN_PARAGRAPH.CENTER, size=8.2, shade=shade)
 
     set_three_line_table_borders(table)
 
@@ -390,7 +390,7 @@ def build_table1(doc):
     p_fn.paragraph_format.space_after = Pt(8)
     add_formatted_runs(
         p_fn,
-        "*Notes:* Categorical four-way lineage-association comparisons (*n* = 741 major-sublineage NCBI assemblies) used 4×2 Pearson's χ² tests; continuous counts used Kruskal–Wallis tests with Benjamini–Hochberg FDR correction (not adjusted for phylogenetic non-independence). Exploratory TreeTime tMRCAs are point estimates from the *n* = 859 alignment-based run ($R^2 = 0.09$; node-level 95% CIs unavailable). Complete 29-feature comparisons are provided in Supplementary Table S1.",
+        "*Notes:* Categorical four-way lineage-association comparisons (*n* = 741 major-sublineage NCBI assemblies) used 4×2 Pearson's χ² tests; continuous counts used Kruskal–Wallis tests with Benjamini–Hochberg FDR correction (not adjusted for phylogenetic non-independence). Exploratory TreeTime tMRCAs (with 95% confidence intervals) are from the matched no-`--aln` *n* = 859 run (`L = 26,942` polymorphic sites, $R^2 = 0.12$; best-F1 Δ ≤ 0.08 yr vs *n* = 857; exploratory owing to weak global clock and SNP-only tree without `+ASC`). Complete 29-feature comparisons are provided in Supplementary Data 1 (Table S1).",
         base_size=8.8, base_color=MUTED
     )
 

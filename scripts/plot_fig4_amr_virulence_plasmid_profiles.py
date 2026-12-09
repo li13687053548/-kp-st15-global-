@@ -116,7 +116,6 @@ axA.text(
     transform=axA.transAxes, fontsize=9.8, fontweight="bold", color=INK, va="top",
     bbox=dict(boxstyle="round,pad=0.30", fc=CARD_BG, ec=CARD_EC, lw=0.7),
 )
-axA.set_title("Antimicrobial resistance gene burden by sublineage", loc="left", pad=10)
 axA.grid(axis="y")
 axA.set_axisbelow(True)
 
@@ -147,7 +146,6 @@ axB.set_xticks(x_b)
 axB.set_xticklabels([f"ST15-{k}\n(n={len(by_kl[k])})" for k in MAJOR_KLS], fontweight="bold")
 axB.set_ylim(0, 114)
 axB.set_ylabel("Proportion of isolates (%)")
-axB.set_title("Carbapenemase family composition across sublineages", loc="left", pad=10)
 axB.legend(title="Carbapenemase family", ncol=4, loc="upper center", bbox_to_anchor=(0.5, -0.20),
            columnspacing=1.0, handlelength=1.1)
 
@@ -184,7 +182,6 @@ axC.set_yticks(np.arange(len(vir_defs)))
 axC.set_yticklabels([x[0] for x in vir_defs], fontsize=9.8)
 axC.set_xticks(np.arange(len(MAJOR_KLS)))
 axC.set_xticklabels([f"ST15-{k}" for k in MAJOR_KLS], fontweight="bold")
-axC.set_title("ICEKp allele distribution & virulence-locus truncation", loc="left", pad=10)
 cbC = fig.colorbar(imC, ax=axC, fraction=0.044, pad=0.03)
 style_colorbar(cbC, "Prevalence (%)")
 
@@ -221,7 +218,6 @@ axD.set_yticks(np.arange(len(pls_defs)))
 axD.set_yticklabels([x[0] for x in pls_defs], fontsize=9.8)
 axD.set_xticks(np.arange(len(MAJOR_KLS)))
 axD.set_xticklabels([f"ST15-{k}" for k in MAJOR_KLS], fontweight="bold")
-axD.set_title("Sublineage-associated plasmid replicon markers", loc="left", pad=10)
 cbD = fig.colorbar(imD, ax=axD, fraction=0.044, pad=0.03)
 style_colorbar(cbD, "Prevalence (%)")
 

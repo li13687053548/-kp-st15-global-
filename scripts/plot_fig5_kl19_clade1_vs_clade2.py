@@ -82,8 +82,7 @@ axA.set_yticks(y_a)
 axA.set_yticklabels([ctry_labels.get(c, c) for c in top_ctrys], fontweight="bold")
 axA.invert_yaxis()
 axA.set_xlim(0, max(v1 + v2) * 1.20)
-axA.set_xlabel("Number of ST15-KL19-OL2α.2 isolates")
-axA.set_title("Geographic distribution (top 10 of 15 countries)", loc="left", pad=10)
+axA.set_xlabel("Number of ST15-KL19-OL2α.2 isolates (top 10 of 15 countries)")
 axA.grid(axis="x")
 axA.set_axisbelow(True)
 axA.legend(loc="lower right", fontsize=9.8)
@@ -116,9 +115,9 @@ axB.annotate(
 
 axB.set_xticks(x_b)
 axB.set_xticklabels([str(y) for y in yrs], rotation=45, ha="right", fontsize=9.8)
+axB.set_xlabel("Collection year")
 axB.set_ylabel("Number of genomes")
 axB.set_ylim(0, max(y1 + y2) * 1.30)
-axB.set_title("Annual sampling counts of ST15-KL19 subclades (2007–2023)", loc="left", pad=10)
 axB.grid(axis="y")
 axB.set_axisbelow(True)
 axB.legend(loc="upper left", fontsize=9.8)
@@ -168,7 +167,6 @@ axC.invert_yaxis()
 axC.set_xlim(0, 146)
 axC.set_xticks([0, 25, 50, 75, 100])
 axC.set_xlabel("Prevalence within subclade (%)")
-axC.set_title("Divergent features (Fisher raw P; all BH-FDR q ≤ 0.022)", loc="left", pad=10)
 axC.grid(axis="x")
 axC.set_axisbelow(True)
 axC.legend(frameon=True, facecolor="white", edgecolor=CARD_EC, loc="center right",
@@ -222,7 +220,6 @@ axD.text(
     transform=axD.transAxes, ha="center", va="top", fontsize=9.8, fontweight="bold", color=INK,
     bbox=dict(boxstyle="round,pad=0.30", fc=CARD_BG, ec=CARD_EC, lw=0.7),
 )
-axD.set_title("Acquired resistance gene burden (Clade 1 vs Clade 2)", loc="left", pad=10)
 axD.grid(axis="y")
 axD.set_axisbelow(True)
 

@@ -169,7 +169,6 @@ axA.set_ylim(n_tips + 14, -65)
 axA.set_yticks([])
 axA.spines["left"].set_visible(False)
 axA.set_xlabel("Substitutions / polymorphic site (IQ-TREE 3.1.4 GTR+G; 99.3rd pct cap)")
-axA.set_title("Recombination-free core ML phylogeny of ST15 (n = 862)", loc="left", pad=18)
 
 # Place compact vertical legends in 100% branch-free zones:
 # Far-left single column (K-locus, O-locus, Region; stays well left of x=0.006 & above basal trunk)
@@ -229,7 +228,6 @@ axB.set_xticklabels([f"ST15-{k}" for k in kl4], fontweight="bold")
 axB.set_yticks(np.arange(4))
 axB.set_yticklabels([f"ST15-{k}\n(n={sum(1 for r in kleb.values() if r['K_locus']==k)})" for k in kl4], fontweight="bold")
 axB.set_xlabel("Median (IQR) recombination-free core SNPs")
-axB.set_title("Within- vs between-sublineage core SNP divergence", loc="left", pad=18)
 cbB = fig.colorbar(imB, ax=axB, fraction=0.045, pad=0.04)
 style_colorbar(cbB, "Median core SNPs")
 axB.text(0.5, -0.175, "Red outline = within-sublineage; off-diagonal = between-sublineage",
@@ -256,7 +254,6 @@ axC.set_xlim(0, max(x_mb) + 0.05)
 axC.set_ylim(-3, max(y_snps) * 1.14)
 axC.set_xlabel("Reference chromosome position (Mb, SAMN22024781)")
 axC.set_ylabel("SNPs per 1 kb window")
-axC.set_title("1 kb SNP density: ST15-KL19-OL2α.2 vs ST15-KL24-OL2α.1", loc="left", pad=10)
 axC.grid(axis="y")
 axC.set_axisbelow(True)
 
@@ -286,8 +283,7 @@ axD.set_yticklabels([x[0] for x in clade_blocks], fontsize=9.3, fontweight="bold
 axD.invert_yaxis()
 axD.set_xlim(1470, 2295)
 axD.set_ylim(len(clade_blocks) - 0.35, -0.82)
-axD.set_xlabel("Reference coordinate (kb, SAMN22024781)")
-axD.set_title("Gubbins recombination blocks at the K/O hotspot", loc="left", pad=10)
+axD.set_xlabel("Gubbins recombination block coordinate (kb, SAMN22024781)")
 axD.grid(axis="x")
 axD.set_axisbelow(True)
 

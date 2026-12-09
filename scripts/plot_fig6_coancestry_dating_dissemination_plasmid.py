@@ -135,7 +135,7 @@ for sp in axA.spines.values():
     sp.set_visible(False)
 cbA = fig.colorbar(imA, ax=axA, fraction=0.044, pad=0.03)
 style_colorbar(cbA, "log10(relative co-ancestry)")
-axA.text(0.5, -0.055, "Exploratory fineSTRUCTURE v4.1.1 (c=0.0284, low-c warning)\nK = 103 (39 singletons; 238/245 in pure clusters)",
+axA.text(0.5, -0.055, f"Exploratory fineSTRUCTURE v4.1.1 (n = 245; {fold_enrich:.1f}× within/between)",
          transform=axA.transAxes, ha="center", va="top", fontsize=9.8, color=CHARCOAL)
 
 # ==============================================================================
@@ -226,9 +226,8 @@ axC.set_yticks(np.arange(5))
 axC.set_yticklabels([f"{r}\n(out={row_tot[i]})" for i, r in enumerate(regs)], fontweight="bold", fontsize=9.8)
 axC.set_xticks(np.arange(5))
 axC.set_xticklabels([f"{r}\n(in={col_tot[i]})" for i, r in enumerate(regs)], fontweight="bold", fontsize=9.8)
-axC.set_xlabel(f"Destination continent (paired no --aln n = 859 tree; total = {total_events})")
+axC.set_xlabel(f"Destination continent (matched no --aln n = 859 tree; total = {total_events})")
 axC.set_ylabel("Source continent")
-axC.set_title(f"Continental transitions (n = {total_events}; AS {asia_pct:.1f}%, EU {eu_pct:.1f}%)", loc="left", pad=10)
 cbC = fig.colorbar(imC, ax=axC, fraction=0.044, pad=0.03)
 style_colorbar(cbC, "Inferred transitions")
 
@@ -281,30 +280,18 @@ axD.set_ylim(n_pl - 0.3, -9.5)
 axD.set_yticks([])
 axD.spines["left"].set_visible(False)
 axD.set_xlabel("Reference plasmid pSGH10 (CP025081.1, 231.6 kb) coordinate (kb)")
-axD.set_title("Alignment coverage of 30 sampled iuc+ assemblies vs pSGH10", loc="left", pad=10)
 
-# Align Panel a and Panel b precisely on the exact same top horizontal baseline
+# Align Panel a and Panel b cleanly on the same bottom & top baseline without redundant panel titles
 fig.canvas.draw()
 posA = axA.get_position()
 posB = axB.get_position()
-# Shift axA down slightly so its rotated column labels sit neatly below the shared top header line,
-# while aligning axA's and axB's bottoms cleanly.
 new_hA = posA.height * 0.90
 axA.set_position([posA.x0, posB.y0, posA.width * 0.90, new_hA])
 fig.canvas.draw()
 posA2 = axA.get_position()
-posC = axC.get_position()
-posD = axD.get_position()
-# Keep colorbar tightly attached to resized axA
 posCB = cbA.ax.get_position()
 cbA.ax.set_position([posA2.x1 + 0.012, posA2.y0, posCB.width, posA2.height])
 
-# Exact shared top baseline for a/b titles, plus exact 2x2 grid alignment for a/b/c/d badges
-y_top_title = posB.y1 + 0.016
-fig.text(posA2.x0, y_top_title, f"fineSTRUCTURE linked co-ancestry (n = 245, {fold_enrich:.1f}×)",
-         fontsize=11.4, fontweight="bold", color=INK, ha="left", va="bottom")
-fig.text(posB.x0, y_top_title, "Exploratory matched no --aln TreeTime tMRCAs (with 95% CIs)",
-         fontsize=11.4, fontweight="bold", color=INK, ha="left", va="bottom")
-align_2x2_panel_labels(fig, axA, axB, axC, axD, y_top=y_top_title - 0.001)
+align_2x2_panel_labels(fig, axA, axB, axC, axD)
 
 save_figure(fig, "results/figures/Fig7_ST15_coancestry_dating_dissemination_plasmid")

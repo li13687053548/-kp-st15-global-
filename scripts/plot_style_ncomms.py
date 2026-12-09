@@ -180,11 +180,17 @@ def align_2x2_panel_labels(
             x1s.append(p1[0])
         return min(x0s), max(x1s)
 
-    def title_bottom_y(ax):
-        if ax.title.get_text():
-            tb = ax.title.get_window_extent(renderer=renderer)
-            return inv.transform((tb.x0, tb.y0))[1]
-        return ax.get_position().y1 + 0.014
+    def panel_top_y(axes_list):
+        ys = []
+        for ax in axes_list:
+            if ax.title.get_text():
+                tb = ax.title.get_window_extent(renderer=renderer)
+                ys.append(inv.transform((tb.x0, tb.y0))[1])
+            else:
+                bb = ax.get_tightbbox(renderer)
+                ty1 = inv.transform((bb.x0, bb.y1))[1]
+                ys.append(max(ax.get_position().y1 + 0.010, ty1 + 0.004))
+        return max(ys)
 
     c_list = [ax_c] + (list(extra_c) if extra_c else [])
     ax0, ax1 = tight_x_bounds([ax_a])
@@ -196,21 +202,20 @@ def align_2x2_panel_labels(
     x_left = min(ax0, cx0) - dx_pad
 
     # Right column badge x: vertically aligned for b & d, strictly right of left-column right edges
-    # and strictly left of right-column titles
+    # and strictly left of right-column panels
     left_col_right = max(ax1, cx1)
-    right_col_titles_x0 = min(ax_b.get_position().x0, ax_d.get_position().x0)
+    right_col_x0 = min(ax_b.get_position().x0, ax_d.get_position().x0)
     desired_right = min(bx0, dx0) - dx_pad
     if desired_right < left_col_right + 0.018:
-        # Place cleanly in the horizontal gutter between left-column plots and right-column titles
-        x_right = min(left_col_right + 0.022, right_col_titles_x0 - 0.022)
+        x_right = min(left_col_right + 0.022, right_col_x0 - 0.022)
         x_right = max(x_right, left_col_right + 0.014)
     else:
         x_right = desired_right
 
     if y_top is None:
-        y_top = max(title_bottom_y(ax_a), title_bottom_y(ax_b)) - 0.001
+        y_top = max(panel_top_y([ax_a]), panel_top_y([ax_b])) - 0.001
     if y_bot is None:
-        y_bot = max(title_bottom_y(ax_c), title_bottom_y(ax_d)) - 0.001
+        y_bot = max(panel_top_y(c_list), panel_top_y([ax_d])) - 0.001
 
     for letter, x, y in (
         ("a", x_left, y_top),
