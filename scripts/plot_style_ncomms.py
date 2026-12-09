@@ -147,6 +147,82 @@ def style_colorbar(cbar, label, fontsize=8.8):
     cbar.outline.set_linewidth(0.65)
 
 
+def align_2x2_panel_labels(
+    fig,
+    ax_a,
+    ax_b,
+    ax_c,
+    ax_d,
+    extra_c=None,
+    y_top=None,
+    y_bot=None,
+    dx_pad=0.012,
+    fontsize=14.0,
+):
+    """Place bold lowercase a, b, c, d badges on a mathematically exact 2x2 grid:
+    - a and b share the exact same figure y coordinate (horizontal alignment)
+    - c and d share the exact same figure y coordinate (horizontal alignment)
+    - a and c share the exact same figure x coordinate (vertical alignment)
+    - b and d share the exact same figure x coordinate (vertical alignment)
+    Also clamps x_right safely clear of the left-column panels and titles.
+    """
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    inv = fig.transFigure.inverted()
+
+    def tight_x_bounds(axes_list):
+        x0s, x1s = [], []
+        for ax in axes_list:
+            bb = ax.get_tightbbox(renderer)
+            p0 = inv.transform((bb.x0, bb.y0))
+            p1 = inv.transform((bb.x1, bb.y1))
+            x0s.append(p0[0])
+            x1s.append(p1[0])
+        return min(x0s), max(x1s)
+
+    def title_bottom_y(ax):
+        if ax.title.get_text():
+            tb = ax.title.get_window_extent(renderer=renderer)
+            return inv.transform((tb.x0, tb.y0))[1]
+        return ax.get_position().y1 + 0.014
+
+    c_list = [ax_c] + (list(extra_c) if extra_c else [])
+    ax0, ax1 = tight_x_bounds([ax_a])
+    bx0, _   = tight_x_bounds([ax_b])
+    cx0, cx1 = tight_x_bounds(c_list)
+    dx0, _   = tight_x_bounds([ax_d])
+
+    # Left column badge x: strictly left of widest left-column element, flush vertically for a & c
+    x_left = min(ax0, cx0) - dx_pad
+
+    # Right column badge x: vertically aligned for b & d, strictly right of left-column right edges
+    # and strictly left of right-column titles
+    left_col_right = max(ax1, cx1)
+    right_col_titles_x0 = min(ax_b.get_position().x0, ax_d.get_position().x0)
+    desired_right = min(bx0, dx0) - dx_pad
+    if desired_right < left_col_right + 0.018:
+        # Place cleanly in the horizontal gutter between left-column plots and right-column titles
+        x_right = min(left_col_right + 0.022, right_col_titles_x0 - 0.022)
+        x_right = max(x_right, left_col_right + 0.014)
+    else:
+        x_right = desired_right
+
+    if y_top is None:
+        y_top = max(title_bottom_y(ax_a), title_bottom_y(ax_b)) - 0.001
+    if y_bot is None:
+        y_bot = max(title_bottom_y(ax_c), title_bottom_y(ax_d)) - 0.001
+
+    for letter, x, y in (
+        ("a", x_left, y_top),
+        ("b", x_right, y_top),
+        ("c", x_left, y_bot),
+        ("d", x_right, y_bot),
+    ):
+        fig.text(x, y, letter, fontsize=fontsize, fontweight="bold", color=INK, ha="left", va="bottom")
+
+    return (x_left, x_right, y_top, y_bot)
+
+
 def save_figure(fig, stem):
     """Save synchronized 300-DPI PNG and Type-42 vector PDF."""
     fig.savefig(f"{stem}.png", dpi=300, bbox_inches="tight", pad_inches=0.14, facecolor="white")

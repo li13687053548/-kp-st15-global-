@@ -11,7 +11,7 @@ import matplotlib.gridspec as gridspec
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from plot_style_ncomms import (
-    apply_ncomms_style, add_panel_label, save_figure,
+    apply_ncomms_style, align_2x2_panel_labels, save_figure,
     KL_COLORS, INK, CHARCOAL, MUTED, CARD_BG, CARD_EC
 )
 
@@ -78,7 +78,6 @@ axA.invert_yaxis()
 axA.set_xlim(0, 680)
 axA.set_xlabel("Unique BioSamples (n = 865; 14 of 33 non-ST15 STs compared)")
 axA.set_title("Pathogenwatch census of K. pneumoniae KL19 + OL2α.2", loc="left", pad=8)
-add_panel_label(axA, "a", x=-0.15, y=1.05)
 axA.grid(axis="x")
 axA.set_axisbelow(True)
 
@@ -124,7 +123,6 @@ axB.set_ylim(-0.7, 14.0)
 axB.set_xlabel("Background divergence outside 207 kb tract (SNPs / kb)")
 axB.set_ylabel("Recombinant tract divergence (SNPs / kb)")
 axB.set_title("Tract vs background divergence across 95 compared genomes", loc="left", pad=8)
-add_panel_label(axB, "b", x=-0.12, y=1.05)
 axB.grid(True)
 axB.set_axisbelow(True)
 
@@ -143,8 +141,10 @@ prof_by_lbl = defaultdict(list)
 for r in prof_rows:
     prof_by_lbl[r["label"]].append((int(r["win_kb"]), int(r["snps"])))
 
+axes_c = []
 for idx, (lbl, tname, col) in enumerate(tracks):
     ax = fig.add_subplot(gs_c[idx, 0])
+    axes_c.append(ax)
     pts = sorted(prof_by_lbl[lbl])
     xs = np.array([p[0] for p in pts])
     ys = np.array([min(p[1], 30) for p in pts])
@@ -163,7 +163,6 @@ for idx, (lbl, tname, col) in enumerate(tracks):
     ax.tick_params(axis="y", labelsize=7.4)
     if idx == 0:
         ax.set_title("1 kb SNP profiles across 1,659–1,920 kb (SAMN16770105)", loc="left", pad=20)
-        add_panel_label(ax, "c", x=-0.16, y=1.35)
         ax.text(1659, 33.5, "1,659 kb", ha="center", va="bottom", fontsize=7.8, fontweight="bold", color=KL_COLORS["KL19"])
         ax.text(1920, 33.5, "1,920 kb", ha="center", va="bottom", fontsize=7.8, fontweight="bold", color=KL_COLORS["KL19"])
     if idx < len(tracks) - 1:
@@ -209,9 +208,9 @@ axD.set_yticklabels([x[0] for x in clade_bars], fontsize=7.8, fontweight="bold")
 axD.invert_yaxis()
 axD.set_xlim(0, 24.2)
 axD.set_xlabel("Best-isolate SNP density in 207 kb tract (SNPs / kb; * = non-CG15)")
-axD.set_title("Best-isolate tract SNP density & ML super-clade status", loc="left", pad=8)
-add_panel_label(axD, "d", x=-0.30, y=1.05)
+axD.set_title("Best-isolate tract SNP density & ML super-clade status", loc="left", pad=20)
 axD.grid(axis="x")
 axD.set_axisbelow(True)
 
+align_2x2_panel_labels(fig, axA, axB, axes_c[0], axD, extra_c=axes_c[1:])
 save_figure(fig, "results/figures/Fig3_ST15_KL19_recomb_haplotype_comparison")

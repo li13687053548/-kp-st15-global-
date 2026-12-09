@@ -10,7 +10,7 @@ import matplotlib.gridspec as gridspec
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from plot_style_ncomms import (
-    apply_ncomms_style, add_panel_label, style_heatmap_cells, style_colorbar, save_figure,
+    apply_ncomms_style, align_2x2_panel_labels, style_heatmap_cells, style_colorbar, save_figure,
     KL_COLORS, OL_COLORS, CMAP_BLUE, INK, CHARCOAL, MUTED, CARD_BG, CARD_EC
 )
 
@@ -57,7 +57,6 @@ axA.invert_yaxis()
 axA.set_xlim(0, max(reg_totals.values()) * 1.38)
 axA.set_xlabel("QC-passed ST15 genomes (total n = 1,031)")
 axA.set_title("Continental distribution of ST15 sublineages", loc="left", pad=8)
-add_panel_label(axA, "a", x=-0.14, y=1.05)
 axA.grid(axis="x")
 axA.set_axisbelow(True)
 axA.legend(title="K-locus", ncol=4, loc="lower right", bbox_to_anchor=(1.0, 0.01), handlelength=1.1, columnspacing=0.9)
@@ -88,7 +87,6 @@ axB.set_xticklabels(bins, rotation=45, ha="right", fontsize=8.0)
 axB.set_ylabel("Number of genomes")
 axB.set_ylim(0, bottom.max() * 1.16)
 axB.set_title("Temporal sampling (≤2005 binned; annual 2006–2023)", loc="left", pad=8)
-add_panel_label(axB, "b", x=-0.13, y=1.05)
 axB.grid(axis="y")
 axB.set_axisbelow(True)
 
@@ -132,7 +130,6 @@ axC.set_xlim(0, 158)
 axC.set_xticks([0, 25, 50, 75, 100])
 axC.set_xlabel("Proportion of O-antigen locus (%)")
 axC.set_title("O-locus proportions across major sublineages", loc="left", pad=8)
-add_panel_label(axC, "c", x=-0.14, y=1.05)
 axC.legend(title="O-locus (Kaptive)", ncol=3, loc="upper center", bbox_to_anchor=(0.35, -0.17), handlelength=1.1)
 
 # Panel d: Top 15 Countries x Major K-locus Heatmap
@@ -176,8 +173,8 @@ axD.set_yticklabels(ylabels, fontsize=8.4)
 axD.set_xticks(np.arange(len(KL_ORDER)))
 axD.set_xticklabels(KL_ORDER, rotation=32, ha="right", fontweight="bold", fontsize=8.6)
 axD.set_title("Country-level sublineage counts (top 15 countries)", loc="left", pad=8)
-add_panel_label(axD, "d", x=-0.16, y=1.05)
 cbar = fig.colorbar(im, ax=axD, fraction=0.040, pad=0.03)
 style_colorbar(cbar, "log10(count + 1)")
 
+align_2x2_panel_labels(fig, axA, axB, axC, axD)
 save_figure(fig, "results/figures/Fig1_ST15_global_clonal_geography")

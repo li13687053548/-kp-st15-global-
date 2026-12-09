@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 os.makedirs("results/figures", exist_ok=True)
 
 from plot_style_ncomms import (
-    apply_ncomms_style, add_panel_label, save_figure,
+    apply_ncomms_style, align_2x2_panel_labels, save_figure,
     INK, CHARCOAL, MUTED, CARD_BG, CARD_EC, KL_COLORS,
 )
 
@@ -84,7 +84,6 @@ axA.invert_yaxis()
 axA.set_xlim(0, max(v1 + v2) * 1.20)
 axA.set_xlabel("Number of ST15-KL19-OL2α.2 isolates")
 axA.set_title("Geographic distribution (top 10 of 15 countries)", loc="left", pad=10)
-add_panel_label(axA, "a", x=-0.16, y=1.05)
 axA.grid(axis="x")
 axA.set_axisbelow(True)
 axA.legend(loc="lower right", fontsize=8.2)
@@ -120,7 +119,6 @@ axB.set_xticklabels([str(y) for y in yrs], rotation=45, ha="right", fontsize=8.1
 axB.set_ylabel("Number of genomes")
 axB.set_ylim(0, max(y1 + y2) * 1.25)
 axB.set_title("Annual sampling counts of ST15-KL19 subclades (2007–2023)", loc="left", pad=10)
-add_panel_label(axB, "b", x=-0.14, y=1.05)
 axB.grid(axis="y")
 axB.set_axisbelow(True)
 axB.legend(loc="upper left", fontsize=8.2)
@@ -171,7 +169,6 @@ axC.set_xlim(0, 134)
 axC.set_xticks([0, 25, 50, 75, 100])
 axC.set_xlabel("Prevalence within subclade (%)")
 axC.set_title("Divergent features (Fisher raw P; all BH-FDR q ≤ 0.022)", loc="left", pad=10)
-add_panel_label(axC, "c", x=-0.34, y=1.05)
 axC.grid(axis="x")
 axC.set_axisbelow(True)
 axC.legend(frameon=True, facecolor="white", edgecolor=CARD_EC, loc="center right",
@@ -226,9 +223,9 @@ axD.text(
     bbox=dict(boxstyle="round,pad=0.30", fc=CARD_BG, ec=CARD_EC, lw=0.7),
 )
 axD.set_title("Acquired resistance gene burden (Clade 1 vs Clade 2)", loc="left", pad=10)
-add_panel_label(axD, "d", x=-0.16, y=1.05)
 axD.grid(axis="y")
 axD.set_axisbelow(True)
 
+align_2x2_panel_labels(fig, axA, axB, axC, axD)
 save_figure(fig, "results/figures/Fig6_ST15_KL19_clade1_vs_clade2")
 print(f"MW P={mw_p:.4f}")

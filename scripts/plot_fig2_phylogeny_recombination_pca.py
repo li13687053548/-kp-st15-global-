@@ -14,7 +14,7 @@ from matplotlib.patches import Patch
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from plot_style_ncomms import (
-    apply_ncomms_style, add_panel_label, style_heatmap_cells, style_colorbar, save_figure,
+    apply_ncomms_style, align_2x2_panel_labels, style_heatmap_cells, style_colorbar, save_figure,
     KL_COLORS, OL_COLORS, REG_COLORS, CP_COLORS, CMAP_BLUE, INK, CHARCOAL, MUTED
 )
 
@@ -169,8 +169,7 @@ axA.set_ylim(n_tips + 14, -65)
 axA.set_yticks([])
 axA.spines["left"].set_visible(False)
 axA.set_xlabel("Substitutions / polymorphic site (IQ-TREE 3.1.4 GTR+G; 99.3rd pct cap)")
-axA.set_title("Recombination-free core ML phylogeny of ST15 (n = 862)", loc="left", pad=14)
-add_panel_label(axA, "a", x=-0.06, y=1.05)
+axA.set_title("Recombination-free core ML phylogeny of ST15 (n = 862)", loc="left", pad=12)
 
 # Place compact vertical legends in 100% branch-free zones:
 # Far-left single column (K-locus, O-locus, Region; stays well left of x=0.006 & above basal trunk)
@@ -230,8 +229,7 @@ axB.set_xticklabels([f"ST15-{k}" for k in kl4], fontweight="bold")
 axB.set_yticks(np.arange(4))
 axB.set_yticklabels([f"ST15-{k}\n(n={sum(1 for r in kleb.values() if r['K_locus']==k)})" for k in kl4], fontweight="bold")
 axB.set_xlabel("Median (IQR) recombination-free core SNPs")
-axB.set_title("Within- vs between-sublineage core SNP divergence", loc="left", pad=10)
-add_panel_label(axB, "b", x=-0.18, y=1.05)
+axB.set_title("Within- vs between-sublineage core SNP divergence", loc="left", pad=12)
 cbB = fig.colorbar(imB, ax=axB, fraction=0.045, pad=0.04)
 style_colorbar(cbB, "Median core SNPs")
 axB.text(0.5, -0.155, "Red outline = within-sublineage diversity; off-diagonal = between-sublineage",
@@ -258,8 +256,7 @@ axC.set_xlim(0, max(x_mb) + 0.05)
 axC.set_ylim(-3, max(y_snps) * 1.14)
 axC.set_xlabel("Reference chromosome position (Mb, SAMN22024781)")
 axC.set_ylabel("SNPs per 1 kb window")
-axC.set_title("1 kb SNP density: ST15-KL19-OL2α.2 vs ST15-KL24-OL2α.1", loc="left", pad=8)
-add_panel_label(axC, "c", x=-0.12, y=1.05)
+axC.set_title("1 kb SNP density: ST15-KL19-OL2α.2 vs ST15-KL24-OL2α.1", loc="left", pad=10)
 axC.grid(axis="y")
 axC.set_axisbelow(True)
 
@@ -290,9 +287,9 @@ axD.invert_yaxis()
 axD.set_xlim(1470, 2210)
 axD.set_ylim(len(clade_blocks) - 0.35, -0.82)
 axD.set_xlabel("Reference coordinate (kb, SAMN22024781)")
-axD.set_title("Gubbins recombination blocks at the K/O hotspot", loc="left", pad=8)
-add_panel_label(axD, "d", x=-0.22, y=1.05)
+axD.set_title("Gubbins recombination blocks at the K/O hotspot", loc="left", pad=10)
 axD.grid(axis="x")
 axD.set_axisbelow(True)
 
+align_2x2_panel_labels(fig, axA, axB, axC, axD)
 save_figure(fig, "results/figures/Fig2_ST15_phylogeny_recombination_pca")

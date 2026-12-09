@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 os.makedirs("results/figures", exist_ok=True)
 
 from plot_style_ncomms import (
-    apply_ncomms_style, add_panel_label, style_heatmap_cells, style_colorbar, save_figure,
+    apply_ncomms_style, align_2x2_panel_labels, style_heatmap_cells, style_colorbar, save_figure,
     INK, CHARCOAL, MUTED, CARD_BG, CARD_EC,
     KL_COLORS, CP_COLORS, CMAP_CRIMSON, CMAP_TEAL,
 )
@@ -117,7 +117,6 @@ axA.text(
     bbox=dict(boxstyle="round,pad=0.30", fc=CARD_BG, ec=CARD_EC, lw=0.7),
 )
 axA.set_title("Antimicrobial resistance gene burden by sublineage", loc="left", pad=10)
-add_panel_label(axA, "a", x=-0.16, y=1.05)
 axA.grid(axis="y")
 axA.set_axisbelow(True)
 
@@ -149,7 +148,6 @@ axB.set_xticklabels([f"ST15-{k}\n(n={len(by_kl[k])})" for k in MAJOR_KLS], fontw
 axB.set_ylim(0, 114)
 axB.set_ylabel("Proportion of isolates (%)")
 axB.set_title("Carbapenemase family composition across sublineages", loc="left", pad=10)
-add_panel_label(axB, "b", x=-0.14, y=1.05)
 axB.legend(title="Carbapenemase family", ncol=4, loc="upper center", bbox_to_anchor=(0.5, -0.20),
            columnspacing=1.0, handlelength=1.1)
 
@@ -187,7 +185,6 @@ axC.set_yticklabels([x[0] for x in vir_defs], fontsize=8.6)
 axC.set_xticks(np.arange(len(MAJOR_KLS)))
 axC.set_xticklabels([f"ST15-{k}" for k in MAJOR_KLS], fontweight="bold")
 axC.set_title("ICEKp allele distribution & virulence-locus truncation", loc="left", pad=10)
-add_panel_label(axC, "c", x=-0.42, y=1.05)
 cbC = fig.colorbar(imC, ax=axC, fraction=0.044, pad=0.03)
 style_colorbar(cbC, "Prevalence (%)")
 
@@ -225,8 +222,8 @@ axD.set_yticklabels([x[0] for x in pls_defs], fontsize=8.6)
 axD.set_xticks(np.arange(len(MAJOR_KLS)))
 axD.set_xticklabels([f"ST15-{k}" for k in MAJOR_KLS], fontweight="bold")
 axD.set_title("Sublineage-associated plasmid replicon markers", loc="left", pad=10)
-add_panel_label(axD, "d", x=-0.38, y=1.05)
 cbD = fig.colorbar(imD, ax=axD, fraction=0.044, pad=0.03)
 style_colorbar(cbD, "Prevalence (%)")
 
+align_2x2_panel_labels(fig, axA, axB, axC, axD)
 save_figure(fig, "results/figures/Fig5_ST15_amr_virulence_plasmid_divergence")

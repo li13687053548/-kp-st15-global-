@@ -11,7 +11,7 @@ import matplotlib.gridspec as gridspec
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from plot_style_ncomms import (
-    apply_ncomms_style, add_panel_label, save_figure,
+    apply_ncomms_style, align_2x2_panel_labels, save_figure,
     KL_COLORS, INK, CHARCOAL, MUTED, CARD_BG, CARD_EC
 )
 
@@ -47,7 +47,6 @@ for key in ["ALL", "KL112", "KL24", "KL19", "KL10"]:
 axA.set_xlabel("Number of genomes sampled (20-permutation mean)")
 axA.set_ylabel("Gene clusters (Panaroo strict)")
 axA.set_title("Pan-genome (solid) & ≥99% core (dashed) curves", loc="left", pad=8)
-add_panel_label(axA, "a", x=-0.14, y=1.05)
 axA.grid(True)
 axA.set_axisbelow(True)
 leg_a = axA.legend(frameon=True, facecolor="white", framealpha=0.95, edgecolor=CARD_EC,
@@ -78,7 +77,6 @@ axB.set_xticklabels([f"ST15-{k}\n(n={curves[k]['n_genomes']})" for k in MAJOR_KL
 axB.set_ylabel("Number of Panaroo gene clusters")
 axB.set_ylim(0, max(curves[k]["total_pan_genes"] for k in MAJOR_KLS) * 1.28)
 axB.set_title("Pan-genome partitioning across major sublineages", loc="left", pad=8)
-add_panel_label(axB, "b", x=-0.14, y=1.05)
 axB.grid(axis="y")
 axB.set_axisbelow(True)
 axB.legend(loc="upper right", fontsize=8.0)
@@ -141,7 +139,6 @@ axC.invert_yaxis()
 axC.set_xlim(0, left_c.max() * 1.28 if left_c.max() > 0 else 10)
 axC.set_xlabel("Enriched accessory clusters (BH-FDR q < 0.01, Δ ≥ 30%)")
 axC.set_title("Functional categories of enriched clusters", loc="left", pad=8)
-add_panel_label(axC, "c", x=-0.18, y=1.05)
 axC.grid(axis="x")
 axC.set_axisbelow(True)
 axC.legend(ncol=2, loc="upper center", bbox_to_anchor=(0.48, -0.17), fontsize=7.6, handlelength=1.0, columnspacing=0.8)
@@ -196,9 +193,9 @@ axD.set_xlim(0, 136)
 axD.set_xticks([0, 25, 50, 75, 100])
 axD.set_xlabel("Cluster prevalence in target clade (%) vs other 3 clades (dot)")
 axD.set_title("Top annotated marker clusters (full names in Table S4)", loc="left", pad=8)
-add_panel_label(axD, "d", x=-0.46, y=1.05)
 axD.grid(axis="x")
 axD.set_axisbelow(True)
 axD.legend(loc="upper center", bbox_to_anchor=(0.48, -0.17), fontsize=8.0)
 
+align_2x2_panel_labels(fig, axA, axB, axC, axD)
 save_figure(fig, "results/figures/Fig4_ST15_pangenome_and_enrichment")

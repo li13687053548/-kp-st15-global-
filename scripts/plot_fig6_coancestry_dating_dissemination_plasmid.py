@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 os.makedirs("results/figures", exist_ok=True)
 
 from plot_style_ncomms import (
-    apply_ncomms_style, add_panel_label, style_heatmap_cells, style_colorbar, save_figure,
+    apply_ncomms_style, align_2x2_panel_labels, style_heatmap_cells, style_colorbar, save_figure,
     INK, CHARCOAL, MUTED, CARD_BG, CARD_EC,
     KL_COLORS, CMAP_BLUE, CMAP_WARM,
 )
@@ -229,7 +229,6 @@ axC.set_xticklabels([f"{r}\n(in={col_tot[i]})" for i, r in enumerate(regs)], fon
 axC.set_xlabel(f"Destination continent (paired no --aln n = 859 tree; total = {total_events})")
 axC.set_ylabel("Source continent")
 axC.set_title(f"Reconstructed continental transitions (AS {asia_pct:.1f}%, EU {eu_pct:.1f}%)", loc="left", pad=10)
-add_panel_label(axC, "c", x=-0.24, y=1.06)
 cbC = fig.colorbar(imC, ax=axC, fraction=0.044, pad=0.03)
 style_colorbar(cbC, "Inferred transitions")
 
@@ -283,7 +282,6 @@ axD.set_yticks([])
 axD.spines["left"].set_visible(False)
 axD.set_xlabel("Reference plasmid pSGH10 (CP025081.1, 231.6 kb) coordinate (kb)")
 axD.set_title("Alignment coverage of 30 sampled iuc+ assemblies vs pSGH10", loc="left", pad=10)
-add_panel_label(axD, "d", x=-0.26, y=1.06)
 
 # Align Panel a and Panel b precisely on the exact same top horizontal baseline
 fig.canvas.draw()
@@ -301,17 +299,12 @@ posD = axD.get_position()
 posCB = cbA.ax.get_position()
 cbA.ax.set_position([posA2.x1 + 0.012, posA2.y0, posCB.width, posA2.height])
 
-# Exact shared top baseline for a/b titles and a/b badges
+# Exact shared top baseline for a/b titles, plus exact 2x2 grid alignment for a/b/c/d badges
 y_top_title = posB.y1 + 0.016
-y_top_badge = posB.y1 + 0.018
 fig.text(posA2.x0, y_top_title, f"fineSTRUCTURE linked co-ancestry (n = 245, c = {cfactor_val:.4f}, {fold_enrich:.1f}×)",
          fontsize=10.4, fontweight="bold", color=INK, ha="left", va="bottom")
 fig.text(posB.x0, y_top_title, "Exploratory matched no --aln TreeTime tMRCAs (with 95% CIs)",
          fontsize=10.4, fontweight="bold", color=INK, ha="left", va="bottom")
-# Match x-offset of a/c badges and b/d badges cleanly
-x_left_badge = posC.x0 - 0.24 * posC.width
-x_right_badge = posD.x0 - 0.26 * posD.width
-fig.text(x_left_badge, y_top_badge, "a", fontsize=14.0, fontweight="bold", color=INK, ha="left", va="bottom")
-fig.text(x_right_badge, y_top_badge, "b", fontsize=14.0, fontweight="bold", color=INK, ha="left", va="bottom")
+align_2x2_panel_labels(fig, axA, axB, axC, axD, y_top=y_top_title - 0.001)
 
 save_figure(fig, "results/figures/Fig7_ST15_coancestry_dating_dissemination_plasmid")
