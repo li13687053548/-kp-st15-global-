@@ -137,8 +137,6 @@ cbA = fig.colorbar(imA, ax=axA, fraction=0.044, pad=0.03)
 style_colorbar(cbA, "log10(relative co-ancestry)")
 axA.text(0.5, -0.055, "fineSTRUCTURE v4.1.1 linked haploid (-s2chunksperregion 10): K = 103 pops (98.1% sublineage-pure)",
          transform=axA.transAxes, ha="center", va="top", fontsize=7.6, color=CHARCOAL)
-axA.set_title(f"fineSTRUCTURE linked co-ancestry (n = 245, c = {cfactor_val:.4f}, {fold_enrich:.1f}×)", loc="left", pad=44)
-add_panel_label(axA, "a", x=-0.26, y=1.18)
 
 # ==============================================================================
 # Panel b: Exploratory Matched No---aln TreeTime (n = 859, 95% CIs, Δ <= 0.08 yr vs n = 857)
@@ -187,8 +185,6 @@ axB.invert_yaxis()
 axB.set_xlim(1980.0, 2033)
 axB.set_ylim(len(timeline) + 0.55, -0.75)
 axB.set_xlabel(r"Calendar year (TreeTime n = 859, $9.98 \times 10^{-5}$ subs/poly-site/yr)")
-axB.set_title("Exploratory matched no --aln TreeTime tMRCAs (with 95% CIs)", loc="left", pad=12)
-add_panel_label(axB, "b", x=-0.36, y=1.06)
 axB.grid(axis="x")
 axB.set_axisbelow(True)
 leg_b = [
@@ -288,5 +284,34 @@ axD.spines["left"].set_visible(False)
 axD.set_xlabel("Reference plasmid pSGH10 (CP025081.1, 231.6 kb) coordinate (kb)")
 axD.set_title("Alignment coverage of 30 sampled iuc+ assemblies vs pSGH10", loc="left", pad=10)
 add_panel_label(axD, "d", x=-0.26, y=1.06)
+
+# Align Panel a and Panel b precisely on the exact same top horizontal baseline
+fig.canvas.draw()
+posA = axA.get_position()
+posB = axB.get_position()
+# Shift axA down slightly so its rotated column labels sit neatly below the shared top header line,
+# while aligning axA's and axB's bottoms cleanly.
+new_hA = posA.height * 0.90
+axA.set_position([posA.x0, posB.y0, posA.width * 0.90, new_hA])
+fig.canvas.draw()
+posA2 = axA.get_position()
+posC = axC.get_position()
+posD = axD.get_position()
+# Keep colorbar tightly attached to resized axA
+posCB = cbA.ax.get_position()
+cbA.ax.set_position([posA2.x1 + 0.012, posA2.y0, posCB.width, posA2.height])
+
+# Exact shared top baseline for a/b titles and a/b badges
+y_top_title = posB.y1 + 0.016
+y_top_badge = posB.y1 + 0.018
+fig.text(posA2.x0, y_top_title, f"fineSTRUCTURE linked co-ancestry (n = 245, c = {cfactor_val:.4f}, {fold_enrich:.1f}×)",
+         fontsize=10.4, fontweight="bold", color=INK, ha="left", va="bottom")
+fig.text(posB.x0, y_top_title, "Exploratory matched no --aln TreeTime tMRCAs (with 95% CIs)",
+         fontsize=10.4, fontweight="bold", color=INK, ha="left", va="bottom")
+# Match x-offset of a/c badges and b/d badges cleanly
+x_left_badge = posC.x0 - 0.24 * posC.width
+x_right_badge = posD.x0 - 0.26 * posD.width
+fig.text(x_left_badge, y_top_badge, "a", fontsize=14.0, fontweight="bold", color=INK, ha="left", va="bottom")
+fig.text(x_right_badge, y_top_badge, "b", fontsize=14.0, fontweight="bold", color=INK, ha="left", va="bottom")
 
 save_figure(fig, "results/figures/Fig7_ST15_coancestry_dating_dissemination_plasmid")
