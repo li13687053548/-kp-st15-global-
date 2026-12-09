@@ -1,0 +1,501 @@
+﻿uuid	name	BioSample	BioProject	ST	year	country	reported_date	source	QC_verified	included	status	call	call_reason	error
+5p1bKJg9XX9M92nt1hnumH	SAMD00499657	SAMD00499657	PRJDB10842	37	2020	JP	2020-02-26		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+p1x3zM5tEGURciWqYbftbR	SAMN06438671	SAMN06438671	PRJNA376414	2570	2014	US	2014-09-28	respiratory	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+x2njvo5aG6whzVbTbnXFvb	SAMN08579634	SAMN08579634	PRJNA433394	258	2014	US	2014		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+eVWM8jsDqQqEL7sMoYMVC2	SAMEA113935097	SAMEA113935097	PRJEB63349	15	2017	ES	2017	clinical material	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+bN4WTofLY8cAWG6LPZ1quM	SAMN16828097	SAMN16828097	PRJNA288601	219	2020	US	2020		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+cXXrabaf5DvuBPSGJKuzh3	SAMN43288956	SAMN43288956	PRJNA288601	258	2024	US	2024		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+9vQLuyFcBNru3aUHV5Rz3f	SAMN11399728	SAMN11399728	PRJNA532291	16	2018	TH	2018-03-21		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+7zXwpz9tCz9BQ7vpA1r5co	SAMN34998221	SAMN34998221	PRJNA288601	1440	2018	US	2018	urine	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+fh4M2ynawwkpe9bESyogqC	SAMEA5753786	SAMEA5753786	PRJEB29143	3293	2016	SN	2016	faecal	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+taWz6h7FDsU4tomWQ24SXo	SAMN26368988	SAMN26368988	PRJNA777643	485	2020	AU	2020		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+hYnzwS3ESDw3ju41YD4vq4	SAMN29883914	SAMN29883914	PRJNA353728	709	2021	CN	2021-08-08	blood	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+6WVGSj5RceTyCkGaWFmNaQ	SAMN06437679	SAMN06437679	PRJNA376414	14	2013	US	2013-04-29	urine	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+aTo93TQaPbycRVz7HqZ41b	SAMN15868813	SAMN15868813	PRJNA658369	258	2016	US	2016-01-01	wound	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+2xhM1ctfQjB94XAvfpfomk	SAMN56449461	SAMN56449461	PRJNA1193862	147	2024	IT	2024-12-20		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+wmaeJQ8KNBF8htDfn2aqfy	SAMN51121049	SAMN51121049	PRJNA288601	147	2025	US	2025		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+vgMDK9oZgF2SU8CgVxgg3f	SAMN32676125	SAMN32676125	PRJNA922900	873	2020	NO	2020	caecal	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+g8t3FCVswVJZJxSwYxeFDH	SAMN50265585	SAMN50265585	PRJNA288601	307	2025	US	2025		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+4MaNwtmv9ehp8fqNts1msM	SAMN07503077	SAMN07503077	PRJNA397262	258	2014	AU	2014-07-19	rectal swab	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+ugVRn1dgmRkTnF2wKtD7Yd	SAMN44473634	SAMN44473634	PRJNA288601	6849	2024	US	2024		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+wtQXfihoqRUSq8vJbNMgxp	SAMN36340102	SAMN36340102	PRJNA288601	4843	2023	US	2023		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+sq6gT4Hizu4xqd8zfqiUGn	SAMEA117985932	SAMEA117985932	PRJEB80567	337	2020	CO	2020-05-16		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+d4Hrk7yLfmq2NytvVyzCVw	SAMN48972101	SAMN48972101	PRJNA1274034	13	2021	GH	2021-10-28		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+p29LT5j9fJYdQxVL3eofMd	SAMEA118365138	SAMEA118365138	PRJEB89896	147	2023	LV	2023-11-01		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+oWPtg5na652hDEgBr8oASu	SAMN25413130	SAMN25413130	PRJNA796569	11	2018	CN	2018-11-30		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+oYdyfmyw8WUqnog491r63u	SAMEA4781397	SAMEA4781397	PRJEB27342	45	2018	IT	2018-01-26		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+cgDU8mQpcGAytLLmNURnEe	SAMEA111436058	SAMEA111436058	PRJEB56146	48	2021	NO	2021	rectal sample	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+1y41r3AepuNua9VTvF6uc4	SAMN56512237	SAMN56512237	PRJNA1438095	660	2024	TW	2024-07-10		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+2R9dQZgKvpQ1ZwcPnD735q	SAMN40578621	SAMN40578621	PRJNA288601	45	2024	US	2024		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+npKFuUqfezfcG1TQU7zCVE	SAMD00501142	SAMD00501142	PRJDB10842	219	2019	JP	2019-07-29	urine	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+1jeDNwjwHXbi1JBpNZpXry	SAMN16878192	SAMN16878192	PRJNA288601	4843	2019	US	2019	blood isolate	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+dSL8NCKfsA5FQpP1sbVDKX	SAMEA118365144	SAMEA118365144	PRJEB89896	147	2023	LV	2023-12-12		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+4f2CgtRj3q655S7cJ1NFox	SAMN52880239	SAMN52880239	PRJNA1347394	502	2021	NL	2021-08-05		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+bqXeQHgX6BvCHLrkh6TZWi	SAMEA103956507	SAMEA103956507	PRJEB20234	258	2013	DE	2013-01-13	fecal samples	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+8CvzYJvJfFdE5rYVTSmcGp	SAMN46375947	SAMN46375947	PRJNA674961	29	2018	AU	2018		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+ohqRfcEgkpCmZhii9wonzR	SAMEA12008987	SAMEA12008987	PRJEB49056	258	2017	FR	2017-11-28		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+39o9NMNGjrezRgYY9DDsJw	SAMN15813795	SAMN15813795	PRJNA656934	147	2017	QA	2017-01-03	urine	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+foWFGdvrC8TUV7XmeD4DoT	SAMN24020279	SAMN24020279	PRJNA788733	25	2014	GB	2014-09-29		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+sNaDg4AmckxqXbMQxk1kkK	SAMN14589621	SAMN14589621	PRJNA624912	231	2019	KW	2019-07-01	screening	True	1	detected_reported	iuc 5	reported_detection_not_functional_integrity	
+bmCuJmQjxW7Nkaro9KAuJB	SAMN32644150	SAMN32644150	PRJNA922161	493	2020	US	2020-08		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+fPhzUXVwvbT9E9Qv3C1T6k	SAMEA3381158	SAMEA3381158	PRJEB9327	514	2011	DE	2011		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+m95NqHHJUgqp2fW19chw4b	SAMD00498167	SAMD00498167	PRJDB10842	211	2019	JP	2019-10-19	sputum	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+sAM6QSUtDHZgbqiYyqriam	SAMN41072978	SAMN41072978	PRJNA962904	14	2019	KE	2019-11-20		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+qWZXyG2LkVFrj8hHwkMjgD	SAMD00138047	SAMD00138047	PRJDB5929	16	2017	TH	2017-03-16		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+gNEr9rx2vciyY2nQHwDUxM	SAMN32008791	SAMN32008791	PRJNA896194	2440	2022	US	2022-10-04		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+sn68YVas57wBhHXKRgMrVe	SAMN12745825	SAMN12745825	PRJNA415194	258	2015	US	2015		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+op95CRtM5tEtkhT2dhdS1j	SAMN47342783	SAMN47342783	PRJNA288601	147	2025	US	2025		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+boVPdhUHXmUzRTYaayXbXM	SAMN06437313	SAMN06437313	PRJNA376414	14	2012	US	2012-06-14	urine	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+2zpxevfJxnnh6YDHd4HwRX	SAMN56512728	SAMN56512728	PRJNA1438095	11	2016	TW	2016-12-05		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+ifhyXc7EUC6KNCXdQ36CYN	SAMN36429832	SAMN36429832	PRJNA288601	258	2019	US	2019-08-14		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+aiXiBoQy2detonWLEk39mn	SAMN24020411	SAMN24020411	PRJNA788733	11	2015	GB	2015-10-23		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+phe4T6q5S2BCDN5QegqX2G	SAMN14055434	SAMN14055434	PRJNA604910	462	2017	GB	2017-04-18	sink drain aspirate	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+6iVgGCpa2k6isRJ7jz7fmb	SAMEA113935142	SAMEA113935142	PRJEB63349	512	2016	ES	2016	clinical material	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+1UYCiAa3mVnSiesJFRTeWn	SAMN31262910	SAMN31262910	PRJNA857533	20	2017	AU	2017		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+hVcgUs3AZUhe5fbDJe4ggY	SAMEA111435691	SAMEA111435691	PRJEB56146	340	2015	NO	2015		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+hHY3wpU5mLSMEUC5FJgj7j	SAMN46860533	SAMN46860533	PRJNA1219236	11	2022	CN	2022-10-29		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+1n5wzzCVnkFYvbvKC4nbnx	SAMN07525534	SAMN07525534	PRJNA396774	492	2017	US	2017-02-11		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+fsQUXVfmVVAwLee7Z9uDC6	SAMN33304699	SAMN33304699	PRJNA288601	147	2022	US	2022	urine	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+5oGgQhGTFGEJR5LuW782Mj	SAMN37755866	SAMN37755866	PRJNA1026663	323	2021	AU	2021		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+6ECXE1LPH4WhE5yojvhMup	SAMEA110371271	SAMEA110371271	PRJEB38289	147	1995	PT	1995	lisbon	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+6JQhxtHaqZd321aUmiZTjV	SAMN52463256	SAMN52463256	PRJNA1004324	512	2025	US	2025-06-02		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+eHkaR2apLuDqXmzi54RzUY	SAMN18977182	SAMN18977182	PRJNA686897	258	2019	US	2019		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+bRUzAT798XTNpXnmuTb9rT	SAMN18913949	SAMN18913949	PRJNA725484	147	2020	IT	2020-07-15	surveillance	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+uf5vBzDHJxdzq85nv36tvW	SAMN56512657	SAMN56512657	PRJNA1438095	86	2020	TW	2020-02-01		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+oyP6RWoya8MLthm2KHyc3M	SAMN46443109	SAMN46443109	PRJNA288601	405	2024	US	2024		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+kp8xNFkjyodVKXDt2TPHPL	SAMEA104590279	SAMEA104590279	PRJEB24970	1047	2014	KH	2014-02-03	swab	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+7FJtjYo7FFrwcXSQ3XjEgM	SAMN07436570	SAMN07436570	PRJNA323522	23	2013	CN	2013-01-01	sputum	True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+3VdFGxWg9Ae6QxxLxNxsR7	SAMN18913861	SAMN18913861	PRJNA725484	147	2019	IT	2019-08-06		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+3CZ4qiydobTPp3y9w935sK	SAMN28669116	SAMN28669116	PRJNA797179	309	2018	AU	2018-04-25	rectal swab	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+oabcWxjBNfHBsm9md11Maw	SAMN26101468	SAMN26101468	PRJNA325243	147	2019	US	2019-07-23		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+9ABDRgCSSdmGLq9NoiuqRg	SAMEA12009029	SAMEA12009029	PRJEB49056	101	2017	FR	2017	stool	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+48imSLDkCwm4Mtbbdvvu8R	SAMEA9454225	SAMEA9454225	PRJEB39943	4835	2019	NL	2019		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+4EDr5EurUmFbhzL5RAhf7A	SAMN50585929	SAMN50585929	PRJNA1305037	11	2019	US	2019		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+5VbqPwmyVCCjCNdRc9V5Se	SAMN27570527	SAMN27570527	PRJNA288601	14	2022	US	2022-03-15		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+3tQrgtutnThh7GhSrDjD1p	SAMN16615245	SAMN16615245	PRJNA603790	258	2013	US	2013-06-08		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+b6SDeuULcPoeY1zJps7kD9	SAMN02581342	SAMN02581342	PRJNA234209	258	2013	US	2013	urine	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+8qZxhcw16CL8DLWhrDFnqn	SAMN29188153	SAMN29188153	PRJNA845975	16	2021	BD	2021-10-20		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+mKdGrjh3vc5YXB4U68379x	SAMEA9454461	SAMEA9454461	PRJEB39943	215	2019	IT	2019		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+32WBj75wZA532hnNCHzDB9	SAMN46787415	SAMN46787415	PRJNA962904	219	2020	CL	2020		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+eg3tWQ1Psteoh88DZeYsUy	SAMN45919112	SAMN45919112	PRJNA1175467	307	2019	ZA	2019-10-05		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+iqpVK4GfTjEcaR4oGe6vvP	SAMN18085796	SAMN18085796	PRJNA565795	17	2018	AU	2018-01-01	rectal swab	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+sGuqJTgDzu6gWCTAeGeXhb	SAMEA118638698	SAMEA118638698	PRJEB90887	76	2023	IN	2023-12-02		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+1MJ14s5oU8kEosoLYcG3gc	SAMN42996501	SAMN42996501	PRJNA1143178	147	2023	NL	2023-10-16		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+4NzGdif3AtA5bsatNXdVzm	SAMEA5751228	SAMEA5751228	PRJEB27342	879	2017	IT	2017-08-01		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+5vU5DwrYy15Ztxzg7Ags3c	SAMN33714450	SAMN33714450	PRJNA288601	268	2023	US	2023		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+k96aYFMvRMWYrmhPyDDAZt	SAMN26101424	SAMN26101424	PRJNA325243	198	2019	US	2019-07-01		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+2wKgoaVR3S6BNtT1XJML5e	SAMN46792213	SAMN46792213	PRJNA288601	307	2024	US	2024-12-18		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+9Hi3gmJRdBbWxyFitYVS5o	SAMEA6675605	SAMEA6675605	PRJEB37779	37	2018	FI	2018-01-01	raw broiler meat	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+nk3AghKfBYyzLnvL1hEqHX	SAMEA3515088	SAMEA3515088	PRJEB10018	107	2013	IT	2013		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+u3QamUqQjFJDuGYty3iHMe	SAMEA114590666	SAMEA114590666	PRJEB68301	15	2012	ES	2012-02-19		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+13djmqqPN8p7rfnRoTAP5p	SAMEA113605296	SAMEA113605296	PRJEB48268	4280	2018	NO	2018		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+nF3ef7Mfs2v6KqLbY9qL1S	SAMEA7773611	SAMEA7773611	PRJEB42350	753	2015	NO	2015		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+uFUer5tmKAXFuYBqPWtxki	SAMN25041588	SAMN25041588	PRJNA778230	17	2018	GP	2018	human	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+sphXLVpegYCX4bGn3VPwam	SAMN37733619	SAMN37733619	PRJNA1026096	383	2019	IT	2019		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+pqFezR7YXqwBLR6YZiyrtX	SAMN54409632	SAMN54409632	PRJNA1397009	48	2020	DE	2020-02-07		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+jEz6x4dbfsh3HjYxorWptq	SAMN26366768	SAMN26366768	PRJNA810752	200	2002	AU	2002		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+b4cUdMUvoms84LsKA6kacs	SAMN16895690	SAMN16895690	PRJNA288601	258	2018	US	2018	blood isolate	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+1YibMEpkzTZUW2KNQubEah	SAMN41191621	SAMN41191621	PRJNA288601	307	2024	US	2024		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+3EaUo1B1ZP3m3gPppVuLi1	SAMEA111435997	SAMEA111435997	PRJEB56146	147	2020	NO	2020	rectal sample	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+bZpXNNvD54KtrwKufc4gs1	SAMN06437494	SAMN06437494	PRJNA376414	258	2012	US	2012-12-04		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+mVmjAxxB6bHhkTfAtu2FHk	SAMN22822721	SAMN22822721	PRJNA776891	11	2017	CN	2017-12-01		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+1s8Ku6S3jBnTcbY623NUYa	SAMEA5753531	SAMEA5753531	PRJEB29143	37	2016	MG	2016	faecal	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+9V9fJmhrAE1gazmTQCzriW	SAMEA4668439	SAMEA4668439	PRJEB26814	105	2014	VN	2014-08-07	blood	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+7grLnp7xK43aRmiCFJ2r6E	SAMN19015942	SAMN19015942	PRJNA658369	15	2017	CN	2017		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+kdv87YRZXqqCVpyEpPeE26	SAMEA6531389	SAMEA6531389	PRJEB36683	835	2018	SA	2018-05-09	human body sites or biosamples	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+pvii8TGetBMrcgAUEc8HGY	SAMN28626242	SAMN28626242	PRJNA835677	2411	2019	NO	2019		True	1	detected_reported	iuc 3	reported_detection_not_functional_integrity	
+qq5ikfMihknWCnZuYfFbA7	SAMN46159722	SAMN46159722	PRJNA1207939	147	2023	HU	2023		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+qq2jH3KNjh9i74TqTNfpje	SAMN44857249	SAMN44857249	PRJNA288601	147	2024	US	2024-01-08		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+w8sA3PSaFb6PSoQPhKuo31	SAMEA1920227	SAMEA1920227	PRJEB1272	11	2012	ES	2012	urine	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+assdhWDsVvsLSYiywBEvMx	SAMN20104179	SAMN20104179	PRJNA288601	147	2021	US	2021-01-01	urine	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+o6bUg8676enB44vzVGQEMt	SAMN28546289	SAMN28546289	PRJNA839691	11	2020	CN	2020-12-14	rectal swab	True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+bitgkC1jZ36i3oTSm6Hvex	SAMN48207000	SAMN48207000	PRJNA288601	45	2025	US	2025		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+uA3aBnAa5zXjzJqjLLSJLQ	SAMEA114110960	SAMEA114110960	PRJEB63361	2621	2018	ZA	2018		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+sY5zEGWw7sUqX5bGUH29Vs	SAMN31262973	SAMN31262973	PRJNA857533	258	2019	AU	2019		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+kcMTFuEaxx4DN2j6MPTZPw	SAMEA121932138	SAMEA121932138	PRJEB109267	17	2025	DE	2025-01-01		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+5nYKvsPiQjyHeGc71xQALd	SAMN45147678	SAMN45147678	PRJNA288601	45	2024	US	2024-03-10		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+waF8GoLPYjxrRPvDaodpty	SAMN45151745	SAMN45151745	PRJNA288601	147	2024	US	2024-06-11		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+fJqHfK9CYyNZRizziWNv83	SAMD00502018	SAMD00502018	PRJDB10842	25	2019	JP	2019-08-16	urine	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+ig8WPbKuSSGSLuwPEX3bcH	SAMN24297352	SAMN24297352	PRJNA788733	15	2014	GB	2014-04-15		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+8LBvpkjyYhehFNvpDxFFji	SAMEA118365289	SAMEA118365289	PRJEB89896	147	2023	LV	2023-03-28		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+evkoaGgWZpNkCd9b7yJ9fi	SAMN22645264	SAMN22645264	PRJNA775973	1303	2018	CN	2018-04-17		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+hyRkQqfssBexvcbcGcF881	SAMN41558502	SAMN41558502	PRJNA1070647	3157	2023	CA	2023-03-20		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+hNVh7hHfGAiCwB2QvRbpHU	SAMN03074822	SAMN03074822	PRJNA261540	253	2010	US	2010-01		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+w9ZKyL9e4MV5QXcwdFY9q4	SAMEA104414932	SAMEA104414932	PRJEB22890	307	2016	IT	2016		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+nxot9rWMn2qt7f9ptuJJk5	SAMEA5226268	SAMEA5226268	PRJEB30771	11	2015	ES	2015-01-26		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+c76CbzuLtJfu39V9d15YQx	SAMN11285817	SAMN11285817	PRJNA475751	258	2017	US	2017		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+ms6E97XEDuBqyCcE373vXk	SAMN06437334	SAMN06437334	PRJNA376414	307	2012	US	2012-07-04		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+dRv5BejA9Dk6x8yhxpShFE	SAMEA5751758	SAMEA5751758	PRJEB27342	512	2017	IT	2017-11-07		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+wjCRTaqSGSmdAz8A6YbzTZ	SAMN18977088	SAMN18977088	PRJNA686897	147	2018	US	2018		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+fSRxD4B7Pi1UVevx3wcMSe	SAMEA5751716	SAMEA5751716	PRJEB27342	321	2017	IT	2017-10-14		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+1pXcKuCNnsjgaBXaHLZ2DZ	SAMN17981742	SAMN17981742	PRJNA577535	307	2016	SG	2016		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+tgFZ2NPTCuecJYQM6Dq6Tj	SAMN15868397	SAMN15868397	PRJNA658369	791	2017	US	2017		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+tkz79HYPn86oXKKjeeHcMn	SAMN24296863	SAMN24296863	PRJNA788733	101	2014	GB	2014-12-20		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+cgJ2jaMKzvnGKk45iDdgMV	SAMEA24000418	SAMEA24000418	PRJEB19226	219	2016	TH	2016		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+94xWy2Kx7LzT9AaBPhLa69	SAMD00112508	SAMD00112508	PRJDB6407	656	2016	VN	2016		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+5vtuG6rAtHrm7LqpXeqg4B	SAMN16378184	SAMN16378184	PRJNA269675	23	2014	RU	2014-03-25	urine	True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+bsdijWtBwf4bCztupU41rc	SAMN48525069	SAMN48525069	PRJNA288601	395	2025	US	2025		True	1	detected_reported	iuc 5	reported_detection_not_functional_integrity	
+dy4khz34FbYGedNJEzcvLC	SAMN16615023	SAMN16615023	PRJNA603790	16	2012	US	2012-10-22		True	1	detected_reported	iuc 5	reported_detection_not_functional_integrity	
+pWxbD5bL1HNdfF5qG9yQg7	SAMN42764204	SAMN42764204	PRJNA288601	13	2024	US	2024		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+hA4eDFNyLqDGm6A1YtH1L5	SAMEA110371278	SAMEA110371278	PRJEB38289	17	2000	PT	2000		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+w8URKGD2ZQSAn19jtqkfrF	SAMN34098884	SAMN34098884	PRJNA952961	380	2022	FR	2022-01-01		True	1	detected_reported	iuc 2	reported_detection_not_functional_integrity	
+ky6QhAYPEnguWYHDYr8ayx	SAMN16721962	SAMN16721962	PRJNA675776	11	2016	FR	2016-01-01		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+wVxMTM7aaMThuZdgk7zc1W	SAMN27545051	SAMN27545051	PRJNA288601	258	2022	US	2022		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+xiihjBXzeCDagTf96rAPmz	SAMN33945384	SAMN33945384	PRJNA949542	323	2019	IT	2019-12		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+jyLzZph6brTT44sDaWgSTV	SAMEA8948883	SAMEA8948883	PRJEB27256	4285	2015	NO	2015		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+9tcNUSdCkxK7HMvcN5uHvP	SAMD00502474	SAMD00502474	PRJDB10842	218	2020	JP	2020-01-28		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+aWTUfgFDkNYer7xFR6Ljj7	SAMN52959887	SAMN52959887	PRJNA288601	6433	2025	US	2025		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+oW7f6H6jTfWiAisL5gydS2	SAMN07255219	SAMN07255219	PRJNA390933	395	2011	CA	2011		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+5pgBkSaZHViDXo5ca5fNne	SAMEA4773872	SAMEA4773872	PRJEB25746	11	2015	BR	2015-10	blood	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+fVUTsuw2Vt2hNsn6xEiWsW	SAMN08924047	SAMN08924047	PRJNA413541	258	2013	US	2013-08-13		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+bnBKqfqQLp4Djr8bNZ9zo6	SAMEA8997886	SAMEA8997886	PRJEB46655	252	2017	ZA	2017-01-01	clinical material	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+hNAbHE1CFUgfpByXmKGnhw	SAMEA7962799	SAMEA7962799	PRJEB42440	307	2018	ES	2018		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+n9oqPFtDzVky5H4VJ2bPoh	SAMN06218032	SAMN06218032	PRJNA479772	35	2013	US	2013	blood	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+chowEd4Xgyz87FF6kqBDRm	SAMN20951497	SAMN20951497	PRJNA757198	11	2013	ES	2013-08-05		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+bcBpvLdXRmnVbwUKou6fm3	SAMN17981738	SAMN17981738	PRJNA577535	14	2015	SG	2015		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+7iFvHdBzjy5eAjdAfSV8vk	SAMN10248935	SAMN10248935	PRJNA497126	617	2016	PK	2016-04	alcohol foam dispenser in hospital intensive care unit	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+rmvvwTAq1kaa3hLxjPPMMW	SAMEA9449636	SAMEA9449636	PRJEB46513	307	2016	ZM	2016	blood	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+1GJQGf6g5ysDyjz7JXd6L9	SAMEA13959353	SAMEA13959353	PRJEB51966	65	2016	ID	2016-04-09		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+wsDiPHAmAPLSz64oUjYDt4	SAMN25041893	SAMN25041893	PRJNA778230	5758	2019	GP	2019	environment	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+8pwQvFq5yuLaT5bWQ9faNY	SAMN06438251	SAMN06438251	PRJNA376414	307	2014	US	2014-01-15		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+aQBvkVpT15eq6wjBYsMxu4	SAMEA3357268	SAMEA3357268	PRJEB6891	340	2013	AU	2013		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+oriAqXqZMgTFdU9r9hWJJ3	SAMN13544836	SAMN13544836	PRJNA595047	1766	2014	CN	2014		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+qkP2gXyB43hqkNVbWD6jpu	SAMN08579688	SAMN08579688	PRJNA433394	258	2013	US	2013	miscellaneous body fluid	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+5nKAB1cRs93a8byMvwDG1T	SAMEA113605838	SAMEA113605838	PRJEB48268	10	2018	NO	2018		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+ukpBPgsD9J13e6ydKSZ6Lg	SAMN34190919	SAMN34190919	PRJNA288601	17	2021	US	2021	urine	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+scmDVq3cTC9PLCNgfEXJC7	SAMN17981799	SAMN17981799	PRJNA577535	15	2018	SG	2018	urinary	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+f7c99uF3fwEDKqLWQGQYn6	SAMEA8399417	SAMEA8399417	PRJEB43870	463	2018	NO	2018		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+aXmiVZoyGmEg7yp2H9r4rj	SAMN16842784	SAMN16842784	PRJNA288601	258	2019	US	2019-01-01	rectal swab	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+vRtEGm3tsyz6JgkApxnF4y	SAMN28626333	SAMN28626333	PRJNA835677	292	2019	NO	2019		True	1	detected_reported	iuc 3	reported_detection_not_functional_integrity	
+cW2ZqqUAU8PtM18n4J7DwA	SAMN09428144	SAMN09428144	PRJNA476187	307	2014	AU	2014		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+i1XGFigbBKdwjKezUqF1Jf	SAMN26369194	SAMN26369194	PRJNA777643	221	2020	AU	2020		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+jSrFUcMHyZMmYY9cmeGiJc	SAMN14640281	SAMN14640281	PRJNA626430	11	2014	ES	2014-03-21	human gut	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+kqhud3MNKZf1UTGj32ssKJ	SAMN08707462	SAMN08707462	PRJNA438157	86	2017	CN	2017-09-16		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+fbxUTNT1dApbTAXzizABDH	SAMEA110371472	SAMEA110371472	PRJEB38289	133	2011	PT	2011		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+8kEy1LNSVm9NeU5odkBJQq	SAMEA11577383	SAMEA11577383	PRJEB49326	2459	2018	CH	2018		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+3T8ZwDkTT3GBXmufrDfebf	SAMN07525496	SAMN07525496	PRJNA396774	492	2017	US	2017-01-19		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+4ucaMjmJAPM5YhpuxDFk5e	SAMEA110371267	SAMEA110371267	PRJEB38289	15	1995	PT	1995		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+855aarA7HieY18UNX6SPnR	SAMEA114126209	SAMEA114126209	PRJEB36683	1662	2021	SA	2021-08-13	clinical sample	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+rs8bYkN2iDcHcFS9rLDynm	SAMD00111765	SAMD00111765	PRJDB5929	16	2015	TH	2015-12-25		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+vVkjqCgJJyhh97XoqZxyMh	SAMN46910651	SAMN46910651	PRJNA1225923	101	2024	SI	2024		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+tkKnPGsZL653FFo2oxPq91	SAMEA7962744	SAMEA7962744	PRJEB42440	147	2018	ES	2018		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+rijFD6SmjEGPfgXiNbkBJB	SAMN46179273	SAMN46179273	PRJNA1001661	4113	2021	DE	2021		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+8azwjMhnuzxejfnxvJSRcG	SAMN38891213	SAMN38891213	PRJNA1054115	289	2018	US	2018		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+pwgNpchD6rsNk9bNncxdyU	SAMN05170192	SAMN05170192	PRJNA288601	258	2014	US	2014-02-05	urine	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+tAdJZuTtrRThtQ88SCiyDJ	SAMEA8158476	SAMEA8158476	PRJEB42440	101	2012	ES	2012-01-01	hospital fundacion de alcorcon (madrid)	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+uf4dLMpSouyn348fKyrwC5	SAMEA113934818	SAMEA113934818	PRJEB63349	512	2018	IT	2018	clinical material	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+aR67BMnMXrADDbAHea2G2U	SAMEA12940618	SAMEA12940618	PRJEB50822	512	2019	ES	2019-03-29		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+3GcD2yYuF8nFsGgxf3TPrv	SAMEA4916103	SAMEA4916103	PRJEB28660	16	2013	CH	2013		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+1dYv34jEobYaDT52FE3GPY	SAMN35578103	SAMN35578103	PRJNA979006	11	2019	CN	2019-03-19		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+8xNRjM1wHKqAbDTyWBVJfs	SAMN15355649	SAMN15355649	PRJNA641536	3003	2017	VN	2017-04		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+7WXr9CDaogXX3mcfFVhNTJ	SAMEA8263606	SAMEA8263606	PRJEB39943	39	2019	GR	2019		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+1etqC3v2gJb8Vwfxw3GUYT	SAMEA113934636	SAMEA113934636	PRJEB63349	11	2018	GR	2018	clinical material	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+cvM3SWiTmTK5srmYs6WqE3	SAMN12774306	SAMN12774306	PRJNA564424	258	2010	GB	2010-10-07		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+mNrDYYQ7nvsxK1nituureD	SAMN52880260	SAMN52880260	PRJNA1347394	6655	2021	NL	2021-09-12		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+8FNNZccCpY8x3u2paR87jV	SAMN45148890	SAMN45148890	PRJNA288601	147	2024	US	2024-03-30		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+eXVr4zKeKSLghMF2wAMG9U	SAMN53416322	SAMN53416322	PRJNA962904	1119	2020	BW	2020		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+sjMw2BzEis9WvrfwSBS3F3	SAMN19242032	SAMN19242032	PRJNA730821	307	2017	GM	2017	skin	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+dhe5PX4tViXPDB3rNm2ngn	SAMN06438350	SAMN06438350	PRJNA376414	6616	2014	US	2014-03-26		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+peE8cztzj4VudiMRhgyjfC	SAMN52044502	SAMN52044502	PRJNA1336245	11	2022	CN	2022		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+nNjKQNgW9qZTJd4eT8VhKT	SAMN40406706	SAMN40406706	PRJNA1086631	66	2024	AU	2024-02-01		True	1	detected_reported	iuc 2	reported_detection_not_functional_integrity	
+2h3Zpnyj9RzKJ4s92vDiMw	SAMN20951476	SAMN20951476	PRJNA757198	11	2014	ES	2014-06-03		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+h9DBbQC6No3gGVFHc8Y7Ky	SAMN29188347	SAMN29188347	PRJNA845975	340	2011	BD	2011-03-12		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+4yvfyKzDWP7FmrkAPt3sH5	SAMN48109012	SAMN48109012	PRJNA1004324	14	2025	US	2025-04-08		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+vA8KUs7qPLPQWYEsE6fGqP	SAMEA113605604	SAMEA113605604	PRJEB48268	2426	2018	NO	2018	blood	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+5kaPqrZTB12nRvc6pdpZ2L	SAMD00492895	SAMD00492895	PRJDB9036	101	2021	JP	2021-12-08		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+setRKnDPTbRWLZo3sAqGQW	SAMN32083149	SAMN32083149	PRJNA288601	147	2022	US	2022-10-25	urine	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+jHk93DMu1MQnahZGxEDpqw	SAMN46179274	SAMN46179274	PRJNA1001661	416	2021	DE	2021		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+ienTvKNvjEXXYCDagKqi5J	SAMN42996438	SAMN42996438	PRJNA1143178	147	2019	NL	2019-09-03		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+eEECh55sANuUuFgbMnrsbK	SAMN12886372	SAMN12886372	PRJNA575579	11	2019	CN	2019-01-01		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+x59V852mgAeG3xJjGHLDZh	SAMEA110371489	SAMEA110371489	PRJEB38289	15	2011	PT	2011	lisbon	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+povVq8esQXF4Yw9NSUHp7Y	SAMN53415993	SAMN53415993	PRJNA962904	1119	2020	BW	2020		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+vZNVCG4NgHodXVp9TnptZm	SAMEA3538534	SAMEA3538534	PRJEB10018	512	2014	IL	2014-03-14	lower respiratory tract secrection	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+9W9RUckPNzYfwS64FFuoC7	SAMN48953034	SAMN48953034	PRJNA1273658	395	2023	IN	2023-09-11		True	1	detected_reported	iuc 5	reported_detection_not_functional_integrity	
+vEno3nQQ5Pamx2fEUE6kPx	SAMN51608680	SAMN51608680	PRJNA1331570	11	2025	CN	2025-02-25		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+6D9WBC55er9qxtzcWCcswu	SAMN19016506	SAMN19016506	PRJNA658369	258	2018	US	2018		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+rczENWM2thXoFpMpoKUft8	SAMN26369180	SAMN26369180	PRJNA777643	3153	2020	AU	2020		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+hBgaQaX8No5U6CabDb8vuo	SAMN06438461	SAMN06438461	PRJNA376414	307	2014	US	2014-06-01	urine	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+vfgJcxXaAPskiryQZEDUoB	SAMD00397228	SAMD00397228	PRJDB12116	34	2016	JP	2016-10-26		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+qNwZFyhzCLkNCrag2XPXMG	SAMN44694933	SAMN44694933	PRJNA1127607	16	2022	US	2022-07-16		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+7BbgqA8GXP2TNpfFnuhMQr	SAMEA110371425	SAMEA110371425	PRJEB38289	37	2009	PT	2009		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+rzE1NfvMjXhA8NPoxNsnDz	SAMEA3357018	SAMEA3357018	PRJEB6891	1621	2013	AU	2013		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+1XY7US8EsVGq6y1bsPjR5c	SAMN12745517	SAMN12745517	PRJNA415194	258	2014	US	2014		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+ejhm9bZR89LTs3Hx9ycYpo	SAMN25144468	SAMN25144468	PRJNA288601	307	2021	US	2021		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+gUNe6zLRnRcQ9nuBxGThnt	SAMEA2273679	SAMEA2273679	PRJEB5065	834	2006	GB	2006		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+i5opSJjhAXNyRnNqGBo4Gj	SAMN18976966	SAMN18976966	PRJNA686897	14	2016	US	2016		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+uq96UL7DU6GuU47XYjpsXn	SAMEA120639208	SAMEA120639208	PRJEB104476	147	2024	IN	2024-09-24		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+pSg4u13XWcsenwttGttwE7	SAMEA7556455	SAMEA7556455	PRJEB41225	437	2016	BR	2016	blood	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+w8WLHChXQYP3Xd4SHzzw8a	SAMEA7773984	SAMEA7773984	PRJEB42350	704	2015	NO	2015-01-01	faeces	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+epDjRmkFWAD3ZYGzDg7yoM	SAMN16233237	SAMN16233237	PRJNA611540	258	2017	US	2017		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+hbXakKzuQHy1KW4YfBAJSh	SAMEA117984584	SAMEA117984584	PRJEB87282	441	2021	ML	2021-10-16		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+cvvCQnrrujUQeL89qKR6uv	SAMEA8948799	SAMEA8948799	PRJEB27256	10	2015	NO	2015		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+5ZueoENqHoHe4wx7n2qiXF	SAMN18976980	SAMN18976980	PRJNA686897	258	2016	US	2016-01-01	rectal	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+oLgJ5tsAg2274jzwhyB28E	SAMN37305550	SAMN37305550	PRJNA288601	147	2023	US	2023-05-09		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+4tsGpbZpRqrdPxTKgkcDTe	SAMN16842823	SAMN16842823	PRJNA288601	4843	2019	US	2019	blood isolate	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+vJoN666PHuG7sGCwurPsc5	SAMN05213496	SAMN05213496	PRJNA308116	15	2013	PK	2013	body fluid	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+t4bLKWbaLH9PweSs4bx7Hx	SAMN45148900	SAMN45148900	PRJNA288601	45	2024	US	2024-03-31		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+vvHyCZyPGg2xKxRckDfbjq	SAMN25722275	SAMN25722275	PRJNA804332	39	2019	KE	2019-04-05		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+g7giQX6aooHJMTG47jYBom	SAMEA8065755	SAMEA8065755	PRJEB42440	11	2018	ES	2018		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+9JSxBasvBWjNLSmnMVMYpf	SAMEA12055364	SAMEA12055364	PRJEB49683	395	2016	RU	2016-02-27		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+gS6d8VC23sWM9zLqAbR1yr	SAMN46860348	SAMN46860348	PRJNA1219236	11	2021	CN	2021-11-20		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+g8b9bEfEB2shovE9Do4SJh	SAMN26417552	SAMN26417552	PRJNA288601	258	2021	US	2021-01-01	rectal swab	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+aH2pxqb6LEQ2UXoUH18xoj	SAMEA3538525	SAMEA3538525	PRJEB10018	4	2014	IL	2014		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+q3ajUezc9hE7Pwp5NKj4EX	SAMN10390543	SAMN10390543	PRJNA503964	39	2011	TZ	2011		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+q9A8F9bPCze7ULHVvJrcRM	SAMN22329155	SAMN22329155	PRJNA288601	941	2021	US	2021-01-01	urine	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+6PJJQWmCtNiFBdX3GkDWyR	SAMEA3538612	SAMEA3538612	PRJEB10018	3660	2014	IT	2014-04-24	urine	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+9LyduhHA6qpCK8vhCMYokn	SAMN16558097	SAMN16558097	PRJNA288601	36	2017	US	2017		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+4uBNeNNPer1iiRgLPqMovt	SAMN36430961	SAMN36430961	PRJNA994484	493	2021	CN	2021-09		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+b83j6gAWfrmmGQt2C2tww6	SAMEA111505725	SAMEA111505725	PRJEB56918	11	2020	PY	2020-11-23	urine	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+rgyd9ipZY5ZcTCXegCR32a	SAMD00500807	SAMD00500807	PRJDB10842	307	2020	JP	2020-04-17		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+rA62mtZeUBTBsP2jRFShgG	SAMN45881438	SAMN45881438	PRJNA1199555	101	2024	IT	2024-06-26		True	1	indeterminate		request_or_parse_failed	timeout: The read operation timed out
+tdjnguecTujA2Uo84MSxZf	SAMEA8664737	SAMEA8664737	PRJEB35248	461	2016	SE	2016		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+dtVW8ATm8CCwKzTkP5EWJd	SAMEA3538957	SAMEA3538957	PRJEB10018	11	2013	ES	2013-12-30	blood	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+cd9Aw6uEiRpuuoiEKZxjTw	SAMN08382756	SAMN08382756	PRJNA431029	405	2011	SG	2011-10-06	blood	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+wV3JjjJCUJs1eZ1B1YHtqY	SAMN12774563	SAMN12774563	PRJNA564424	48	2014	GB	2014-07-21		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+mDFsVncqm28Vj242goqdwS	SAMEA118567032	SAMEA118567032	PRJEB90555	15	2006	BD	2006		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+cAdqHotoj1RfnVaz5vbXiN	SAMN19658408	SAMN19658408	PRJNA736690	20	2008	CA	2008-12-31		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+a2WD6z6RcJdRGoJTyA3yzt	SAMN36342696	SAMN36342696	PRJNA288601	258	2023	US	2023		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+p4X4L2St1XsdXxamxWYYYY	SAMEA114110913	SAMEA114110913	PRJEB63361	2621	2018	ZA	2018	clinical material	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+rQAC9uaqCQymXUxiu4nCbw	SAMEA5753737	SAMEA5753737	PRJEB29143	3157	2016	SN	2016	faecal	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+edkS3apY93SJL2WTzw3YDy	SAMN26369112	SAMN26369112	PRJNA777643	592	2020	AU	2020		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+mYgNySNFxGhT4x2g1tTSi3	SAMN20121913	SAMN20121913	PRJNA744890	15	2019	IN	2019-03-12		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+5DaFbbKwiYuTHakaxP6EvC	SAMEA3538778	SAMEA3538778	PRJEB10018	15	2013	HU	2013-11-23	blood	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+v9oPJ5nSX4BZ5FEJaKFMB7	SAMEA3673063	SAMEA3673063	PRJEB10018	327	2013	GB	2013		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+9kYHUtXUtJhVXEwFU5EWWL	SAMEA4531916	SAMEA4531916	PRJEB17615	147	2013	PH	2013-04-08	blood	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+tQy174fi74zUosx2NWt6We	SAMN14345058	SAMN14345058	PRJNA604975	490	2017	GB	2017-04-27	clinical sample	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+rf6awTCkaJJBc1dZ2zYExE	SAMEA12055300	SAMEA12055300	PRJEB49683	395	2014	BY	2014-12-11	vaginal swab	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+1Purdmn9CAHkjd1sh6xJ9Y	SAMN05770915	SAMN05770915	PRJNA342893	11	2013	ID	2013-03-15		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+bEURHXoycBGBtuBLePQQaL	SAMN07212894	SAMN07212894	PRJNA288601	258	2014	US	2014-05-06		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+6z8WsvtBz9Uo6nwoY5U3rk	SAMN34172645	SAMN34172645	PRJNA288601	258	2023	US	2023		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+n8a2v786mB4cWBrypjfFr9	SAMN46200548	SAMN46200548	PRJNA1200291	20	2023	ZA	2023-03-21		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+x1MM8ACP7ubKECxv3MrD6z	SAMN48599406	SAMN48599406	PRJNA1265413	1427	2019	KE	2019-07-16		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+hh2mdQd3iPKWdGi8zqhbwS	SAMD00500913	SAMD00500913	PRJDB10842	716	2019	JP	2019-10-31	drained fluid	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+i8tFFLib7hegNZVAC91ovw	SAMEA2273680	SAMEA2273680	PRJEB5065	101	2006	GB	2006	blood	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+53KzJMESdELTHRsn9L55v9	SAMN13620017	SAMN13620017	PRJNA596368	3248	2019	NL	2019-05-26		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+h3RfcChhdxauzfmGiqruk9	SAMN53842513	SAMN53842513	PRJNA1369306	23	2023	ZA	2023-11-22		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+gHbx2GnXs3UmcxzVcAGXeZ	SAMN06812575	SAMN06812575	PRJNA339843	258	2012	US	2012	blood	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+bDWUBE7es8Y6TJnf42X6yX	SAMN44652778	SAMN44652778	PRJNA288601	392	2024	US	2024		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+4CGGzJwRFpohKajTjogJ6t	SAMD00501851	SAMD00501851	PRJDB10842	29	2019	JP	2019-10-18		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+sUtnAnEKxJGnZDWUVx5jLB	SAMN45084161	SAMN45084161	PRJNA288601	45	2024	US	2024-02-19		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+qFXHkJiBWfCtMGBag5e2Zs	SAMN32676121	SAMN32676121	PRJNA922900	661	2020	NO	2020	caecal	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+pUGowGuEt9PZ8ZmzgNZN6X	SAMN12774265	SAMN12774265	PRJNA564424	588	2011	GB	2011-08-19		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+9Pg6vsSPCJT7j31ezn88MV	SAMN26422296	SAMN26422296	PRJNA789336	2096	2018	TR	2018-08-23	bloodstream	True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+g6FZR6aQ4VaaFa4n7FZ2Rz	SAMN18913912	SAMN18913912	PRJNA725484	147	2019	IT	2019-12-03	surveillance	True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+xpE2fbyFyBek2ddqrmv8mn	SAMEA9454561	SAMEA9454561	PRJEB39943	307	2019	IT	2019		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+cMCoMHyqkcXvBZp4PHAR4C	SAMD00552130	SAMD00552130	PRJDB14656	453	2015	JP	2015-02-26		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+pi6UcoUgvZGwzHdPtMx9hZ	SAMN14640256	SAMN14640256	PRJNA626430	11	2014	ES	2014-05-08		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+8g89b24KAJdBPYJPijJPua	SAMN46968752	SAMN46968752	PRJNA1226989	1493	2022	CN	2022-12-10		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+8ipqDwa1q5h5j6f3hDaDtV	SAMN06437780	SAMN06437780	PRJNA376414	258	2013	US	2013-09-12		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+i7hBTMSDtvAU4WwRXAy9Ku	SAMN06437875	SAMN06437875	PRJNA376414	258	2013	US	2013-06-18	urine	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+boN7vQuirpDekNBNGunW7e	SAMN52865770	SAMN52865770	PRJNA288601	219	2025	US	2025		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+nSF6jWvUMh7EPT1jUNED3w	SAMN26976213	SAMN26976213	PRJNA789565	2201	2017	US	2017-08-17	rectal swab	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+arommSAbdzGVQUfjw2d52D	SAMN10763111	SAMN10763111	PRJNA515630	323	2014	CZ	2014-05-29		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+jbdQTcsckUuZ1R3J4Njzw3	SAMN26976289	SAMN26976289	PRJNA789565	7364	2017	US	2017-12-11	clinical sample	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+717DT12dJ4mtbpTuP5uWkX	SAMN25989056	SAMN25989056	PRJNA768622	321	2016	GB	2016		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+3mkRCszGr8zknurg26RdFu	SAMN41073631	SAMN41073631	PRJNA962904	286	2019	KE	2019-04-23		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+jjKygwkseRQBMn6gSpEtFY	SAMEA113935023	SAMEA113935023	PRJEB63349	437	2018	RS	2018	clinical material	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+jbrAmUsHWq2tT7a1bbUuzQ	SAMN06438933	SAMN06438933	PRJNA376414	307	2015	US	2015-03-02		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+rkkCQidzjiN9pfbD1AjPLs	SAMN49975360	SAMN49975360	PRJNA288601	14	2025	US	2025		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+9255uyYEoNHGD3q387dziF	SAMN15374761	SAMN15374761	PRJNA641987	372	2014	MW	2014-02		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+3mKsHTQqbGZVGMmYqpLj4W	SAMN29204933	SAMN29204933	PRJNA845975	152	2006	BD	2006-07-03		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+7EKhJG9NvpfCdCE6QrB78s	SAMEA13959339	SAMEA13959339	PRJEB51966	13	2016	MY	2016-04-10	whole mouth swab	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+9HsXFarjWqnFLpM2r7boqq	SAMN04102434	SAMN04102434	PRJNA296699	258	2015	US	2015	rectal swab	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+wovy7pMDXWks8biYo7z6nF	SAMN06437184	SAMN06437184	PRJNA376414	258	2012	US	2012-01-25	blood	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+xeAdmhQ5VoeSAmEZNdV59Z	SAMEA6428149	SAMEA6428149	PRJEB35890	14	2017	NL	2017		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+1552EBzyvM2s5swX128BT3	SAMN34352515	SAMN34352515	PRJNA288601	147	2023	US	2023	respiratory	True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+uvwSDtLHYqSzMKBpRSghXH	SAMN39259142	SAMN39259142	PRJNA288601	147	2023	US	2023-06-13		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+oQEBc5vvTByMD4UgQXUXR2	SAMN07525492	SAMN07525492	PRJNA396774	16	2017	US	2017-01-20	wound	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+wUk5sQnhnkdEy4KAAn9Z9q	SAMEA7853247	SAMEA7853247	PRJEB42440	392	2018	ES	2018		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+empmwP7WUkYqe3j7yQRHbc	SAMN18977124	SAMN18977124	PRJNA686897	147	2019	US	2019-01-01	rectal	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+sUJ2c2Acriw3Yq2HPu9DjQ	SAMEA113934833	SAMEA113934833	PRJEB63349	101	2018	IT	2018		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+9fPCxDFJpspbbUSE8mTJSE	SAMEA6081870	SAMEA6081870	PRJEB34867	86	2017	FR	2017	urine	True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+3ugpj8qgDa5ixboxVVecXT	SAMN35991930	SAMN35991930	PRJNA987754	29	2022	BD	2022-03-13		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+seXkh3z7JHQZq684p6Z8Y3	SAMN20033441	SAMN20033441	PRJNA529744	11	2017	AU	2017		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+mzCHf9ZAE8Cgd9gN9SfbcW	SAMEA5751855	SAMEA5751855	PRJEB27342	5145	2017	IT	2017-11-06		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+k9p7xBptsJG25UJSgcXQ7v	SAMN55990969	SAMN55990969	PRJNA1429228	307	2022	US	2022-09-09		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+r9D3pgBoubtYj2FrKVuZdm	SAMN37851167	SAMN37851167	PRJNA1028672	11	2020	CN	2020-12-31		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+76mPHT8n1ngGsgbwFd3axu	SAMEA5753358	SAMEA5753358	PRJEB29143	964	2016	MG	2016	faecal	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+7ioP9bdb5ABmakAbeqqjL8	SAMN14669254	SAMN14669254	PRJNA288601	258	2019	US	2019	rectal swab	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+sAfJdLXoHFdNKDp2ZFpZaw	SAMN30871535	SAMN30871535	PRJNA857686	14	2020	US	2020-09-22		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+172UmYrdw6nkqwbV9A8YDU	SAMEA104590238	SAMEA104590238	PRJEB24970	163	2014	KH	2014-03-05	swab	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+gcPWY8W9hdEg5nwcBfyZPq	SAMN15868872	SAMN15868872	PRJNA658369	147	2017	US	2017		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+874ywJb2VQsvzpfrUpr44B	SAMEA117993907	SAMEA117993907	PRJEB72521	395	2025	SK	2025-03-11		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+35ptR6L2iFbsXo1kpBRrhs	SAMEA110063274	SAMEA110063274	PRJEB53419	11	2018	IL	2018	clinical material	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+sznXakgH3G38SbsoyGbS5k	SAMEA9454117	SAMEA9454117	PRJEB39943	101	2019	IT	2019		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+5GnUhTNVw5vGLHePrLF5tp	SAMEA11351111	SAMEA11351111	PRJEB48990	6166	2018	GB	2018-01-01	urine	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+wHua3bqRFfokhGHTDczPEM	SAMEA8948863	SAMEA8948863	PRJEB27256	200	2015	NO	2015	blood	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+ddTfbYKZihpmZa74x7VaUJ	SAMN26422397	SAMN26422397	PRJNA789336	2096	2019	TR	2019-05-10	bloodstream	True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+u33qDveqf4X7YiMoj5r8L3	SAMN13264853	SAMN13264853	PRJNA589105	11	2018	CN	2018		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+inapWSvgGuaQUvZcZr1LwP	SAMN49007989	SAMN49007989	PRJNA548763	48	2022	DE	2022		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+hkhHYQtfU9gg1UPyLTUwK6	SAMEA8262954	SAMEA8262954	PRJEB39943	17	2019	GR	2019		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+mwMdpeaHmrN5W3NDBGVEZo	SAMN06438992	SAMN06438992	PRJNA376414	258	2015	US	2015-03-24	bone	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+3PRaSjoL4SWeqk3ZdTxb7o	SAMN27568262	SAMN27568262	PRJNA827103	474	2018	US	2018-03-07	blood	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+9DgmLNFtf2RvacYcAkn4GT	SAMN48972026	SAMN48972026	PRJNA1274034	15	2021	GH	2021-03-24		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+wGXdKFgAQh2zgW8EWHxsPj	SAMEA117693430	SAMEA117693430	PRJEB85553	37	2023	CH	2023		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+ctG6f1da1Cq52BKhe3yXHx	SAMN36672517	SAMN36672517	PRJNA288601	258	2023	US	2023-02-05		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+2bjXH1HDrqyNwuFxSokCFW	SAMN12342773	SAMN12342773	PRJNA529744	258	2012	AU	2012		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+uetBxfXUWe3XEVtpWoHg7L	SAMN28546295	SAMN28546295	PRJNA839691	11	2020	CN	2020-08-21	sputum	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+ovfJvRQhmb4VpnVLRnmijW	SAMN16579474	SAMN16579474	PRJNA672836	1426	2012	DZ	2012-07-11	urines	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+ae5VTbcstNBUc9c2j5DHbF	SAMN16939952	SAMN16939952	PRJNA288601	15	2018	US	2018		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+o5kwTnD79VGAunM85DoGYs	SAMEA8262261	SAMEA8262261	PRJEB39943	13	2019	PT	2019		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+i8MDrd9VccDLZxkKWZRYdy	SAMEA114110942	SAMEA114110942	PRJEB63361	2621	2020	ZA	2020		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+568cVEwHddd81zdhN9HDKF	SAMEA118567024	SAMEA118567024	PRJEB90555	711	2008	BD	2008		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+rdpE15XpBGGKZP9PFnLQfB	SAMEA5855688	SAMEA5855688	PRJEB29742	11	2017	CO	2017	drainage	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+3kZi4XAH9gCmGzVDa9S2M1	SAMN39950498	SAMN39950498	PRJNA1076808	512	2023	NL	2023-04-03		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+9B4NHJnoLWFeVazzFvY2iH	SAMEA112661817	SAMEA112661817	PRJEB59975	6510	2015	IR	2015-07-04	uc	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+6uq9qDJU5vRPL2L638Jtgn	SAMN34415812	SAMN34415812	PRJNA288601	1117	2021	US	2021		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+rDxcxC7CH1tpzQB31yqKo2	SAMN46830187	SAMN46830187	PRJNA1219236	412	2021	CN	2021-05-18		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+5znWujo4rLfoRPnRgN1TWj	SAMN32979634	SAMN32979634	PRJNA288601	14	2023	US	2023		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+i3QvFvyoZq6QytEYWGZ273	SAMEA8065850	SAMEA8065850	PRJEB42440	512	2018	ES	2018-01-01	hospital reina sofia (cordoba)	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+c2efuTTF6EiMvqakzo4GPt	SAMEA115287316	SAMEA115287316	PRJEB64632	13	2021	GH	2021-08-16		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+sPtncX5ttSYdkGckCHMUYj	SAMEA110371619	SAMEA110371619	PRJEB38289	359	2018	PT	2018		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+ndHw6D5dfdyqhVApqzfwZA	SAMN22822729	SAMN22822729	PRJNA776891	11	2017	CN	2017-12-01		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+8Wut7hKaQiaWHvRvh2aYLh	SAMN38223565	SAMN38223565	PRJNA903550	395	2022	NL	2022-10-02		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+2tLWoGnJGDSHs3VhakGLZN	SAMN18977080	SAMN18977080	PRJNA686897	147	2018	US	2018-01-01	groin	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+vrZfwnSnPRbtzUC3Pke63V	SAMEA113935284	SAMEA113935284	PRJEB63349	14	2018	TR	2018	clinical material	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+aZS4GmQEBkTv9QEhvRyE4Q	SAMN10252245	SAMN10252245	PRJNA497260	16	2017	TH	2017		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+vEA1jvLoiYoFKbLof2KB2a	SAMEA115922874	SAMEA115922874	PRJEB72521	307	2024	SK	2024-07-08		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+jCLQsp7NA4Zg9cLbparxAB	SAMEA110371312	SAMEA110371312	PRJEB38289	35	2004	PT	2004		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+aC1UtAqpTjzeUi1qLwfXuw	SAMEA110371693	SAMEA110371693	PRJEB38289	15	2018	PT	2018		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+6o5hziycVyFE8S2jKotA2N	SAMEA3531837	SAMEA3531837	PRJEB11403	11	2015	TH	2015		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+t4szhh9t6kE4vkJUVQzaQZ	SAMN12745621	SAMN12745621	PRJNA415194	1832	2015	US	2015	resp	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+pZKYLZuikSaxQkU3fETar4	SAMN16615105	SAMN16615105	PRJNA603790	13	2012	US	2012-09-28		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+7WemVBJxxBGRvgXRDLts19	SAMN07256682	SAMN07256682	PRJNA391004	23	1987	FR	1987	cervix	True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+9P3BobV8i9hDdWuzN38Qcx	SAMN10473952	SAMN10473952	PRJNA506754	11	2017	CN	2017-12-10	environmental isolate	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+hnd3ggNzioFA8oMJ5zWyqj	SAMN12250754	SAMN12250754	PRJNA553678	15	2015	US	2015-02-09	lung	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+28Ftnkw1BCLeBYCrktijxR	SAMN08399035	SAMN08399035	PRJNA431724	2502	2016	IT	2016-09		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+u5TDY7bpmwPqxg6T77wVjb	SAMEA3515180	SAMEA3515180	PRJEB10018	17	2014	IT	2014		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+12G8KULu3J41HPnbjp7Giv	SAMN45166320	SAMN45166320	PRJNA288601	45	2024	US	2024-07-02		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+45gSvJcTPtdrPge8UWtkqH	SAMN05861034	SAMN05861034	PRJNA329105	258	2016	US	2016		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+fU54pZc85EK7PoZ3DBbMMs	SAMN45709066	SAMN45709066	PRJNA288601	258	2019	US	2019		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+3TWUYBwprX6WVZWVkzZFWR	SAMN48771106	SAMN48771106	PRJNA288601	661	2025	US	2025-04-24		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+ucZ27iKLySwxExrwmjB63L	SAMN16615002	SAMN16615002	PRJNA603790	327	2012	US	2012-10-08		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+sb6w4BezoXvAyLXcQqfP12	SAMEA111504333	SAMEA111504333	PRJEB56918	258	2020	EC	2020-08-13	faeces	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+1LBkbpAyBhbHRNEjjWCaDK	SAMN52880334	SAMN52880334	PRJNA1347394	35	2022	NL	2022-01-14		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+3BSH6ZPeL6zaYwcG37pWL7	SAMN43367393	SAMN43367393	PRJNA962904	45	2021	GT	2021		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+sPHftJ4W3GRLMH48M8SQ34	SAMN11399377	SAMN11399377	PRJNA532291	16	2018	TH	2018-05-25	stool	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+1ydzXrhpkPfhVw7YddYco6	SAMD00137956	SAMD00137956	PRJDB5929	11	2016	TH	2016-10-29		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+oYzEthRguMCWTsseNPByMW	SAMN44335861	SAMN44335861	PRJNA288601	35	2019	US	2019		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+1c6s8XaugfAjzQJ7GHNGVJ	SAMN06438993	SAMN06438993	PRJNA376414	307	2015	US	2015-04-17	bile	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+9nUDrC7dva7PuiVYP4xMk6	SAMN15868801	SAMN15868801	PRJNA658369	307	2017	US	2017-01-01	urine	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+uEBDZ21Lzwa97PUweK5XVu	SAMN34078864	SAMN34078864	PRJNA288601	147	2023	US	2023	whole blood	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+cUdMq4ACbPj8Ncg2cRebJf	SAMEA9454708	SAMEA9454708	PRJEB39943	449	2019	IT	2019		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+9TeAJmApZjtiaiJrfq45Lf	SAMN50585737	SAMN50585737	PRJNA1305037	11	2018	US	2018		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+9MU4Ue3M4PNk58b7cQXAWP	SAMEA12940403	SAMEA12940403	PRJEB50822	15	2019	ES	2019-02-13		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+sQkrXS7CXLZ8NTmtjLmfEx	SAMEA7461680	SAMEA7461680	PRJEB40571	6516	2019	NL	2019-01-01		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+3NpTNJuve8PV7vxzxRz2kT	SAMN10910564	SAMN10910564	PRJNA521748	15	2016	BR	2016	bronchoalveolar lavage	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+d8FhYwPHXvZc6iJxZHATZC	SAMN10390464	SAMN10390464	PRJNA503964	13	2010	TZ	2010	faeces	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+tfBHBHziU8V8Dq9zz7JER5	SAMEA12940453	SAMEA12940453	PRJEB50822	11	2019	ES	2019-03-13	human	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+3N8vCKaFa27yQuJp3ccuVY	SAMN12774322	SAMN12774322	PRJNA564424	48	2014	GB	2014-10-06	clinical sample	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+xph7V9cbDY3airCoymh4W6	SAMEA117986043	SAMEA117986043	PRJEB80567	3680	2020	CO	2020-10-23		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+vDSARnJ2WLh6toHw4HKhi7	SAMN43299399	SAMN43299399	PRJNA1150980	11	2017	ES	2017-03-21		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+tczNDh2yvW7wemM6TAJKkr	SAMN44266180	SAMN44266180	PRJNA1172271	6260	2024	BG	2024		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+r33HmqBofGASdvqMognbNA	SAMN49788278	SAMN49788278	PRJNA1286015	258	2018	US	2018		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+gdyDi1NwMJXa7dR1rNtmaj	SAMD00334005	SAMD00334005	PRJDB6407	15	2018	VN	2018		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+9fRzE9Lr88Bih4ni6rG9Rs	SAMN34029933	SAMN34029933	PRJNA288601	2504	2022	US	2022		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+aM5AVe8aETaD15UHVTzA8V	SAMN06437335	SAMN06437335	PRJNA376414	307	2012	US	2012-07-04	urine	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+4fgiJuVk4Tu3LXrDemjC62	SAMEA4532038	SAMEA4532038	PRJEB17615	340	2013	PH	2013-08-30	blood	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+oKwpwYxdC8WeyKnrtvogJF	SAMD00502071	SAMD00502071	PRJDB10842	869	2020	JP	2020-08-28	urine	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+dvLCKU1f1NxUNEYDAaqPbH	SAMEA3357009	SAMEA3357009	PRJEB6891	29	2013	AU	2013		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+bJsgJrDdueMgY2LGPmikwQ	SAMN32644149	SAMN32644149	PRJNA922161	493	2020	US	2020-08		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+g8gyXk2Cc9Zx5zaNx6853Z	SAMEA115709879	SAMEA115709879	PRJEB76311	37	2021	EG	2021		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+f9NBWzoCADoq95LdCJ8rYw	SAMN05170196	SAMN05170196	PRJNA288601	258	2014	US	2014-02-05	urine	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+421dbdUxwKQH7ot2HHjMj2	SAMN17039227	SAMN17039227	PRJNA682246	983	2018	US	2018-11-19	stool	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+4G2hF4uu3HUwe4WmX1Y1a5	SAMEA112228869	SAMEA112228869	PRJEB58216	36	2008	GR	2008	clinical material	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+2CjA32jDQ4o6CaRTf2SZbz	SAMEA7773636	SAMEA7773636	PRJEB42350	4659	2015	NO	2015		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+qyzHmxGCqgBy6nx4R7fCRG	SAMN18720440	SAMN18720440	PRJNA565795	13	2018	AU	2018-01-01	urine	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+e6HraBqq82w64pNp7oGznd	SAMN04357415	SAMN04357415	PRJNA306133	490	2011	GB	2011-04-20	blood	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+eZ4i6x6qQq7pLLm6WZan6R	SAMN22136645	SAMN22136645	PRJNA769451	11	2018	CN	2018-03-03	blood	True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+6j9dhQqnkvGvMEADxetuZz	SAMN19016136	SAMN19016136	PRJNA658369	11	2018	CN	2018		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+2t5gBuS9tYjpEeHFmuwAVh	SAMEA113574969	SAMEA113574969	PRJEB62836	46	2019	PT	2019	one-day-old chicks	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+gyeat3tHpmYt5U14dfQAxr	SAMN26368981	SAMN26368981	PRJNA777643	2	2020	AU	2020		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+1cJCZ4TGzwfDbBMtKYaNJy	SAMN25649387	SAMN25649387	PRJNA754858	45	2019	NL	2019		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+2dyCUH9251cP6GFgSJ31V5	SAMEA6493118	SAMEA6493118		14	2017	IN	2017-06-14	tracheal aspirate	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+e8HXArPnwuUUXCgh8vUUWR	SAMN44973245	SAMN44973245	PRJNA288601	342	2022	US	2022-05-20		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+ojyRRjcqBAG1GxZ17CDdmG	SAMN37305385	SAMN37305385	PRJNA288601	6873	2023	US	2023-01-31		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+3zML6iMt7v3srW7DNEJuLq	SAMD00498091	SAMD00498091	PRJDB10842	25	2020	JP	2020-02-03		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+eicwd7LtJZBvg9V4uSPvmW	SAMN25041787	SAMN25041787	PRJNA778230	2424	2019	GP	2019	animal	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+bBymDxJQphgCD3T7k2LBRq	SAMEA8065692	SAMEA8065692	PRJEB42440	512	2018	ES	2018		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+kwXGCwQpjCJJCz4hUGsM5K	SAMN41015933	SAMN41015933	PRJNA1102281	147	2022	UA	2022		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+cRJzvYFC9vgcGm4u8JASKh	SAMD00500647	SAMD00500647	PRJDB10842	29	2019	JP	2019-11-11		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+bJUiBR8b3UN33LA47NhJ5n	SAMN28668680	SAMN28668680	PRJNA797179	7385	2021	AU	2021-02-01	endotracheal aspirate	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+sdrhwNpsxoacAV1UsoLe4h	SAMN07503059	SAMN07503059	PRJNA397262	258	2013	AU	2013-06-14		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+snWPYA84S1ZoHmpBRecr4V	SAMN34138037	SAMN34138037	PRJNA855907	512	2010	CA	2010		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+6zWyjDCXG5UkFvUvur8H1P	SAMEA14430877	SAMEA14430877	PRJEB37504	3155	2018	ES	2018-02-28	human	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+g6hHWb1VouRYzKK7HunJ4c	SAMN24019414	SAMN24019414	PRJNA788733	14	2015	GB	2015-11-19		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+eqa5FxeGXtb6wKJNg7L2f3	SAMN54409539	SAMN54409539	PRJNA1397009	280	2019	DE	2019-10-16		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+ay3q94auDBhZ2fuUS1QKJU	SAMN13523951	SAMN13523951	PRJNA594602	111	2016	US	2016-01-15		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+r1thGPscGTr5VNBjc8N667	SAMEA14430867	SAMEA14430867	PRJEB37504	252	2018	ES	2018-01-15	human	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+6Cn2y6NdcUQusjB2H7PSmz	SAMEA4781497	SAMEA4781497	PRJEB27342	512	2018	IT	2018-02-10		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+soq5aLiDpi4j8edNCGfFKq	SAMN38671951	SAMN38671951	PRJNA288601	377	2023	US	2023		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+cLy8kkzS4b36xCSwUdvJNJ	SAMD00499897	SAMD00499897	PRJDB10842	2264	2019	JP	2019-12-20		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+2XbJKbVG21YBUbiQZzaWPz	SAMEA118566950	SAMEA118566950	PRJEB90555	336	2013	BD	2013		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+6Sv4LdczE4tPTHzzzDCxw2	SAMD00500846	SAMD00500846	PRJDB10842	15	2019	JP	2019-07-18		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+qvPmPeAgM6Lqv94N3Ns4gR	SAMEA112199051	SAMEA112199051	PRJEB58018	23	2022	DE	2022-08-26		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+5RVCjqT7C8vZhbaobsPDXw	SAMN40622507	SAMN40622507	PRJNA1092272	258	2015	US	2015-12-21		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+oFsB2vkSYYe9rzLeU9ZW97	SAMN26976205	SAMN26976205	PRJNA789565	26	2017	US	2017-08-04		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+daBRcQSTZThVMhhedK2GLZ	SAMN26366843	SAMN26366843	PRJNA810752	281	2002	AU	2002-01-01	urine catheter	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+9LNzL4YejMgAPsU85YWiSM	SAMN19016417	SAMN19016417	PRJNA658369	258	2017	CO	2017-01-01	urine	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+gJE9286NvLih2BTpdF6mSc	SAMN50581066	SAMN50581066	PRJNA288601	258	2025	US	2025		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+4AtuLg8E1NHF7rKTXYb7ma	SAMEA122966399	SAMEA122966399	PRJEB111157	15	2025	ES	2025-10-14		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+7GCij76KGAj5RGZcbhsv6s	SAMN28859644	SAMN28859644	PRJNA845217	147	2020	DE	2020		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+59Vz6JZTAssWtcaFtVXBaw	SAMN53842339	SAMN53842339	PRJNA1369306	219	2023	ZA	2023-08-16		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+gLzwYod2TPbbUX4gngEUw3	SAMN11979484	SAMN11979484	PRJNA547865	540	2014	SG	2014-03-13		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+vduK8N7CC4LGSWkoncSSEo	SAMN28668468	SAMN28668468	PRJNA797179	17	2020	AU	2020-04-08		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+bYZ1o6VNcfBprM6pyoJarG	SAMD00137819	SAMD00137819	PRJDB5929	16	2016	TH	2016-06-27		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+tPM3H49NSUJyP3eTFRSN9c	SAMEA3720943	SAMEA3720943	PRJEB10018	13	2014	GB	2014-04-28	urine	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+qB1rwCNpFX8JD8EMgePkGQ	SAMEA113605983	SAMEA113605983	PRJEB48268	2703	2017	NO	2017		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+vNXVpvjDZCfdcTjzE7wRkW	SAMN12745851	SAMN12745851	PRJNA415194	258	2015	US	2015		True	1	detected_reported	iuc 5	reported_detection_not_functional_integrity	
+dxTtECEjeAJGNJhtQuJUhn	SAMN03657218	SAMN03657218	PRJNA278886	258	2013	US	2013-08-26	fluid abscess	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+hT5MG9XTE7ihPh4g1XKqNK	SAMN04357421	SAMN04357421	PRJNA306133	147	2011	GB	2011-06-10	blood	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+o2LmfbfAC5LE1Thur5inAr	SAMN38811434	SAMN38811434	PRJNA1052047	107	2008	CA	2008-10-14		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+cBtfQh3iBHM2psVuRLgHRt	SAMN37733622	SAMN37733622	PRJNA1026096	383	2019	IT	2019		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+82fFtLV1aMPj5iWcvB3KRP	SAMD00055745	SAMD00055745	PRJDB4948	321	2010	GR	2010		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+dbJo5mMfwC8S8GuVdvrXTA	SAMEA118603005	SAMEA118603005	PRJEB46513	5856	2016	ZM	2016		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+kF9rK9mVvj9x9TaVjN7Pht	SAMN40376562	SAMN40376562	PRJNA288601	4843	2024	US	2024		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+6ij6eNjjspKCBKw3Cm9ULe	SAMEA7853222	SAMEA7853222	PRJEB42440	11	2018	ES	2018-01-01	hospital universitario gregorio maranon (madrid)	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+sy5kgC9YhhFu1Bf6BaZ3rG	SAMN31262966	SAMN31262966	PRJNA857533	258	2018	AU	2018		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+pC6gpMYQgdt8yuEVJnPJCV	SAMN07212843	SAMN07212843	PRJNA288601	258	2015	US	2015-05-06		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+vUVhPEwS1gu8g3Mg9ParuG	SAMN08720219	SAMN08720219	PRJNA438531	258	2014	US	2014	blood	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+3mjs6Ed9iTC5tDXCunyETZ	SAMN30871553	SAMN30871553	PRJNA857686	258	2020	US	2020-08-30		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+kztXvEcg148vXewJTdzkTP	SAMN36700977	SAMN36700977	PRJNA998204	268	2022	LY	2022		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+v2ny181fwG72b4bqF8VjCE	SAMEA3721033	SAMEA3721033	PRJEB10018	15	2013	RO	2013		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+5nWXrUTXZnw6hscFjR2mJK	SAMN25041876	SAMN25041876	PRJNA778230	13	2019	FR	2019		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+aycJf5Lvmq5nSzZmZ1AWiV	SAMN34137890	SAMN34137890	PRJNA855907	392	2015	CA	2015		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+trEaLqBpaC9izrnVtGrh8W	SAMN18977257	SAMN18977257	PRJNA686897	258	2017	US	2017-01-01	rectal	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+1eC57MHcnGwFFDcoBZbayS	SAMN06437104	SAMN06437104	PRJNA376414	307	2011	US	2011-10-19	respiratory	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+5znmhUVbCrqFp5abZrhrUN	SAMEA9453877	SAMEA9453877	PRJEB39943	258	2019	IT	2019		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+mchzML1VTrgseLesT8SXtH	SAMEA6428152	SAMEA6428152	PRJEB35890	147	2018	NL	2018		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+kakwjWLzXUdnXKWxEQ8Hum	SAMN24144983	SAMN24144983	PRJNA288601	307	2021	US	2021-10-12		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+s1WA6QomKgznHsUfkEjgMP	SAMN16558164	SAMN16558164	PRJNA288601	442	2017	US	2017-01-01	urine	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+bBxhzogG4tWzpQPr8HA23x	SAMN50602632	SAMN50602632	PRJNA288601	449	2025	US	2025		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+cMFi9DgrQYdz6Hx5GH87qo	SAMN24019304	SAMN24019304	PRJNA788733	11	2016	GB	2016-03-11		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+vxrk6tgx9DCD1To9LHL42x	SAMD00500983	SAMD00500983	PRJDB10842	29	2019	JP	2019-09-30		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+iVPecHRpTD26V23D9Qi4KH	SAMD00502368	SAMD00502368	PRJDB10842	37	2020	JP	2020-02-11	stool	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+pW5mB78L6RWXwBxniPi3Se	SAMN20033596	SAMN20033596	PRJNA529744	37	2019	AU	2019-01-01	tissue	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+qkDdGVLcKT6QW7qD2m15Hs	SAMN36340854	SAMN36340854	PRJNA288601	37	2021	US	2021		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+foZvg52NWFujRWzn1JeCUw	SAMD00397302	SAMD00397302	PRJDB12116	37	2016	JP	2016-11-05		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+f5FerPJmAwsSPXusxLiGjc	SAMN16615159	SAMN16615159	PRJNA603790	13	2012	US	2012-07-29		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+axc845nfrxWCXwKAn8nbnC	SAMEA110371665	SAMEA110371665	PRJEB38289	34	2018	PT	2018	north	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+4taCkfYa5tuZKcKYRhdF1b	SAMN42996485	SAMN42996485	PRJNA1143178	147	2023	NL	2023-08-22		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+7VAtZW2GgreDNPERR8xiiC	SAMN39967715	SAMN39967715	PRJNA288601	13	2023	US	2023-12-12		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+h49mvQG5o73xLkWEf7RJhg	SAMN28934014	SAMN28934014	PRJNA847410	789	2020	CN	2020-06-11	tracheal intubation	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+x4ytdSL7Ni3QWTpfNUXent	SAMD00552086	SAMD00552086	PRJDB14656	592	2017	JP	2017-02-13		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+aRR8ShWwkz1TMGfpbCerc4	SAMN24296896	SAMN24296896	PRJNA788733	1399	2014	GB	2014-12-06		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+g7t3erAJMPtsb2YgS8Lpph	SAMN24020695	SAMN24020695	PRJNA788733	14	2016	GB	2016-01-26		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+rYp3JMrn5c7BDuGuwo61mW	SAMD00500754	SAMD00500754	PRJDB10842	25	2019	JP	2019-10-30		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+2NxYavsSAAJMupAVDPwm3P	SAMN26366777	SAMN26366777	PRJNA810752	2028	2002	AU	2002		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+vvCCHufMFNgVnANTXUkCYR	SAMEA8262087	SAMEA8262087	PRJEB39943	15	2019	BE	2019		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+1xoaqTZW8jqhrwsFiiKjMx	SAMN18720518	SAMN18720518	PRJNA857533	661	2017	AU	2017		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+mRNu23rMpWRZStUSaGqJBi	SAMN14055741	SAMN14055741	PRJNA604910	12	2017	GB	2017-04-24		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+f38gjnVgjR7BQfdohrqCor	SAMN08399041	SAMN08399041	PRJNA431724	512	2016	IT	2016-03		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+vR2ibNxnsucVMAkMoeZXMr	SAMN19016490	SAMN19016490	PRJNA658369	11	2018	CO	2018-01-01	respiratory	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+7fWq4ougT7gcFtUiZSa2ir	SAMEA112198893	SAMEA112198893	PRJEB58018	147	2022	DE	2022-07-14		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+h2DTkebW1VN99qGRVMvMUr	SAMEA113935310	SAMEA113935310	PRJEB63349	14	2017	TR	2017		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+4uX4VKKwmnp3bHuz1Xt1Ma	SAMN13523788	SAMN13523788	PRJNA594602	5729	2014	US	2014-09-19		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+vVbBzZh9g9hnh4PjofHfY6	SAMN16615172	SAMN16615172	PRJNA603790	258	2012	US	2012-08-05		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+jQQEU2YyVNveVaVj9dHtFS	SAMN48438571	SAMN48438571	PRJNA1261817	29	2023	CN	2023		True	1	detected_reported	iuc 1	reported_detection_not_functional_integrity	
+mA6cQRA3f1s7aHj5e2W6ET	SAMN55991177	SAMN55991177	PRJNA1429228	258	2022	US	2022-12-28		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+4pkmbKfaz25Ra7C3KPykFh	SAMN15868875	SAMN15868875	PRJNA658369	258	2016	US	2016		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+f3QJHT9SZ1ArQmszU5PHGg	SAMEA55378918	SAMEA55378918	PRJEB19229	37	2016	IE	2016	human	True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	
+tz1PQXZMhzRkknZ2iV8HcA	SAMN38634939	SAMN38634939	PRJNA1048341	512	2018	ES	2018		True	1	not_detected_reported	-	explicit_dashes_in_lineage_and_ST_columns	

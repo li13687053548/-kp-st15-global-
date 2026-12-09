@@ -1,0 +1,770 @@
+{
+  "started_utc": "2026-12-09T08:54:34.143329+00:00",
+  "ended_utc": "2026-12-09T09:41:40.263598+00:00",
+  "query": {
+    "organismId": "573",
+    "qc": [
+      true
+    ]
+  },
+  "script_sha256": "535d66fdb5f3d68f2b6edf016be6882b21053c40d5ebf2edafecfaab04c1c1b5",
+  "pages": [
+    {
+      "page": 1,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 2,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 3,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 4,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 5,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 6,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 7,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 8,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 9,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 10,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 11,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 12,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 13,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 14,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 15,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 16,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 17,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 18,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 19,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 20,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 21,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 22,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 23,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 24,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 25,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 26,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 27,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 28,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 29,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 30,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 31,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 32,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 33,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 34,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 35,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 36,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 37,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 38,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 39,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 40,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 41,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 42,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 43,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 44,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 45,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 46,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 47,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 48,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 49,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 50,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 51,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 52,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 53,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 54,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 55,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 56,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 57,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 58,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 59,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 60,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 61,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 62,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 63,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 64,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 65,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 66,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 67,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 68,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 69,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 70,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 71,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 72,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 73,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 74,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 75,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 76,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 77,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 78,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 79,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 80,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 81,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 82,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 83,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 84,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 85,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 86,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 87,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 88,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 89,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 90,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 91,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 92,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 93,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 94,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 95,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 96,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 97,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 98,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 99,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 100,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 101,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 102,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 103,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 104,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 105,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 106,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 107,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 108,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 109,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 110,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 111,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 112,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 113,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 114,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 115,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 116,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 117,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 118,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 119,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 120,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 121,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 122,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 123,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 124,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 125,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 126,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 127,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 128,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 129,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 130,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 131,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 132,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 133,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 134,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 135,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 136,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 137,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 138,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 139,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 140,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 141,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 142,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 143,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 144,
+      "count_reported": 144574,
+      "returned": 1000
+    },
+    {
+      "page": 145,
+      "count_reported": 144574,
+      "returned": 574
+    },
+    {
+      "page": 146,
+      "count_reported": 144574,
+      "returned": 0
+    }
+  ],
+  "reported_count_first": 144574,
+  "reported_count_last": 144574,
+  "unique_UUIDs": 144574,
+  "duplicate_search_UUIDs": 0,
+  "census_count_consistent": true,
+  "metadata_eligible_UUIDs": 113154,
+  "metadata_exclusions": {
+    "ST_missing_or_nonexact": 1588,
+    "sampling_date_missing_or_noncanonical;country_missing_or_unresolved": 15805,
+    "sampling_date_missing_or_noncanonical": 12202,
+    "ST_missing_or_nonexact;sampling_date_missing_or_noncanonical": 120,
+    "ST_missing_or_nonexact;sampling_date_missing_or_noncanonical;country_missing_or_unresolved": 364,
+    "country_missing_or_unresolved": 1338,
+    "ST_missing_or_nonexact;country_missing_or_unresolved": 3
+  },
+  "pilot_requested": 500,
+  "pilot_selected": 500,
+  "pilot_analyzed": 500,
+  "pilot_status_counts": {
+    "not_detected_reported": 432,
+    "detected_reported": 67,
+    "indeterminate": 1
+  },
+  "pilot_excluded": 0,
+  "request_errors": 1,
+  "unit": "platform UUID sample; within-pilot BioSample deduplication only; patient independence unverified",
+  "limitations": "Descriptive pilot, not all eligible records assayed; report dashes are reported not-detected, not experimentally confirmed absence; no causal effects or population prevalence; dates/locations are platform-reported, hospitals unverified; partial loci count detected."
+}
