@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="576pt" height="576pt" viewBox="0 0 576 576" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-09T17:48:54.855583</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 576
+L 576 576
+L 576 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="text_1">
+    <g id="patch_2">
+     <path d="M 207.555469 150.215144
+L 382.844531 150.215144
+Q 389.844531 150.215144 389.844531 143.215144
+L 389.844531 119.210456
+Q 389.844531 112.210456 382.844531 112.210456
+L 207.555469 112.210456
+Q 200.555469 112.210456 200.555469 119.210456
+L 200.555469 143.215144
+Q 200.555469 150.215144 207.555469 150.215144
+z
+" style="fill: #eaf2f8; stroke: #234e70; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(207.555469 127.80987)">Retrieved QC-filtered search UUIDs</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(263.986719 139.811823)">n = 144,574</text>
+   </g>
+   <g id="text_2">
+    <g id="patch_3">
+     <path d="M 202.967969 238.919144
+L 387.432031 238.919144
+Q 394.432031 238.919144 394.432031 231.919144
+L 394.432031 207.914456
+Q 394.432031 200.914456 387.432031 200.914456
+L 202.967969 200.914456
+Q 195.967969 200.914456 195.967969 207.914456
+L 195.967969 231.919144
+Q 195.967969 238.919144 202.967969 238.919144
+z
+" style="fill: #eaf2f8; stroke: #234e70; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(202.967969 216.51387)">Exact ST + canonical date + country</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(263.986719 228.515823)">n = 113,154</text>
+   </g>
+   <g id="patch_4">
+    <path d="M 295.2 166.477296
+Q 295.2 175.562676 295.2 183.530022
+" style="fill: none; stroke: #234e70; stroke-linecap: round"/>
+    <path d="M 297.2 179.530022
+L 295.2 183.530022
+L 293.2 179.530022
+" style="fill: none; stroke: #234e70; stroke-linecap: round"/>
+   </g>
+   <g id="text_3">
+    <g id="patch_5">
+     <path d="M 224.738281 327.623144
+L 365.661719 327.623144
+Q 372.661719 327.623144 372.661719 320.623144
+L 372.661719 296.618456
+Q 372.661719 289.618456 365.661719 289.618456
+L 224.738281 289.618456
+Q 217.738281 289.618456 217.738281 296.618456
+L 217.738281 320.623144
+Q 217.738281 327.623144 224.738281 327.623144
+z
+" style="fill: #eaf2f8; stroke: #234e70; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(224.738281 305.21787)">Outcome-blind random pilot</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(275.119531 317.219823)">n = 500</text>
+   </g>
+   <g id="patch_6">
+    <path d="M 295.2 255.181296
+Q 295.2 264.266676 295.2 272.234022
+" style="fill: none; stroke: #234e70; stroke-linecap: round"/>
+    <path d="M 297.2 268.234022
+L 295.2 272.234022
+L 293.2 268.234022
+" style="fill: none; stroke: #234e70; stroke-linecap: round"/>
+   </g>
+   <g id="text_4">
+    <g id="patch_7">
+     <path d="M 138.915625 416.327144
+L 451.484375 416.327144
+Q 458.484375 416.327144 458.484375 409.327144
+L 458.484375 385.322456
+Q 458.484375 378.322456 451.484375 378.322456
+L 138.915625 378.322456
+Q 131.915625 378.322456 131.915625 385.322456
+L 131.915625 409.327144
+Q 131.915625 416.327144 138.915625 416.327144
+z
+" style="fill: #eaf2f8; stroke: #234e70; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(138.915625 393.92187)">Analyzed after detail verification and BioSample deduplication</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(275.119531 405.923823)">n = 500</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 295.2 343.885296
+Q 295.2 352.970676 295.2 360.938022
+" style="fill: none; stroke: #234e70; stroke-linecap: round"/>
+    <path d="M 297.2 356.938022
+L 295.2 360.938022
+L 293.2 356.938022
+" style="fill: none; stroke: #234e70; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="295.2" y="477.1584" transform="rotate(-0 295.2 477.1584)">Detected: 67   |   Not detected: 432   |   Indeterminate: 1</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle" x="295.2" y="55.12" transform="rotate(-0 295.2 55.12)">Metadata screening and iuc report ascertainment</text>
+   </g>
+  </g>
+ </g>
+</svg>

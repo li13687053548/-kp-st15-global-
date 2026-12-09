@@ -1,0 +1,3 @@
+﻿BioSample	uuid	archived_status	live_report_status	verified_utc	cached_report_sha256
+SAMN56449461	2xhM1ctfQjB94XAvfpfomk	detected_reported	detected_reported	2026-12-09T09:46:42.649025+00:00	dcdbe0efbcb1e1750442a5ea7075e46b63069695349434fc7026e926ed9da6e1
+SAMD00499657	5p1bKJg9XX9M92nt1hnumH	not_detected_reported	not_detected_reported	2026-12-09T09:46:51.717959+00:00	a4cf9a04bcde6fc5770d6966f339f81a777945b4278c18629467e29fc2883b7b

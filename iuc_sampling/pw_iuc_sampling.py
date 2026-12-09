@@ -144,6 +144,7 @@ def main():
     ap.add_argument('--pilot-size', type=int, default=500)
     ap.add_argument('--seed', default='pw-iuc-metadata-pilot-v1')
     ap.add_argument('--git-publish', action='store_true')
+    ap.add_argument('--deliverables', action='store_true', help='Generate 3 figures, writing draft and integrated report before publication (requires matplotlib)')
     ap.add_argument('--self-check', action='store_true')
     args = ap.parse_args()
     if args.self_check:
@@ -159,6 +160,10 @@ def main():
         return
     if args.pilot_size < 1 or not re.fullmatch(r'[A-Za-z0-9_-]+', args.run_id):
         ap.error('pilot-size must be positive; run-id must contain only letters/digits/_/-.')
+    if args.deliverables:
+        # Fail before any long download if the reporting environment is unavailable.
+        import matplotlib
+        from build_deliverables import create_package
     root = Path(__file__).resolve().parent
     cache = root / 'cache' / args.run_id
     out = root / 'results' / args.run_id
@@ -296,6 +301,8 @@ def main():
         'See metadata_screen.tsv, pilot_records.tsv, descriptive_comparison.tsv, BioProject_ST_support.tsv and run_manifest.json.', ''])
     (out/'REPORT.md').write_text(report,encoding='utf8')
     print(report, flush=True)
+    if args.deliverables:
+        create_package(out)
     if args.git_publish:
         repo=Path(subprocess.check_output(['git','rev-parse','--show-toplevel'],cwd=str(root),universal_newlines=True).strip())
         if subprocess.check_output(['git','diff','--cached','--name-only'],cwd=str(repo),universal_newlines=True).strip():

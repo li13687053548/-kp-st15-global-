@@ -10,10 +10,12 @@ Run from the existing repository on the server:
 git pull --ff-only origin main
 python3 iuc_sampling/pw_iuc_sampling.py --self-check
 mkdir -p iuc_sampling/logs
-nohup python3 -u iuc_sampling/pw_iuc_sampling.py --run-id pw_iuc_pilot_v1 --pilot-size 500 --git-publish > iuc_sampling/logs/pw_iuc_pilot_v1.log 2>&1 < /dev/null &
+nohup python3 -u iuc_sampling/pw_iuc_sampling.py --run-id pw_iuc_pilot_v1 --pilot-size 500 --deliverables --git-publish > iuc_sampling/logs/pw_iuc_pilot_v1.log 2>&1 < /dev/null &
 ```
 
 For an HPC compute node, run the same Python command in the site's normal scheduler job; outbound HTTPS access is required. Existing GitHub authentication and git author configuration are needed for publication. Use an otherwise clean index: the script refuses publication if unrelated files are staged. It never force-pushes or pulls during publication. If a push is rejected, results and the local commit remain available; resolve the Git branch normally. Analysis does not depend on a successful push.
+
+`--deliverables` adds figures (PNG/PDF/SVG), an evidence-grounded English writing draft (Abstract/Results/Methods/Discussion/legends), a Chinese findings note and an HTML integrated report before the Git publication step. This flag requires a Matplotlib version compatible with the chosen Python; it checks that dependency before downloading. The collection/statistics-only mode uses the standard library. For an already completed run, execute `python3 iuc_sampling/build_deliverables.py --results iuc_sampling/results/pw_iuc_pilot_v1` without repeating retrieval. Actual-data figures still require visual review; generated prose is a descriptive pilot draft, not a submission-ready full article.
 
 Outputs under `iuc_sampling/results/pw_iuc_pilot_v1/`:
 

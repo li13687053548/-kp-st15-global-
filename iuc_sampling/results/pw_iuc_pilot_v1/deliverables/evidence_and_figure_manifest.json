@@ -1,0 +1,35 @@
+{
+  "draft_scope": "Data-grounded Abstract/Results/Methods/Discussion; no literature review or submission-readiness claim",
+  "sources": {
+    "run_manifest.json": "4cb6ee00cc03fba11b98fff8df7e4be1da8ae96c949448d5469c4b013429dbd5",
+    "pilot_records.tsv": "8f3c540ccaab9ad846657548907cbd0742ad1d29ec39c3aec8f0b5ef11062319",
+    "descriptive_comparison.tsv": "b525e26bb25f5728f533eaf38c4280fb4934321454be6ff387f310d8aeb0012b",
+    "BioProject_ST_support.tsv": "b6771edf872b7854f8091090d310c77f9933de435f46d3fdb978d1b3650d2ac4"
+  },
+  "figure_software": {
+    "matplotlib": "3.11.2"
+  },
+  "figures": [
+    {
+      "stem": "Figure1_screening_flow",
+      "caption": "Figure 1. Search-level metadata screening and pilot annotation flow. Counts refer to platform UUIDs before within-pilot BioSample deduplication; patient independence is unverified. Equal box sizes do not represent sample size. Search QC filtering is subsequently checked in pilot details.",
+      "width_inches": 8.0,
+      "height_inches": 8.0
+    },
+    {
+      "stem": "Figure2_pilot_distributions",
+      "caption": "Figure 2. Pilot record counts by country, exact ST, collection year and BioProject. The ten largest categories by total records are shown separately; remaining categories are pooled as Other categories. Indeterminate results remain visible. Panels share a count scale. Bars describe selected records, not population prevalence or adjusted effects.",
+      "width_inches": 13.0,
+      "height_inches": 11.0
+    },
+    {
+      "stem": "Figure3_common_support",
+      "caption": "Figure 3. BioProject x exact-ST groups containing both reported-detected and reported-not-detected pilot records, followed by nested counts with at least one common year-country cell and one common year-country-source cell. Missing source values cannot establish source overlap. These counts are not effect estimates or evidence of exchangeability.",
+      "width_inches": 10.0,
+      "height_inches": 5.5
+    }
+  ],
+  "transformations": "Counts only; ten largest categories by total n; others pooled; unknown retained; no smoothing or confidence intervals.",
+  "manual_visual_review": "Viewed all 3 actual-data PNGs at readable size: labels/legends checked and no clipping or overlap observed. PDF signature and TrueType-font markers screened separately; no full PDF rendering audit.",
+  "citation_scope": "Methods reflect the supplied executable workflow and public Pathogenwatch API; no independently verified literature citations added."
+}

@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "metadata_rows": 144574,
+  "eligible_rows": 113154,
+  "pilot_rows": 500,
+  "analyzed_rows": 500,
+  "status_counts": {
+    "not_detected_reported": 432,
+    "detected_reported": 67,
+    "indeterminate": 1
+  },
+  "selection_recomputed": true,
+  "all_category_counts_recomputed": true,
+  "all_project_ST_counts_and_overlap_recomputed": true,
+  "no_duplicate_nonmissing_BioSamples_in_pilot": true,
+  "figure_exports": [
+    {
+      "file": "Figure1_screening_flow.png",
+      "pixels": [
+        2400,
+        2400
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "66f6671d15352fcc858482a06a541e7f3762e8fc7e9e345f5c43dea4a4cd8bd6"
+    },
+    {
+      "file": "Figure2_pilot_distributions.png",
+      "pixels": [
+        3900,
+        3300
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "007f3e186dae9d0b91a3ef8554956e47bf86fd113e93b589246086add1ac942b"
+    },
+    {
+      "file": "Figure3_common_support.png",
+      "pixels": [
+        3000,
+        1650
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ],
+      "sha256": "52d1d6b1770627615df0b329cabd4dcd4f6901884ef3cbb0f50807c8617981a9"
+    }
+  ],
+  "pdf_check": "PDF signatures and TrueType font-stream markers present; not a complete PDF font audit",
+  "not_verified": "Patient independence, inclusion frames, entire-population carriage, all 500 raw report contents"
+}
