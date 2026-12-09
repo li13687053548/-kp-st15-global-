@@ -1,6 +1,6 @@
 # Pathogenwatch iuc carriage sampling pilot
 
-Uses Python >=3.8 standard library only. No sequences or local input data required.
+Uses Python >=3.6 standard library only. No sequences or local input data required.
 
 The script enumerates public K. pneumoniae (taxonomy 573) search records with platform QC=true, screens exact numeric ST, canonical collection date and country, then selects 500 eligible UUIDs in deterministic outcome-blind random order. It obtains current public details/reports, verifies QC/species/ST, and audits reported Aerobactin/iuc detection. This is a descriptive pilot, not a complete iuc census or causal analysis.
 

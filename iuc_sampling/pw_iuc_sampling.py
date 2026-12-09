@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Public Pathogenwatch metadata/iuc-detection sampling audit (Python >=3.8).
+"""Public Pathogenwatch metadata/iuc-detection sampling audit (Python >=3.6).
 
 No sequences, retyping, functional prediction, or causal association tests.
 Caches are local-only; --git-publish stages only this run's compact summaries.
@@ -73,7 +73,8 @@ def sampling_year(value):
     if not re.fullmatch(r'(?:19|20)\d{2}(?:-\d{2}(?:-\d{2})?)?', s):
         return ''
     try:
-        dt.date.fromisoformat(s + ('-01-01' if len(s) == 4 else '-01' if len(s) == 7 else ''))
+        parts = [int(part) for part in s.split('-')]
+        dt.date(*(parts + [1] * (3 - len(parts))))
     except ValueError:
         return ''
     return s[:4]
@@ -296,20 +297,20 @@ def main():
     (out/'REPORT.md').write_text(report,encoding='utf8')
     print(report, flush=True)
     if args.git_publish:
-        repo=Path(subprocess.check_output(['git','rev-parse','--show-toplevel'],cwd=root,text=True).strip())
-        if subprocess.check_output(['git','diff','--cached','--name-only'],cwd=repo,text=True).strip():
+        repo=Path(subprocess.check_output(['git','rev-parse','--show-toplevel'],cwd=str(root),universal_newlines=True).strip())
+        if subprocess.check_output(['git','diff','--cached','--name-only'],cwd=str(repo),universal_newlines=True).strip():
             raise RuntimeError('Results saved. Existing staged files detected; refusing to include unrelated changes.')
         relative=out.relative_to(repo).as_posix()
-        subprocess.run(['git','add','--',relative],cwd=repo,check=True)
-        staged=subprocess.check_output(['git','diff','--cached','--name-only'],cwd=repo,text=True).splitlines()
+        subprocess.run(['git','add','--',relative],cwd=str(repo),check=True)
+        staged=subprocess.check_output(['git','diff','--cached','--name-only'],cwd=str(repo),universal_newlines=True).splitlines()
         if any(not p.startswith(relative+'/') for p in staged):
             raise RuntimeError('Unexpected staged path; refusing commit')
-        if staged: subprocess.run(['git','commit','-m','Add Pathogenwatch iuc metadata pilot '+args.run_id,'--',relative],cwd=repo,check=True)
+        if staged: subprocess.run(['git','commit','-m','Add Pathogenwatch iuc metadata pilot '+args.run_id,'--',relative],cwd=str(repo),check=True)
         push_env = os.environ.copy()
         for key in ('GIT_ASKPASS','VSCODE_GIT_ASKPASS_MAIN','VSCODE_GIT_IPC_HANDLE'):
             push_env.pop(key, None)
         push_env['GIT_TERMINAL_PROMPT'] = '0'
-        subprocess.run(['git','push','origin','HEAD'],cwd=repo,env=push_env,check=True)
+        subprocess.run(['git','push','origin','HEAD'],cwd=str(repo),env=push_env,check=True)
         print('Published compact result files to origin/HEAD. Raw caches were not staged.',flush=True)
 
 
