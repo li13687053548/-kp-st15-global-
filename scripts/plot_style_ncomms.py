@@ -79,19 +79,19 @@ def apply_ncomms_style():
         "pdf.fonttype": 42,
         "ps.fonttype": 42,
         "svg.fonttype": "none",
-        "font.size": 9.8,
+        "font.size": 11.0,
         "text.color": INK,
-        "axes.titlesize": 10.4,
+        "axes.titlesize": 11.6,
         "axes.titleweight": "bold",
         "axes.titlecolor": INK,
-        "axes.labelsize": 9.8,
+        "axes.labelsize": 10.8,
         "axes.labelcolor": CHARCOAL,
         "axes.edgecolor": CHARCOAL,
-        "axes.linewidth": 0.8,
+        "axes.linewidth": 0.85,
         "axes.spines.top": False,
         "axes.spines.right": False,
-        "xtick.labelsize": 8.8,
-        "ytick.labelsize": 8.8,
+        "xtick.labelsize": 9.8,
+        "ytick.labelsize": 9.8,
         "xtick.color": CHARCOAL,
         "ytick.color": CHARCOAL,
         "xtick.direction": "out",
@@ -100,8 +100,8 @@ def apply_ncomms_style():
         "ytick.major.size": 3.5,
         "xtick.major.width": 0.75,
         "ytick.major.width": 0.75,
-        "legend.fontsize": 8.4,
-        "legend.title_fontsize": 8.6,
+        "legend.fontsize": 9.8,
+        "legend.title_fontsize": 10.0,
         "legend.frameon": False,
         "grid.color": GRID_COL,
         "grid.linestyle": "--",
@@ -140,9 +140,9 @@ def style_heatmap_cells(ax, n_rows, n_cols, color="white", lw=0.9):
         sp.set_linewidth(0.8)
 
 
-def style_colorbar(cbar, label, fontsize=8.8):
+def style_colorbar(cbar, label, fontsize=10.2):
     cbar.set_label(label, fontsize=fontsize, color=CHARCOAL, labelpad=6)
-    cbar.ax.tick_params(labelsize=8.2, colors=CHARCOAL, width=0.65, length=3.0)
+    cbar.ax.tick_params(labelsize=9.8, colors=CHARCOAL, width=0.65, length=3.0)
     cbar.outline.set_edgecolor("#94A3B8")
     cbar.outline.set_linewidth(0.65)
 
@@ -157,7 +157,7 @@ def align_2x2_panel_labels(
     y_top=None,
     y_bot=None,
     dx_pad=0.012,
-    fontsize=14.0,
+    fontsize=15.5,
 ):
     """Place bold lowercase a, b, c, d badges on a mathematically exact 2x2 grid:
     - a and b share the exact same figure y coordinate (horizontal alignment)

@@ -31,7 +31,7 @@ for r in rows:
     r["kl_grp"] = norm_kl(r["kaptiveK"])
     r["yr_int"] = int(r["year"])
 
-fig = plt.figure(figsize=(12.8, 9.8))
+fig = plt.figure(figsize=(12.4, 9.8))
 gs = gridspec.GridSpec(2, 2, figure=fig, width_ratios=[1.12, 1.0], height_ratios=[0.96, 1.10], wspace=0.32, hspace=0.40)
 
 # Panel a: Continental distribution stacked horizontal bar (n = 1,031)
@@ -49,7 +49,7 @@ for kl in KL_ORDER:
 for i, reg in enumerate(reg_order):
     tot = reg_totals[reg]
     axA.text(tot + 7, i, f"n = {tot} ({100*tot/len(rows):.1f}%)", va="center", ha="left",
-             fontsize=8.8, fontweight="bold", color=CHARCOAL)
+             fontsize=9.6, fontweight="bold", color=CHARCOAL)
 
 axA.set_yticks(y_pos)
 axA.set_yticklabels(reg_order, fontweight="bold")
@@ -75,15 +75,15 @@ for kl in KL_ORDER:
     bottom += vals
 
 axB.annotate("KL24 earliest\n(1980)", xy=(0, bottom[0] + 1), xytext=(0.4, bottom.max() * 0.78),
-             fontsize=8.4, fontweight="bold", color=KL_COLORS["KL24"],
+             fontsize=9.5, fontweight="bold", color=KL_COLORS["KL24"],
              arrowprops=dict(arrowstyle="->", color=KL_COLORS["KL24"], lw=1.0))
 idx_2015 = bins.index("2015")
 axB.annotate("Peak public\ncollection (2015–2018)", xy=(idx_2015, bottom[idx_2015] + 1),
-             xytext=(idx_2015 - 6.3, bottom.max() * 0.90), fontsize=8.4, color=CHARCOAL,
+             xytext=(idx_2015 - 6.8, bottom.max() * 0.90), fontsize=9.5, color=CHARCOAL,
              arrowprops=dict(arrowstyle="->", color=MUTED, lw=0.9))
 
 axB.set_xticks(x_pos)
-axB.set_xticklabels(bins, rotation=45, ha="right", fontsize=8.0)
+axB.set_xticklabels(bins, rotation=45, ha="right", fontsize=9.3)
 axB.set_ylabel("Number of genomes")
 axB.set_ylim(0, bottom.max() * 1.16)
 axB.set_title("Temporal sampling (≤2005 binned; annual 2006–2023)", loc="left", pad=8)
@@ -113,13 +113,13 @@ for oc in ol_cats:
     for i, p in enumerate(pcts):
         if p >= 12:
             axC.text(left_c[i] + p / 2, i, f"{p:.1f}%", va="center", ha="center",
-                     color="white", fontweight="bold", fontsize=8.8)
+                     color="white", fontweight="bold", fontsize=9.6)
     left_c += pcts
 
 for i, (k, n) in enumerate(zip(top6_kl, kl_ns)):
     regs = Counter(r["region"] for r in rows if r["kaptiveK"] == k)
     top_reg, top_rn = regs.most_common(1)[0]
-    axC.text(102.5, i, f"n = {n} | {top_reg} {100*top_rn/n:.0f}%", va="center", ha="left", fontsize=8.5,
+    axC.text(102.5, i, f"n = {n} | {top_reg} {100*top_rn/n:.0f}%", va="center", ha="left", fontsize=9.5,
              fontweight="bold" if k == "KL19" else "normal",
              color=KL_COLORS["KL19"] if k == "KL19" else CHARCOAL)
 
@@ -156,10 +156,10 @@ for i in range(mat.shape[0]):
         val = mat[i, j]
         if val > 0:
             txt_col = "white" if np.log10(val + 1) > 1.25 else INK
-            axD.text(j, i, str(val), ha="center", va="center", fontsize=8.2,
+            axD.text(j, i, str(val), ha="center", va="center", fontsize=9.5,
                      fontweight="bold" if val >= 15 else "normal", color=txt_col)
         else:
-            axD.text(j, i, "·", ha="center", va="center", fontsize=8.5, color="#CBD5E1")
+            axD.text(j, i, "·", ha="center", va="center", fontsize=9.5, color="#CBD5E1")
 
 ylabels = []
 for c, tot in ctry_counts:
@@ -169,9 +169,9 @@ for c, tot in ctry_counts:
     ylabels.append(f"{nm} ({tot})")
 
 axD.set_yticks(np.arange(len(top_ctrys)))
-axD.set_yticklabels(ylabels, fontsize=8.4)
+axD.set_yticklabels(ylabels, fontsize=9.5)
 axD.set_xticks(np.arange(len(KL_ORDER)))
-axD.set_xticklabels(KL_ORDER, rotation=32, ha="right", fontweight="bold", fontsize=8.6)
+axD.set_xticklabels(KL_ORDER, rotation=32, ha="right", fontweight="bold", fontsize=9.5)
 axD.set_title("Country-level sublineage counts (top 15 countries)", loc="left", pad=8)
 cbar = fig.colorbar(im, ax=axD, fraction=0.040, pad=0.03)
 style_colorbar(cbar, "log10(count + 1)")

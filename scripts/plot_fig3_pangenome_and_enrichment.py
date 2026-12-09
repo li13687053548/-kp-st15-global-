@@ -26,10 +26,10 @@ enr_rows = list(csv.DictReader(open("results/summary/step3a_sublineage_enriched_
 
 MAJOR_KLS = ["KL24", "KL112", "KL19", "KL10"]
 
-fig = plt.figure(figsize=(13.2, 10.6))
-gs_outer = gridspec.GridSpec(2, 1, figure=fig, height_ratios=[0.90, 1.18], hspace=0.40)
-gs_top = gridspec.GridSpecFromSubplotSpec(1, 2, subplot_spec=gs_outer[0], width_ratios=[1.05, 1.05], wspace=0.28)
-gs_bot = gridspec.GridSpecFromSubplotSpec(1, 2, subplot_spec=gs_outer[1], width_ratios=[0.84, 1.16], wspace=0.76)
+fig = plt.figure(figsize=(12.8, 10.8))
+gs_outer = gridspec.GridSpec(2, 1, figure=fig, height_ratios=[0.90, 1.18], hspace=0.44)
+gs_top = gridspec.GridSpecFromSubplotSpec(1, 2, subplot_spec=gs_outer[0], width_ratios=[1.05, 1.05], wspace=0.30)
+gs_bot = gridspec.GridSpecFromSubplotSpec(1, 2, subplot_spec=gs_outer[1], width_ratios=[0.78, 1.22], wspace=0.90)
 
 # Panel a: Pan-genome & Core-genome Rarefaction Curves
 axA = fig.add_subplot(gs_top[0, 0])
@@ -50,7 +50,7 @@ axA.set_title("Pan-genome (solid) & ≥99% core (dashed) curves", loc="left", pa
 axA.grid(True)
 axA.set_axisbelow(True)
 leg_a = axA.legend(frameon=True, facecolor="white", framealpha=0.95, edgecolor=CARD_EC,
-                   loc="lower right", bbox_to_anchor=(0.985, 0.14), fontsize=7.9)
+                   loc="lower right", bbox_to_anchor=(0.985, 0.14), fontsize=9.3)
 leg_a.get_frame().set_linewidth(0.7)
 
 # Panel b: Core / Soft-Core / Accessory Composition
@@ -68,9 +68,9 @@ axB.bar(x_b, acc, bottom=core99 + soft_only, width=0.50, color="#CBD5E1", edgeco
 for i, k in enumerate(MAJOR_KLS):
     tot = curves[k]["total_pan_genes"]
     axB.text(i, tot + 250, f"Pan={tot:,}\nγ={gammas[i]:.3f}", ha="center", va="bottom",
-             fontsize=8.2, fontweight="bold", color=KL_COLORS[k])
+             fontsize=9.3, fontweight="bold", color=KL_COLORS[k])
     axB.text(i, core99[i] / 2, f"{core99[i]:,}", ha="center", va="center",
-             color="white", fontweight="bold", fontsize=8.4)
+             color="white", fontweight="bold", fontsize=9.5)
 
 axB.set_xticks(x_b)
 axB.set_xticklabels([f"ST15-{k}\n(n={curves[k]['n_genomes']})" for k in MAJOR_KLS], fontweight="bold")
@@ -79,7 +79,7 @@ axB.set_ylim(0, max(curves[k]["total_pan_genes"] for k in MAJOR_KLS) * 1.28)
 axB.set_title("Pan-genome partitioning across major sublineages", loc="left", pad=8)
 axB.grid(axis="y")
 axB.set_axisbelow(True)
-axB.legend(loc="upper right", fontsize=8.0)
+axB.legend(loc="upper right", fontsize=9.3)
 
 # Panel c: Functional Composition of Enriched Accessory Clusters
 axC = fig.add_subplot(gs_bot[0, 0])
@@ -131,7 +131,7 @@ for cat in CAT_ORDER:
 for i, k in enumerate(MAJOR_KLS):
     tot = int(left_c[i])
     axC.text(tot + max(4, left_c.max() * 0.018), i, f"n = {tot}", va="center", ha="left",
-             fontsize=8.6, fontweight="bold", color=KL_COLORS[k])
+             fontsize=9.5, fontweight="bold", color=KL_COLORS[k])
 
 axC.set_yticks(y_c)
 axC.set_yticklabels([f"ST15-{k}" for k in MAJOR_KLS], fontweight="bold")
@@ -141,7 +141,7 @@ axC.set_xlabel("Enriched accessory clusters (BH-FDR q < 0.01, Δ ≥ 30%)")
 axC.set_title("Functional categories of enriched clusters", loc="left", pad=8)
 axC.grid(axis="x")
 axC.set_axisbelow(True)
-axC.legend(ncol=2, loc="upper center", bbox_to_anchor=(0.48, -0.17), fontsize=7.6, handlelength=1.0, columnspacing=0.8)
+axC.legend(ncol=2, loc="upper center", bbox_to_anchor=(0.48, -0.19), fontsize=9.2, handlelength=1.0, columnspacing=0.8)
 
 # Panel d: Top Annotated Marker Clusters (Top 4 per KL)
 axD = fig.add_subplot(gs_bot[0, 1])
@@ -184,18 +184,18 @@ for i, (k, lbl, p_in, p_out) in enumerate(top_markers):
     axD.scatter([p_out], [i], color=INK, s=22, zorder=4, edgecolors="white", linewidths=0.4,
                 label="Prevalence in other 3 clades (%)" if i == 0 else None)
     axD.text(p_in + 1.8, i, f"{p_in:.0f}% vs {p_out:.0f}%", va="center", ha="left",
-             fontsize=7.8, fontweight="bold", color=CHARCOAL)
+             fontsize=9.2, fontweight="bold", color=CHARCOAL)
 
 axD.set_yticks(y_d)
-axD.set_yticklabels([x[1] for x in top_markers], fontsize=7.8)
+axD.set_yticklabels([x[1] for x in top_markers], fontsize=9.2)
 axD.invert_yaxis()
-axD.set_xlim(0, 136)
+axD.set_xlim(0, 144)
 axD.set_xticks([0, 25, 50, 75, 100])
 axD.set_xlabel("Cluster prevalence in target clade (%) vs other 3 clades (dot)")
 axD.set_title("Top annotated marker clusters (full names in Table S4)", loc="left", pad=8)
 axD.grid(axis="x")
 axD.set_axisbelow(True)
-axD.legend(loc="upper center", bbox_to_anchor=(0.48, -0.17), fontsize=8.0)
+axD.legend(loc="upper center", bbox_to_anchor=(0.48, -0.19), fontsize=9.3)
 
 align_2x2_panel_labels(fig, axA, axB, axC, axD)
 save_figure(fig, "results/figures/Fig4_ST15_pangenome_and_enrichment")

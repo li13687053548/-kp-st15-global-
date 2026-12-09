@@ -502,16 +502,17 @@ def main():
     p_title.paragraph_format.line_spacing = 1.18
     add_formatted_runs(p_title, title, base_size=16, base_color=NAVY, base_bold=True)
 
-    # Author list with true Word superscripts
+    # Author list with true Word superscripts (10 authors; Ping Li sole first author; Yanghua Xiao & Tianxin Xiang corresponding)
     authors = [
-        ("Ping Li", "1,2,†"),
-        ("Yanghua Xiao", "1,2,†"),
+        ("Ping Li", "1,2"),
         ("TianYu Zou", "1,3"),
-        ("Yin Huang", "[affiliation pending]"),
+        ("Yin Huang", "1,3"),
         ("Jingwen Zhang", "1,3"),
         ("Feng Nie", "3,5"),
         ("Ying Liu", "2,4"),
-        ("Pengxiang Gao", "1,2,*"),
+        ("Wei Dai", "6"),
+        ("Pengxiang Gao", "1,2"),
+        ("Yanghua Xiao", "1,2,*"),
         ("Tianxin Xiang", "2,5,*"),
     ]
     p_auth = doc.add_paragraph()
@@ -543,6 +544,7 @@ def main():
         ("3", "First Clinical Medical College of Nanchang University, Nanchang University, Nanchang 330006, Jiangxi, China."),
         ("4", "Department of Emergency, The First Affiliated Hospital, Jiangxi Medical College, Nanchang University, Nanchang 330006, Jiangxi, China."),
         ("5", "Jiangxi Medical Center for Critical Public Health Events, The First Affiliated Hospital of Nanchang University, Nanchang 330052, Jiangxi, China."),
+        ("6", "Center for Promotion of Culture Development, Chinese Academy of Social Sciences, China."),
     ]
     for num, aff_text in affiliations:
         p_af = doc.add_paragraph()
@@ -559,22 +561,8 @@ def main():
         r_txt.font.size = Pt(9.2)
         r_txt.font.color.rgb = MUTED
 
-    p_eq = doc.add_paragraph()
-    p_eq.paragraph_format.space_before = Pt(3)
-    p_eq.paragraph_format.space_after = Pt(2)
-    r_dag = p_eq.add_run("†")
-    r_dag.font.name = "Times New Roman"
-    r_dag.font.size = Pt(9.2)
-    r_dag.font.color.rgb = MUTED
-    r_dag.font.superscript = True
-    r_eq = p_eq.add_run("These authors contributed equally to this work.")
-    r_eq.font.name = "Times New Roman"
-    r_eq.font.size = Pt(9.2)
-    r_eq.font.color.rgb = MUTED
-    r_eq.italic = True
-
     p_cor = doc.add_paragraph()
-    p_cor.paragraph_format.space_before = Pt(1)
+    p_cor.paragraph_format.space_before = Pt(3)
     p_cor.paragraph_format.space_after = Pt(8)
     p_cor.paragraph_format.line_spacing = 1.08
     r_star = p_cor.add_run("*")
@@ -590,8 +578,8 @@ def main():
     r_cor_txt = p_cor.add_run(
         "Tianxin Xiang, Jiangxi Medical Center for Critical Public Health Events, The First Affiliated Hospital of Nanchang University, "
         "Nanchang 330052, Jiangxi, China (ndyfy02258@ncu.edu.cn; ORCID: 0009-0007-2638-5518); "
-        "Pengxiang Gao, Department of Respiratory and Critical Care Medicine, The First Affiliated Hospital, Jiangxi Medical College, "
-        "Nanchang University, Nanchang 330006, Jiangxi, China (gpx@email.ncu.edu.cn)."
+        "Yanghua Xiao, Department of Respiratory and Critical Care Medicine, The First Affiliated Hospital, Jiangxi Medical College, "
+        "Nanchang University, Nanchang 330006, Jiangxi, China ([email pending author confirmation])."
     )
     r_cor_txt.font.name = "Times New Roman"
     r_cor_txt.font.size = Pt(9.2)

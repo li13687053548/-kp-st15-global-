@@ -99,10 +99,10 @@ tt5c = json.load(open("results/summary/step5c_treetime_paired_noaln.json", encod
 armA = tt5c["arm_A_full_n859_noaln"]
 clA = armA["clades"]
 
-fig = plt.figure(figsize=(13.6, 11.3))
-gs_outer = gridspec.GridSpec(2, 1, figure=fig, height_ratios=[1.12, 1.0], hspace=0.46)
-gs_top = gridspec.GridSpecFromSubplotSpec(1, 2, subplot_spec=gs_outer[0], width_ratios=[1.0, 1.08], wspace=0.58)
-gs_bot = gridspec.GridSpecFromSubplotSpec(1, 2, subplot_spec=gs_outer[1], width_ratios=[0.96, 1.08], wspace=0.50)
+fig = plt.figure(figsize=(12.2, 11.4))
+gs_outer = gridspec.GridSpec(2, 1, figure=fig, height_ratios=[1.12, 1.0], hspace=0.50)
+gs_top = gridspec.GridSpecFromSubplotSpec(1, 2, subplot_spec=gs_outer[0], width_ratios=[1.0, 1.12], wspace=0.58)
+gs_bot = gridspec.GridSpecFromSubplotSpec(1, 2, subplot_spec=gs_outer[1], width_ratios=[0.96, 1.10], wspace=0.50)
 
 # ==============================================================================
 # Panel a: Completed fineSTRUCTURE v4.1.1 Linked-Haploid Co-Ancestry Matrix (245 x 245)
@@ -122,10 +122,10 @@ for g, s, e in grp_spans:
                                 facecolor=GRP_COLORS[g], edgecolor="none", clip_on=False))
     mid = 0.5 * (s + e)
     axA.text(-bar_thick - 5, mid, GRP_LABELS[g], ha="right", va="center",
-             fontsize=8.2, fontweight="bold", color=GRP_COLORS[g])
-    top_x = mid - 2 if g == "KL28" else (mid + 3 if g == "KL48" else mid)
+             fontsize=9.8, fontweight="bold", color=GRP_COLORS[g])
+    top_x = mid - 3 if g == "KL28" else (mid + 4 if g == "KL48" else mid)
     axA.text(top_x, -bar_thick - 4, GRP_LABELS[g], ha="left", va="bottom",
-             fontsize=7.9, fontweight="bold", color=GRP_COLORS[g], rotation=42)
+             fontsize=9.8, fontweight="bold", color=GRP_COLORS[g], rotation=42)
 
 axA.set_xlim(-0.5, N - 0.5)
 axA.set_ylim(N - 0.5, -0.5)
@@ -135,8 +135,8 @@ for sp in axA.spines.values():
     sp.set_visible(False)
 cbA = fig.colorbar(imA, ax=axA, fraction=0.044, pad=0.03)
 style_colorbar(cbA, "log10(relative co-ancestry)")
-axA.text(0.5, -0.055, "fineSTRUCTURE v4.1.1 linked haploid (-s2chunksperregion 10): K = 103 pops (98.1% sublineage-pure)",
-         transform=axA.transAxes, ha="center", va="top", fontsize=7.6, color=CHARCOAL)
+axA.text(0.5, -0.055, "Exploratory fineSTRUCTURE v4.1.1 (c=0.0284, low-c warning)\nK = 103 (39 singletons; 238/245 in pure clusters)",
+         transform=axA.transAxes, ha="center", va="top", fontsize=9.8, color=CHARCOAL)
 
 # ==============================================================================
 # Panel b: Exploratory Matched No---aln TreeTime (n = 859, 95% CIs, Δ <= 0.08 yr vs n = 857)
@@ -168,32 +168,32 @@ for i, (lbl, key, first_yr, last_yr, col) in enumerate(timeline):
     axB.plot([ci_hi, ci_hi], [i - 0.14, i + 0.14], color=INK, lw=1.2, zorder=4)
     # Point estimate diamond
     axB.scatter([tmrca], [i], marker="D", s=44, color=col, edgecolors="white", linewidths=0.7, zorder=5)
-    axB.text(ci_lo - 0.6, i, f"{tmrca:.1f}", ha="right", va="center", fontsize=8.2, fontweight="bold", color=col)
-    axB.text(last_yr + 0.65, i, f"{first_yr}–{last_yr}", ha="left", va="center", fontsize=8.0, color=CHARCOAL)
+    axB.text(ci_lo - 1.3, i, f"{tmrca:.1f}", ha="right", va="center", fontsize=9.8, fontweight="bold", color=col)
+    axB.text(last_yr + 0.8, i, f"{first_yr}–{last_yr}", ha="left", va="center", fontsize=9.8, color=CHARCOAL)
 
 axB.text(
     0.02, 0.03,
-    f"Matched no --aln (L = 26,942 poly sites): global R² = {armA['root_to_tip_r2']:.2f}; Δ(n=857 vs 859) ≤ 0.08 yr\n"
-    "(exploratory dating: weak global clock & SNP-only branch lengths without +ASC)",
-    transform=axB.transAxes, ha="left", va="bottom", fontsize=7.3, color=CHARCOAL,
+    f"Matched no --aln (L=26,942): R²={armA['root_to_tip_r2']:.2f}; best-F1 Δ ≤ 0.08 yr\n"
+    "(exploratory: weak global clock, SNP-only tree without +ASC)",
+    transform=axB.transAxes, ha="left", va="bottom", fontsize=9.8, color=CHARCOAL,
     bbox=dict(boxstyle="round,pad=0.28", facecolor=CARD_BG, edgecolor=CARD_EC, lw=0.7),
 )
 
 axB.set_yticks(y_t)
-axB.set_yticklabels([x[0] for x in timeline], fontsize=8.3, fontweight="bold")
+axB.set_yticklabels([x[0] for x in timeline], fontsize=9.8, fontweight="bold")
 axB.invert_yaxis()
-axB.set_xlim(1980.0, 2033)
-axB.set_ylim(len(timeline) + 0.55, -0.75)
-axB.set_xlabel(r"Calendar year (TreeTime n = 859, $9.98 \times 10^{-5}$ subs/poly-site/yr)")
+axB.set_xlim(1975.0, 2037.5)
+axB.set_ylim(len(timeline) + 1.15, -0.75)
+axB.set_xlabel("Calendar year (TreeTime n = 859, 9.98e-5 subs/poly-site/yr)")
 axB.grid(axis="x")
 axB.set_axisbelow(True)
 leg_b = [
     plt.Line2D([0], [0], marker="D", color=INK, markerfacecolor=CHARCOAL, lw=1.6, markersize=6.0, label="tMRCA + 95% CI"),
-    plt.Line2D([0], [0], color=CHARCOAL, lw=1.4, ls="--", label="Pre-sampling interval"),
+    plt.Line2D([0], [0], color=CHARCOAL, lw=1.4, ls="--", label="Pre-sampling"),
     plt.Line2D([0], [0], color=CHARCOAL, lw=5.2, label="Observed span"),
 ]
-axB.legend(handles=leg_b, ncol=3, loc="upper center", bbox_to_anchor=(0.48, -0.17),
-           fontsize=8.0, columnspacing=1.0, handlelength=1.4)
+axB.legend(handles=leg_b, ncol=3, loc="upper center", bbox_to_anchor=(0.48, -0.18),
+           fontsize=9.8, columnspacing=0.9, handlelength=1.4)
 
 # ==============================================================================
 # Panel c: Reconstructed Continental Transitions on Paired No---aln n = 859 Tree (n = 149)
@@ -223,12 +223,12 @@ col_tot = tmat.sum(axis=0)
 asia_pct = 100.0 * row_tot[0] / total_events
 eu_pct = 100.0 * row_tot[1] / total_events
 axC.set_yticks(np.arange(5))
-axC.set_yticklabels([f"{r}\n(out={row_tot[i]})" for i, r in enumerate(regs)], fontweight="bold", fontsize=8.4)
+axC.set_yticklabels([f"{r}\n(out={row_tot[i]})" for i, r in enumerate(regs)], fontweight="bold", fontsize=9.8)
 axC.set_xticks(np.arange(5))
-axC.set_xticklabels([f"{r}\n(in={col_tot[i]})" for i, r in enumerate(regs)], fontweight="bold", fontsize=8.2)
+axC.set_xticklabels([f"{r}\n(in={col_tot[i]})" for i, r in enumerate(regs)], fontweight="bold", fontsize=9.8)
 axC.set_xlabel(f"Destination continent (paired no --aln n = 859 tree; total = {total_events})")
 axC.set_ylabel("Source continent")
-axC.set_title(f"Reconstructed continental transitions (AS {asia_pct:.1f}%, EU {eu_pct:.1f}%)", loc="left", pad=10)
+axC.set_title(f"Continental transitions (n = {total_events}; AS {asia_pct:.1f}%, EU {eu_pct:.1f}%)", loc="left", pad=10)
 cbC = fig.colorbar(imC, ax=axC, fraction=0.044, pad=0.03)
 style_colorbar(cbC, "Inferred transitions")
 
@@ -266,18 +266,18 @@ for kl in ["KL10", "KL19", "KL112", "KL24"]:
     med_cov = np.median([x["pSGH10_cov_pct"] for x in pl_meta_ord if x["K_locus"] == kl])
     lbl_d = f"ST15-{kl}\n(n={cnt}, med {med_cov:.0f}%)" if kl != "KL19" else "ST15-KL19\n(n=7: 4 iuc 1,\n3 iuc 5)"
     axD.text(-3.5, cur_y + cnt / 2 - 0.5, lbl_d, ha="right", va="center",
-             fontsize=8.0, fontweight="bold", color=KL_COLORS[kl])
+             fontsize=9.8, fontweight="bold", color=KL_COLORS[kl])
     cur_y += cnt
 
-axD.text(35.5, -1.2, "sil/pco\n(unaligned KL10)", ha="center", va="bottom", fontsize=7.4, fontweight="bold", color="#92400E")
-axD.text(115.0, -4.3, "iroBCDN / peg-344 / rmpA\n(unaligned in 27/27 iuc 1)", ha="center", va="bottom",
-         fontsize=7.4, fontweight="bold", color="#991B1B")
-axD.plot([115.0, 115.0], [-4.0, -0.7], color="#991B1B", lw=0.75, alpha=0.8)
-axD.text(145.5, -1.2, "iucABCD\n(aligned)", ha="center", va="bottom", fontsize=7.4, fontweight="bold", color="#065F46")
-axD.text(183.0, -1.2, "ter\n(aligned)", ha="center", va="bottom", fontsize=7.4, fontweight="bold", color="#1E40AF")
+axD.text(35.5, -1.2, "sil/pco\n(gap KL10)", ha="center", va="bottom", fontsize=9.8, fontweight="bold", color="#92400E")
+axD.text(115.0, -5.3, "iroBCDN/peg-344/rmpA\n(unaligned 27/27 iuc 1)", ha="center", va="bottom",
+         fontsize=9.8, fontweight="bold", color="#991B1B")
+axD.plot([115.0, 115.0], [-5.0, -0.7], color="#991B1B", lw=0.75, alpha=0.8)
+axD.text(145.5, -1.2, "iuc\n(aligned)", ha="center", va="bottom", fontsize=9.8, fontweight="bold", color="#065F46")
+axD.text(183.0, -1.2, "ter\n(aligned)", ha="center", va="bottom", fontsize=9.8, fontweight="bold", color="#1E40AF")
 
 axD.set_xlim(0, 232)
-axD.set_ylim(n_pl - 0.3, -7.6)
+axD.set_ylim(n_pl - 0.3, -9.5)
 axD.set_yticks([])
 axD.spines["left"].set_visible(False)
 axD.set_xlabel("Reference plasmid pSGH10 (CP025081.1, 231.6 kb) coordinate (kb)")
@@ -301,10 +301,10 @@ cbA.ax.set_position([posA2.x1 + 0.012, posA2.y0, posCB.width, posA2.height])
 
 # Exact shared top baseline for a/b titles, plus exact 2x2 grid alignment for a/b/c/d badges
 y_top_title = posB.y1 + 0.016
-fig.text(posA2.x0, y_top_title, f"fineSTRUCTURE linked co-ancestry (n = 245, c = {cfactor_val:.4f}, {fold_enrich:.1f}×)",
-         fontsize=10.4, fontweight="bold", color=INK, ha="left", va="bottom")
+fig.text(posA2.x0, y_top_title, f"fineSTRUCTURE linked co-ancestry (n = 245, {fold_enrich:.1f}×)",
+         fontsize=11.4, fontweight="bold", color=INK, ha="left", va="bottom")
 fig.text(posB.x0, y_top_title, "Exploratory matched no --aln TreeTime tMRCAs (with 95% CIs)",
-         fontsize=10.4, fontweight="bold", color=INK, ha="left", va="bottom")
+         fontsize=11.4, fontweight="bold", color=INK, ha="left", va="bottom")
 align_2x2_panel_labels(fig, axA, axB, axC, axD, y_top=y_top_title - 0.001)
 
 save_figure(fig, "results/figures/Fig7_ST15_coancestry_dating_dissemination_plasmid")

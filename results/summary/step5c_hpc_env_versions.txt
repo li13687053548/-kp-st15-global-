@@ -42,3 +42,6 @@ card    6052    nucl    2026-Dec-8
 ecoh    597     nucl    2026-Dec-8
 bacmet2 746     prot    2026-Dec-8
 upec_expec_vf   77      nucl    2026-Dec-8
+--- Additional verified HPC tool builds (queried 2026-12-09) ---
+kp_snippy/conda-meta: mummer4-4.0.0beta2-pl5.22.0_1.json (nucmer --version: 4.0.0beta2)
+kp_gubbins/conda-meta: fasttree-2.2.0-h7b50bb2_1.json (FastTree 2.2.0 Double precision)

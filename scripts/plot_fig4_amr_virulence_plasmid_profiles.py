@@ -70,12 +70,12 @@ def is_rmpa2_trunc(val):
 # ==============================================================================
 # Build 4-Panel Unified Editorial Figure 5
 # ==============================================================================
-fig = plt.figure(figsize=(13.2, 10.6))
+fig = plt.figure(figsize=(12.0, 10.2))
 gs = gridspec.GridSpec(
     2, 2, figure=fig,
     width_ratios=[1.0, 1.08],
-    height_ratios=[0.95, 1.22],
-    wspace=0.46, hspace=0.52,
+    height_ratios=[0.95, 1.24],
+    wspace=0.48, hspace=0.52,
 )
 
 # Panel a: AMR gene burden across the 4 major sublineages
@@ -105,7 +105,7 @@ for i, (vals, k) in enumerate(zip(data_amr, MAJOR_KLS)):
     med = np.median(vals)
     top_y = max(bp["caps"][2 * i + 1].get_ydata()[0], np.max(vals))
     axA.text(i, top_y + 1.8, f"med = {med:.0f}", ha="center", va="bottom",
-             fontsize=8.6, fontweight="bold", color=KL_COLORS[k])
+             fontsize=9.8, fontweight="bold", color=KL_COLORS[k])
 
 axA.set_xticks(np.arange(len(MAJOR_KLS)))
 axA.set_xticklabels([f"ST15-{k}\n(n={len(by_kl[k])})" for k in MAJOR_KLS], fontweight="bold")
@@ -113,7 +113,7 @@ axA.set_ylabel("Acquired resistance genes\n(Kleborate v3 count)")
 axA.set_ylim(-1, max(max(v) for v in data_amr) + 15)
 axA.text(
     0.03, 0.94, f"Kruskal–Wallis H = {kw_stat:.1f}, P = {kw_p:.1e}",
-    transform=axA.transAxes, fontsize=8.4, fontweight="bold", color=INK, va="top",
+    transform=axA.transAxes, fontsize=9.8, fontweight="bold", color=INK, va="top",
     bbox=dict(boxstyle="round,pad=0.30", fc=CARD_BG, ec=CARD_EC, lw=0.7),
 )
 axA.set_title("Antimicrobial resistance gene burden by sublineage", loc="left", pad=10)
@@ -135,13 +135,13 @@ for cat in cp_cats:
         if p >= 8.0:
             tc = "white" if cat not in ("None", "OXA-48-like") else INK
             axB.text(i, bot_b[i] + p / 2, f"{p:.0f}%", ha="center", va="center",
-                     fontsize=8.3, fontweight="bold", color=tc)
+                     fontsize=9.8, fontweight="bold", color=tc)
     bot_b += pcts
 
 for i, k in enumerate(MAJOR_KLS):
     pos = sum(1 for r in by_kl[k] if r.get("Bla_Carb_acquired", "-") != "-")
     axB.text(i, 102.2, f"CPase+ {100 * pos / len(by_kl[k]):.1f}%",
-             ha="center", va="bottom", fontsize=8.4, fontweight="bold", color=CHARCOAL)
+             ha="center", va="bottom", fontsize=9.8, fontweight="bold", color=CHARCOAL)
 
 axB.set_xticks(x_b)
 axB.set_xticklabels([f"ST15-{k}\n(n={len(by_kl[k])})" for k in MAJOR_KLS], fontweight="bold")
@@ -160,10 +160,10 @@ vir_defs = [
     ("ybt 17; ICEKp10 + clb 3", lambda r: r.get("Colibactin", "-") != "-"),
     ("Aerobactin (iuc+)", lambda r: r.get("Aerobactin", "-") != "-"),
     ("rmpA2 intact", lambda r: is_rmpa2_intact(r.get("rmpA2", "-"))),
-    ("rmpA2 truncated (decay)", lambda r: is_rmpa2_trunc(r.get("rmpA2", "-"))),
+    ("rmpA2 truncated", lambda r: is_rmpa2_trunc(r.get("rmpA2", "-"))),
     ("Salmochelin (iro+)", lambda r: r.get("Salmochelin", "-") != "-"),
     ("RmpADC+", lambda r: r.get("RmpADC", "-") != "-"),
-    ("Convergent CPase + iuc+", lambda r: r.get("Bla_Carb_acquired", "-") != "-" and r.get("Aerobactin", "-") != "-"),
+    ("CPase + iuc+ co-occur.", lambda r: r.get("Bla_Carb_acquired", "-") != "-" and r.get("Aerobactin", "-") != "-"),
 ]
 
 vmat = np.zeros((len(vir_defs), len(MAJOR_KLS)))
@@ -177,11 +177,11 @@ for i in range(vmat.shape[0]):
     for j in range(vmat.shape[1]):
         val = vmat[i, j]
         tc = "white" if val >= 36 else INK
-        axC.text(j, i, f"{val:.1f}%", ha="center", va="center", fontsize=8.3,
+        axC.text(j, i, f"{val:.1f}%", ha="center", va="center", fontsize=9.8,
                  fontweight="bold" if val >= 10 else "normal", color=tc)
 
 axC.set_yticks(np.arange(len(vir_defs)))
-axC.set_yticklabels([x[0] for x in vir_defs], fontsize=8.6)
+axC.set_yticklabels([x[0] for x in vir_defs], fontsize=9.8)
 axC.set_xticks(np.arange(len(MAJOR_KLS)))
 axC.set_xticklabels([f"ST15-{k}" for k in MAJOR_KLS], fontweight="bold")
 axC.set_title("ICEKp allele distribution & virulence-locus truncation", loc="left", pad=10)
@@ -214,11 +214,11 @@ for i in range(pmat.shape[0]):
     for j in range(pmat.shape[1]):
         val = pmat[i, j]
         tc = "white" if val >= 48 else INK
-        axD.text(j, i, f"{val:.1f}%", ha="center", va="center", fontsize=8.3,
+        axD.text(j, i, f"{val:.1f}%", ha="center", va="center", fontsize=9.8,
                  fontweight="bold" if val >= 30 else "normal", color=tc)
 
 axD.set_yticks(np.arange(len(pls_defs)))
-axD.set_yticklabels([x[0] for x in pls_defs], fontsize=8.6)
+axD.set_yticklabels([x[0] for x in pls_defs], fontsize=9.8)
 axD.set_xticks(np.arange(len(MAJOR_KLS)))
 axD.set_xticklabels([f"ST15-{k}" for k in MAJOR_KLS], fontweight="bold")
 axD.set_title("Sublineage-associated plasmid replicon markers", loc="left", pad=10)

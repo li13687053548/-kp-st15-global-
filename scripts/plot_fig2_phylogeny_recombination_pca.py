@@ -110,8 +110,8 @@ n_tips = len(leaves)
 leaf_xs = [l.x for l in leaves]
 x_cap = float(np.percentile(leaf_xs, 99.3))
 
-fig = plt.figure(figsize=(13.2, 10.1))
-gs = gridspec.GridSpec(2, 2, figure=fig, width_ratios=[1.22, 1.0], height_ratios=[1.22, 0.92], wspace=0.30, hspace=0.38)
+fig = plt.figure(figsize=(12.8, 10.6))
+gs = gridspec.GridSpec(2, 2, figure=fig, width_ratios=[1.26, 1.0], height_ratios=[1.22, 0.92], wspace=0.34, hspace=0.40)
 
 # Panel a: Recombination-free ML Phylogeny (n = 862 + Reference) with 4 color tracks
 axA = fig.add_subplot(gs[0, 0])
@@ -149,7 +149,7 @@ for l in leaves:
 
 for x0, clist, tlbl in zip(x_starts, [kl_cols, ol_cols, reg_cols, cp_cols], track_labels):
     draw_track(axA, x0, strip_w, clist)
-    axA.text(x0 + strip_w / 2, -20, tlbl, ha="center", va="bottom", fontsize=8.0, fontweight="bold", color=CHARCOAL, rotation=38)
+    axA.text(x0 + strip_w / 2, -20, tlbl, ha="center", va="bottom", fontsize=9.4, fontweight="bold", color=CHARCOAL, rotation=38)
 
 x_ann = x_starts[-1] + strip_w + gap
 for kl_lbl, f1_txt in [
@@ -162,14 +162,14 @@ for kl_lbl, f1_txt in [
     ys = [l.y for l in leaves if kleb.get(l.name, {}).get("K_locus") == kl_lbl]
     if ys:
         axA.text(x_ann, float(np.median(ys)), f1_txt, va="center", ha="left",
-                 fontsize=7.8, fontweight="bold", color=KL_COLORS[kl_lbl])
+                 fontsize=9.4, fontweight="bold", color=KL_COLORS[kl_lbl])
 
-axA.set_xlim(-x_cap * 0.02, x_starts[-1] + strip_w + x_cap * 0.72)
+axA.set_xlim(-x_cap * 0.02, x_starts[-1] + strip_w + x_cap * 0.92)
 axA.set_ylim(n_tips + 14, -65)
 axA.set_yticks([])
 axA.spines["left"].set_visible(False)
 axA.set_xlabel("Substitutions / polymorphic site (IQ-TREE 3.1.4 GTR+G; 99.3rd pct cap)")
-axA.set_title("Recombination-free core ML phylogeny of ST15 (n = 862)", loc="left", pad=12)
+axA.set_title("Recombination-free core ML phylogeny of ST15 (n = 862)", loc="left", pad=18)
 
 # Place compact vertical legends in 100% branch-free zones:
 # Far-left single column (K-locus, O-locus, Region; stays well left of x=0.006 & above basal trunk)
@@ -179,22 +179,22 @@ ol_handles = [Patch(fc=OL_COLORS[k], label=k) for k in ["OL2α.1", "OL2α.2", "O
 reg_handles = [Patch(fc=REG_COLORS[k], label=k) for k in ["Asia", "Americas", "Europe", "Oceania", "Africa"]]
 cp_handles = [Patch(fc=CP_COLORS[k], edgecolor="#94A3B8" if k == "None" else "none", label=k) for k in ["KPC", "NDM", "OXA-48-like", "Dual/Multi", "VIM", "IMP", "None"]]
 
-leg_kw = dict(frameon=False, handlelength=0.90, handletextpad=0.40, labelspacing=0.20,
-              fontsize=7.2, title_fontsize=7.5, borderpad=0.15, alignment="left")
-leg1 = axA.legend(handles=kl_handles, title="K-locus", ncol=1, loc="upper left", bbox_to_anchor=(-0.02, 0.97), **leg_kw)
+leg_kw = dict(frameon=False, handlelength=0.85, handletextpad=0.32, labelspacing=0.16,
+              fontsize=9.2, title_fontsize=9.5, borderpad=0.10, alignment="left")
+leg1 = axA.legend(handles=kl_handles, title="K-locus", ncol=1, loc="upper left", bbox_to_anchor=(-0.03, 0.99), **leg_kw)
 leg1.get_title().set_fontweight("bold")
 axA.add_artist(leg1)
 
-leg2 = axA.legend(handles=ol_handles, title="O-locus", ncol=1, loc="upper left", bbox_to_anchor=(-0.02, 0.65), **leg_kw)
+leg2 = axA.legend(handles=ol_handles, title="O-locus", ncol=1, loc="upper left", bbox_to_anchor=(-0.03, 0.62), **leg_kw)
 leg2.get_title().set_fontweight("bold")
 axA.add_artist(leg2)
 
-leg3 = axA.legend(handles=reg_handles, title="Region", ncol=1, loc="upper left", bbox_to_anchor=(-0.02, 0.46), **leg_kw)
+leg3 = axA.legend(handles=reg_handles, title="Region", ncol=1, loc="upper left", bbox_to_anchor=(-0.03, 0.42), **leg_kw)
 leg3.get_title().set_fontweight("bold")
 axA.add_artist(leg3)
 
 leg4 = axA.legend(handles=cp_handles, title="CPase", ncol=2, loc="upper left",
-                  bbox_to_anchor=(0.67, 0.74), columnspacing=0.65, **leg_kw)
+                  bbox_to_anchor=(0.62, 0.71), columnspacing=0.50, **leg_kw)
 leg4.get_title().set_fontweight("bold")
 
 # Panel b: Pairwise Recombination-Free Core SNP Distance Matrix
@@ -219,7 +219,7 @@ for i in range(4):
     for j in range(4):
         val = dmat[i, j]
         tc = "white" if val >= 175 else INK
-        axB.text(j, i, lbl_mat[i][j], ha="center", va="center", fontsize=9.0,
+        axB.text(j, i, lbl_mat[i][j], ha="center", va="center", fontsize=9.8,
                  fontweight="bold" if i == j else "normal", color=tc)
         if i == j:
             axB.add_patch(plt.Rectangle((j - 0.49, i - 0.49), 0.98, 0.98, fill=False, edgecolor=KL_COLORS["KL19"], linewidth=2.0, zorder=4))
@@ -229,11 +229,11 @@ axB.set_xticklabels([f"ST15-{k}" for k in kl4], fontweight="bold")
 axB.set_yticks(np.arange(4))
 axB.set_yticklabels([f"ST15-{k}\n(n={sum(1 for r in kleb.values() if r['K_locus']==k)})" for k in kl4], fontweight="bold")
 axB.set_xlabel("Median (IQR) recombination-free core SNPs")
-axB.set_title("Within- vs between-sublineage core SNP divergence", loc="left", pad=12)
+axB.set_title("Within- vs between-sublineage core SNP divergence", loc="left", pad=18)
 cbB = fig.colorbar(imB, ax=axB, fraction=0.045, pad=0.04)
 style_colorbar(cbB, "Median core SNPs")
-axB.text(0.5, -0.155, "Red outline = within-sublineage diversity; off-diagonal = between-sublineage",
-         transform=axB.transAxes, ha="center", va="top", fontsize=7.6, style="italic", color=MUTED)
+axB.text(0.5, -0.175, "Red outline = within-sublineage; off-diagonal = between-sublineage",
+         transform=axB.transAxes, ha="center", va="top", fontsize=9.2, style="italic", color=MUTED)
 
 # Panel c: MUMmer 1 kb Sliding-Window SNP Density
 axC = fig.add_subplot(gs[1, 0])
@@ -247,8 +247,8 @@ hi = y_snps >= 10
 axC.scatter(x_mb[hi], y_snps[hi], color=KL_COLORS["KL19"], s=9, zorder=3)
 
 axC.annotate("K/O-locus recombination tract\n1.72–1.92 Mb (~198 kb)\n2,304 / 3,283 SNPs (70.2%)\nKL24+OL2α.1 vs KL19+OL2α.2",
-             xy=(1.82, 128), xytext=(2.48, 86),
-             fontsize=8.2, fontweight="bold", color="#7F1D1D",
+             xy=(1.82, 128), xytext=(2.42, 86),
+             fontsize=9.4, fontweight="bold", color="#7F1D1D",
              bbox=dict(boxstyle="round,pad=0.35", fc="#FEF2F2", ec=KL_COLORS["KL19"], lw=0.8),
              arrowprops=dict(arrowstyle="->", color=KL_COLORS["KL19"], lw=1.1, connectionstyle="arc3,rad=-0.12"))
 
@@ -272,19 +272,19 @@ clade_blocks = [
 ]
 
 axD.axvspan(1795, 1820, facecolor="#F1F5F9", edgecolor="#94A3B8", linestyle="--", lw=0.8, zorder=1)
-axD.text(1807.5, -0.78, "K/O locus", ha="center", va="bottom", fontsize=7.9, fontweight="bold", color=MUTED,
+axD.text(1807.5, -0.78, "K/O locus", ha="center", va="bottom", fontsize=9.2, fontweight="bold", color=MUTED,
          bbox=dict(boxstyle="round,pad=0.14", fc="white", ec="none", alpha=0.85))
 
 for i, (lbl, segs, col, note) in enumerate(clade_blocks):
     for (st, en) in segs:
         axD.barh(i, en - st, left=st, height=0.46, color=col, edgecolor="white", linewidth=0.6, alpha=0.92, zorder=3)
     max_en = max(e for _, e in segs)
-    axD.text(max_en + 8, i, note, va="center", ha="left", fontsize=7.9, fontweight="bold", color=col)
+    axD.text(max_en + 8, i, note, va="center", ha="left", fontsize=9.2, fontweight="bold", color=col)
 
 axD.set_yticks(np.arange(len(clade_blocks)))
-axD.set_yticklabels([x[0] for x in clade_blocks], fontsize=8.1, fontweight="bold")
+axD.set_yticklabels([x[0] for x in clade_blocks], fontsize=9.3, fontweight="bold")
 axD.invert_yaxis()
-axD.set_xlim(1470, 2210)
+axD.set_xlim(1470, 2295)
 axD.set_ylim(len(clade_blocks) - 0.35, -0.82)
 axD.set_xlabel("Reference coordinate (kb, SAMN22024781)")
 axD.set_title("Gubbins recombination blocks at the K/O hotspot", loc="left", pad=10)

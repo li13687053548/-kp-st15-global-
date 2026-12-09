@@ -1,9 +1,9 @@
 # 针对 Codex 独立审稿报告的修订记录与核验说明
 
-- **修订日期**：2026-12-09
-- **修订基线**：Git HEAD `2758a7dc7d487c8186702c418a1c3e2bd7d3a877`（`kp-st15-global`）
-- **审稿依据**：[Independent_PreSubmission_Review_Codex.md](file:///C:/Users/LP/AppData/Roaming/Orbital/scratch/kp-st15-global/manuscript/Independent_PreSubmission_Review_Codex.md)
-- **Git 状态说明**：按要求**未执行** `git commit` 或 `git push`，所有原始数据表及 3 个既存未跟踪文件（`manuscript/Independent_PreSubmission_Review_Codex.md`、`manuscript/REVIEW_READINESS_STATUS.md`、`results/summary/step4b_kl19_donor_st_screen.json`）均保持原样。
+- **修订日期**：2026-12-09（多轮累进修订记录：第 1–6 节为首轮修订历史快照，第 7 节为 Step 5c 整合历史快照，**第 8 节为面向 Codex Round-2 审稿意见的当前最终修订状态**）
+- **历史首轮基线**：Git HEAD `2758a7dc7d487c8186702c418a1c3e2bd7d3a877` → Round-2 审稿基线 `e928c09`（`kp-st15-global`）
+- **审稿依据**：Round-1 [Independent_PreSubmission_Review_Codex.md](file:///C:/Users/LP/AppData/Roaming/Orbital/scratch/kp-st15-global/manuscript/Independent_PreSubmission_Review_Codex.md)；Round-2 [Independent_PreSubmission_Review_Codex_Round2.md](file:///C:/Users/LP/AppData/Roaming/Orbital/scratch/kp-st15-global/manuscript/Independent_PreSubmission_Review_Codex_Round2.md)
+- **历史节状态说明**：第 1–7 节完整保留为当时阶段的真实操作审计快照（当时未提交/未推送）；第 8 节记录经作者明确指令完成全部 Round-2 修订、作者/基金更新并推送至 `origin/main` 的最新状态，两份 Codex 独立审阅报告均保持原样未修改。
 
 ---
 
@@ -159,3 +159,28 @@
   - **敏感面板边界**：Fig. 3 与 Fig. 7d 仅作中性排版、配色与字体统一，未扩展或加强定向供体筛选、毒力工程或功能关联呈现，未重跑序列比对或覆盖 `results/summary/` 下任何原始汇总文件（已通过 `git diff --stat results/summary/` 确认 0 改动）。
   - **实际检查发现并修复**：目视全检 7 张重绘 PNG 后，修复了 Fig. 7b 的两个 Arial 缺失字形（`↳`、`⁻⁷`）、Fig. 6a 无序 `set` 导致的末位国家随机与 `PT/TH` 缩写（改为确定性排序并补全英文国名），以及 Fig. 2d `K/O locus` 标签与虚线轻微相接；重建 Word 主稿（4.49 MB，0 格式泄漏，7 张内嵌图尺寸 `6.45 × 4.64–5.68 in`）与 Cover Letter（40.0 KB），并用 PyMuPDF 对全部 7 份矢量 PDF 按 `6.45 in` 最终版心宽度（150 DPI）渲染抽检了最密集图件（Fig. 2、Fig. 7）的矢量清晰度与可读性（注：本轮 Word COM 自动转 PDF 进程因早先任务取消遗留的后台锁出现阻塞，已清理残留进程，未在本轮重新执行 Word COM 全页导出）。
 - **留交复核**：本轮未执行 `git commit / git push`，所有既有审阅报告与原始数据原封保留，待 Codex 独立复核（且不自行宣称通过或担保期刊接收/审美达标）。
+
+---
+
+## 8. Codex Round-2 独立审阅定向修订与作者/基金更新记录（2026-12-09，当前最新状态）
+
+基于 Codex Round-2 审稿报告 [Independent_PreSubmission_Review_Codex_Round2.md](file:///C:/Users/LP/AppData/Roaming/Orbital/scratch/kp-st15-global/manuscript/Independent_PreSubmission_Review_Codex_Round2.md)（评审对象 `e928c09`），以及作者于本轮补充确认的 HPC 精确构建号、作者署名与 4 项官方英文基金名称，已一次性完成全部 **5 项 MAJOR（R2-M1–R2-M5）**、全部 **MINOR** 与元数据同步：
+
+### 8.1 Codex Round-2 全部 5 项 MAJOR 闭环状态
+
+| 编号 | Round-2 审稿问题 | 处理状态 | 核验后的具体修订措施 |
+|---|---|---|---|
+| **R2-M1** | `fineSTRUCTURE` (`PathB_linked_k10`) 低 `c` 告警（`c = 0.028364 < 0.1`）、`max 1500` 近似树告警、未验证跨链 MCMC 收敛与高度碎分群（`K = 103` 中含 39 单株/27 双株/21 三株簇）未披露 | **已完全闭环** | 在 Abstract、Results、Discussion、Methods、Fig. 7a 标注/图注、Cover Letter 与 `Table_S7a` 中全面透明披露：`c = 0.028364`（低于经验 `0.1–2` 告警区间）、Stage-4 MergeTree `max 1500` 近似组合截断告警、未开展双链 Gelman–Rubin/共现矩阵跨链收敛检验，以及 `K = 103` 的细粒度结构（39 单株、27 双株、21 三株簇；`238/245 [97.1%]` 菌株落入 100% 亚系纯簇），将全套结果严格定性为 **exploratory linked-haploid clustering**，移除“independently corroborated / complete verification”式强背书。 |
+| **R2-M2** | Discussion L115 仍写“all 81 `iuc+` isolates consistently lacked canonical hypermucoviscosity loci (`iroBCDN`, `rmpA`/`rmpA2`)”，被全队列 `step2b_kleborate_unified.tsv` 反驳 | **已完全闭环** | 依据 `step2b_kleborate_unified.tsv` 实测数据精确修正：全队列 81 株 `iuc+` 菌株中极少携带完整经典高黏液位点（仅 `1/81` 检出 `iro 1`、`2/81` 检出部分 `rmp 1; KpVP-1 (partial)`、`8/81` 检出无截断标记的 `rmpA2_9`，而 `rmpA2` 截断广泛存在，如 `ST15-KL10` 35/67 [52.2%]），清晰区分全队列 81 株 `iuc+` 统计与 30 株抽样 `pSGH10` 比对中 27/27 株 `iuc 1` 基因组在 `105–125 kb` 区段一致未比对的观测。 |
+| **R2-M3** | 7 张主图缩至 180 mm 最终版心宽度后，最小有效字号仅 `4.10–4.86 pt` | **已完全闭环** | 统一调高 `plot_style_ncomms.py` 与全部 7 个绘图脚本字号并微调画布宽度与留白，同步修复目视发现的 Fig. 2 轨道标题/CPase 图例间距、Fig. 3c 覆盖区标头间距、Fig. 6b 2018 柱文字重叠与 Fig. 7b tMRCA 年份贴边问题；经 PyMuPDF 对全部 7 份矢量 PDF 实测，缩放至 **180 mm（510.24 pt）** 宽度后最小有效字号全部达 **`5.62–5.98 pt`**（Fig. 1 `5.75 pt`、Fig. 2 `5.71 pt`、Fig. 3 `5.66 pt`、Fig. 4 `5.81 pt`、Fig. 5 `5.93 pt`、Fig. 6 `5.62 pt`、Fig. 7 `5.98 pt`），全部嵌入可编辑 `ArialMT / Arial-BoldMT [Type0]` 字体，7 张 300-DPI PNG 均已逐张二次目视复核无重叠。 |
+| **R2-M4** | 40 次亚抽样 Mugration（三洲 `n=150` 与四洲 `n=35`）实际运行在旧归档 Step 5b `n=857` 树上，而非新配对 Step 5c `n=857` 树 | **已完全闭环** | 在 Results、Discussion、Methods、Fig. 7c 图注、Cover Letter 与 `Table_S7a` / `Contents` 中全部显式标注这 40 次均衡抽样重复源自**归档的 Step 5b `n = 857` 定年树（早期无 `--aln` 尺度）**，未在 Step 5c `n = 857` 树上重跑，与 Step 5c 配对全量树（149 次）及 Step 4a 归档 `--aln` 树（156 次）清晰隔离。 |
+| **R2-M5** | Fig. 3c `1 kb` 滑窗图视觉上未区分 0 SNP 对齐窗与未比对覆盖缺口 | **已完全闭环** | 严格在不重跑序列比对、不伪造逐 kb 覆盖标记的前提下，依据 `step5_candidate_metrics.tsv` 实测半区覆盖指标在 Fig. 3c 中叠加透明分区阴影与标头：上游半区 `1,659–1,762.5 kb`（匹配 ST 覆盖 `100%`）、下游半区 `1,762.5–1,866 kb`（因闭合参考 `SAMN16770105` 含 ~50 kb 特有插入导致匹配 ST 覆盖 `51.7–52.9%` 的斜线阴影区）及 `1,920 kb` 虚线视觉尾界，并在坐标轴、图注与正文中明确将全部 SNP 密度统计严格限定于已比对区域。 |
+
+### 8.2 Codex Round-2 MINOR 项与 HPC 软件构建号闭环
+- **精确 HPC 构建号补齐**：依据作者在 `hpc-lkc-bi1` 实测回传的 `conda-meta` 与 `--version` 输出，已在 [step5c_hpc_env_versions.txt](file:///C:/Users/LP/AppData/Roaming/Orbital/scratch/kp-st15-global/results/summary/step5c_hpc_env_versions.txt) 与 Methods 中补齐 **`MUMmer4 v4.0.0beta2`**（`kp_snippy/conda-meta: mummer4-4.0.0beta2-pl5.22.0_1.json`）与 **`FastTree v2.2.0` Double precision**（`kp_gubbins/conda-meta: fasttree-2.2.0-h7b50bb2_1.json`）；全部主流程软件与数据库构建号均已闭环。
+- **其余全部 MINOR 修正**：全稿统一 `IQ-TREE v3.1.4`（清除残留 `IQ-TREE2` 写法）；Abstract 95 株比较明确写清含 8 株 `ST15-KL19` 与 1 株 `ST15-KL24` 对照；对 `F1 < 1` 的近纯亚系（`KL112` 0.988、`KL19` 0.980、`KL28` 0.979）与严格单系（`KL10` 1.000）采用精确区分措辞；明确 `Δ ≤ 0.08 yr` 对应 7 个 best-F1 节点（`ST15-KL28` 全 24 株 strict MRCA 在 569 株内节点上差 `0.10 yr`）；Fig. 5c/6b/6c 标题与图注进一步中性化；本文件顶部补齐清晰的分轮时间线标记。
+
+### 8.3 作者署名、单位与 4 项官方英文基金名称同步（按作者指令更新）
+- **10 位作者与通信/第一作者调整**：`Ping Li (1,2)` 调整为**唯一第一作者**（移除原 `†` 共同第一作者标记）；在 `Pengxiang Gao` 之前新增 **`Wei Dai (6)`**（单位 6：`Center for Promotion of Culture Development, Chinese Academy of Social Sciences, China.`）；`Yin Huang` 单位确认为 **`1,3`**（与 `TianYu Zou` 相同）；**`Yanghua Xiao (1,2,*)`** 与 **`Tianxin Xiang (2,5,*)`** 设为共同通信作者，**`Pengxiang Gao (1,2)`** 调整为普通作者。
+- **4 项官方英文基金全称**：已按作者提供原文同步至 Markdown 正稿、Word 主稿及 Cover Letter：`Science and Technology Research Project of the Jiangxi Provincial Department of Education (Grant No. GJJ2400132)`、`Youth Talent Scientific Research Cultivation Fund of the First Affiliated Hospital of Nanchang University (Grant No. YFYPY202413)`、`Natural Science Foundation of Jiangxi Province (Grant No. 20252BAC200441)`、`Provincial Key Laboratory Development Program of Jiangxi (Grant No. 20232BBG70020)`。
+- **未编造的剩余待作者确认项（仅 3 项行政信息）**：(1) `Yanghua Xiao` 通信邮箱（当前标 `[email pending author confirmation]`）；(2) `Wei Dai` 的具体 CRediT 贡献角色（当前标 `[CRediT role pending author confirmation]`）；(3) 10 位作者的最终署名顺序确认（特别是 `Yanghua Xiao*` 置第 9 位作共同通信作者）及全员独立审阅批准与利益冲突确认。
