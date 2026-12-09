@@ -50,7 +50,8 @@ axA.set_title("Pan-genome (solid) & ≥99% core (dashed) curves", loc="left", pa
 add_panel_label(axA, "a", x=-0.14, y=1.05)
 axA.grid(True)
 axA.set_axisbelow(True)
-leg_a = axA.legend(frameon=True, facecolor="white", framealpha=0.95, edgecolor=CARD_EC, loc="upper left", fontsize=7.8)
+leg_a = axA.legend(frameon=True, facecolor="white", framealpha=0.95, edgecolor=CARD_EC,
+                   loc="lower right", bbox_to_anchor=(0.985, 0.14), fontsize=7.9)
 leg_a.get_frame().set_linewidth(0.7)
 
 # Panel b: Core / Soft-Core / Accessory Composition
