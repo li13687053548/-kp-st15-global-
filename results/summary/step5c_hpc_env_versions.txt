@@ -1,0 +1,33 @@
+Exported UTC: 2026-12-09T04:54:41Z
+--- ENV: kp_kleborate ---
+Python 3.11.18
+kaptive-3.3.2-pyhdfd78af_0.json
+kleborate-3.3.0b2-pyhdfd78af_0.json
+--- ENV: kp_abricate ---
+scripts/run_step5c_treetime.sh: line 29: /home/cs-ping.li/.conda/envs/kp_abricate/bin/python: No such file or directory
+abricate-1.4.0-h05cac1d_0.json
+--- ENV: kp_snippy ---
+Python 3.10.9
+bwa-0.7.17-he4a0461_11.json
+plink-1.90b7.7-h7b50bb2_0.json
+snippy-3.1-pl5.22.0_1.json
+--- ENV: kp_gubbins ---
+Python 3.12.16
+gubbins-3.5-py312h0f32810_0.json
+iqtree-3.1.4-h8471819_0.json
+snp-dists-1.2.0-h577a1d6_0.json
+--- ENV: kp_prokka ---
+scripts/run_step5c_treetime.sh: line 29: /home/cs-ping.li/.conda/envs/kp_prokka/bin/python: No such file or directory
+prokka-1.15.6-pl5321hcbfc158_1.json
+--- ENV: kp_panaroo ---
+Python 3.11.18
+panaroo-1.8.1-pyhdfd78af_0.json
+--- ENV: kp_treetime ---
+Python 3.11.18
+treetime-0.12.1-pyhdfd78af_0.json
+--- ENV: kp_finestructure ---
+Python 3.11.18
+finestructure-4.1.1-pl5321hdfd78af_0.json
+--- Abricate DB list ---
+Can't locate Path/Tiny.pm in @INC (you may need to install the Path::Tiny module) (@INC contains: /usr/local/lib64/perl5 /usr/local/share/perl5 /usr/lib64/perl5/vendor_perl /usr/share/perl5/vendor_perl /usr/lib64/perl5 /usr/share/perl5) at /home/cs-ping.li/.conda/envs/kp_abricate/bin/abricate line 7.
+BEGIN failed--compilation aborted at /home/cs-ping.li/.conda/envs/kp_abricate/bin/abricate line 7.

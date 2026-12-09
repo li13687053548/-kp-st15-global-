@@ -1,0 +1,424 @@
+[Step 5c:full_n859_noaln] n_tips=859 (dropped=4)
+[Step 5c:full_n859_noaln] CMD: treetime --tree work/step5c/treetime_paired_noaln/full_n859_noaln/full_n859_noaln_input.nwk --dates work/step5c/treetime_paired_noaln/full_n859_noaln/full_n859_noaln_dates.csv --sequence-length 26942 --reroot least-squares --clock-filter 3 --covariation --confidence --outdir work/step5c/treetime_paired_noaln/full_n859_noaln/treetime_out
+
+Attempting to parse dates...
+	Using column 'name' as name. This needs match the taxon names in the tree!!
+	Using column 'date' as date.
+
+0.00	-TreeAnc: set-up
+
+0.14	TreeTime.reroot: with method or node: least-squares
+
+0.14	TreeTime.reroot: rerooting will ignore covariance and shared ancestry.
+
+0.92	TreeTime.reroot: with method or node: least-squares
+
+0.92	TreeTime.reroot: rerooting will account for covariance and shared ancestry.
+
+1.62	###TreeTime.run: INITIAL ROUND
+
+27.72	TreeTime.reroot: with method or node: least-squares
+
+27.73	TreeTime.reroot: rerooting will account for covariance and shared
+     	ancestry.
+
+28.40	###TreeTime.run: rerunning timetree after rerooting
+
+54.77	###TreeTime.run: ITERATION 1 out of 2 iterations
+
+54.77	DEPRECATION WARNING. TreeTime.resolve_polytomies: You are resolving
+     	polytomies using the old 'greedy' mode. This is not well suited for large
+     	polytomies. Stochastic resolution will become the default in future
+     	versions. To switch now, rerun with the flag `--stochastic-resolve`. To
+     	keep using the greedy method in the future, run with `--greedy-resolve`
+
+81.25	###TreeTime.run: CONVERGED
+
+160.61	###TreeTime.run: FINAL ROUND - confidence estimation via marginal
+      	reconstruction
+
+170.61	TreeTime: the following tips have been marked as outliers. Their date
+      	constraints were not used. Please remove them from the tree. Their dates
+      	have been reset:
+
+170.61	SAMD00497419, input date: 2019.5, apparent date: 2050.87
+
+170.61	SAMD00497489, input date: 2019.5, apparent date: 2048.89
+
+170.61	SAMN34111336, input date: 2020.5, apparent date: 2051.04
+
+170.61	SAMN08399994, input date: 2015.5, apparent date: 2044.39
+
+170.61	SAMN08399999, input date: 2015.5, apparent date: 2044.73
+
+170.61	SAMN08400003, input date: 2015.5, apparent date: 2045.11
+
+170.61	SAMN15355811, input date: 2014.5, apparent date: 2024.03
+
+170.61	SAMN08400012, input date: 2015.5, apparent date: 2028.59
+
+170.61	SAMN08400001, input date: 2015.5, apparent date: 2033.99
+
+170.61	SAMN08400004, input date: 2015.5, apparent date: 2033.17
+
+170.61	SAMN08400020, input date: 2015.5, apparent date: 2031.23
+
+170.61	SAMN08400002, input date: 2015.5, apparent date: 2030.86
+
+170.61	SAMN08400006, input date: 2015.5, apparent date: 2032.00
+
+170.61	SAMN08400027, input date: 2015.5, apparent date: 2031.99
+
+170.61	SAMN08399993, input date: 2015.5, apparent date: 2028.56
+
+170.61	SAMN08400016, input date: 2015.5, apparent date: 2028.94
+
+170.61	SAMN08400011, input date: 2015.5, apparent date: 2030.86
+
+170.61	SAMN08400017, input date: 2015.5, apparent date: 2030.09
+
+170.61	SAMN08400013, input date: 2015.5, apparent date: 2029.30
+
+170.61	SAMN08400014, input date: 2015.5, apparent date: 2030.09
+
+170.61	SAMN08400023, input date: 2015.5, apparent date: 2035.07
+
+170.61	SAMN08399997, input date: 2015.5, apparent date: 2031.23
+
+170.61	SAMN08399998, input date: 2015.5, apparent date: 2030.84
+
+170.61	SAMN08399996, input date: 2015.5, apparent date: 2033.15
+
+170.61	SAMN08400015, input date: 2015.5, apparent date: 2032.78
+
+170.61	SAMN08400022, input date: 2015.5, apparent date: 2030.83
+
+170.61	SAMN08400009, input date: 2015.5, apparent date: 2032.37
+
+170.61	SAMN08400000, input date: 2015.5, apparent date: 2032.38
+
+170.61	SAMN08400007, input date: 2015.5, apparent date: 2033.94
+
+170.61	SAMN08400025, input date: 2015.5, apparent date: 2033.88
+
+170.61	SAMN08400024, input date: 2015.5, apparent date: 2033.48
+
+170.61	SAMN15355660, input date: 2017.5, apparent date: 2044.30
+
+170.61	SAMN15355773, input date: 2017.5, apparent date: 2044.33
+
+170.61	SAMN15355655, input date: 2017.5, apparent date: 2044.59
+
+170.61	SAMN15355794, input date: 2017.5, apparent date: 2044.59
+
+170.61	SAMN15355723, input date: 2017.5, apparent date: 2045.70
+
+170.61	SAMN15355724, input date: 2017.5, apparent date: 2044.94
+
+170.61	SAMN15355699, input date: 2017.5, apparent date: 2045.30
+
+170.61	SAMN15355707, input date: 2017.5, apparent date: 2045.30
+
+170.61	SAMN15355716, input date: 2017.5, apparent date: 2046.05
+
+170.61	SAMN15355769, input date: 2017.5, apparent date: 2045.30
+
+170.61	SAMN15355656, input date: 2017.5, apparent date: 2044.94
+
+170.61	SAMN15355770, input date: 2017.5, apparent date: 2044.58
+
+170.61	SAMN15355652, input date: 2017.5, apparent date: 2046.08
+
+170.61	SAMN15355712, input date: 2017.5, apparent date: 2046.48
+
+170.61	SAMN15355670, input date: 2017.5, apparent date: 2045.31
+
+170.61	SAMN15355720, input date: 2017.5, apparent date: 2044.92
+
+170.61	SAMN15355728, input date: 2017.5, apparent date: 2045.34
+
+170.61	SAMN15355729, input date: 2017.5, apparent date: 2045.34
+
+170.61	SAMN15355701, input date: 2017.5, apparent date: 2044.94
+
+170.61	SAMN15355793, input date: 2017.5, apparent date: 2045.69
+
+170.61	SAMN15355722, input date: 2017.5, apparent date: 2046.88
+
+170.61	SAMN15355725, input date: 2017.5, apparent date: 2045.72
+
+170.61	SAMN30031162, input date: 2022.5, apparent date: 2044.82
+
+Inferred sequence evolution model (saved as work/step5c/treetime_paired_noaln/full_n859_noaln/treetime_out/sequence_evolution_model.txt):
+Substitution rate (mu): 1.0
+
+Equilibrium frequencies (pi_i):
+  A: 0.2
+  C: 0.2
+  G: 0.2
+  T: 0.2
+  -: 0.2
+
+Symmetrized rates from j->i (W_ij):
+	A	C	G	T	-
+  A	0	1.25	1.25	1.25	1.25
+  C	1.25	0	1.25	1.25	1.25
+  G	1.25	1.25	0	1.25	1.25
+  T	1.25	1.25	1.25	0	1.25
+  -	1.25	1.25	1.25	1.25	0
+
+Actual rates from j->i (Q_ij):
+	A	C	G	T	-
+  A	0	0.25	0.25	0.25	0.25
+  C	0.25	0	0.25	0.25	0.25
+  G	0.25	0.25	0	0.25	0.25
+  T	0.25	0.25	0.25	0	0.25
+  -	0.25	0.25	0.25	0.25	0
+
+
+--- molecular clock model (saved as work/step5c/treetime_paired_noaln/full_n859_noaln/treetime_out/molecular_clock.txt):
+
+Root-Tip-Regression:
+ --rate:	9.977e-05 +/- 3.57e-06 (one std-dev)
+ --chi^2:	1739665.68
+ --r^2:  	0.12
+
+--- saved tree as 
+	 work/step5c/treetime_paired_noaln/full_n859_noaln/treetime_out/timetree.pdf
+
+--- root-to-tip plot saved to  
+	work/step5c/treetime_paired_noaln/full_n859_noaln/treetime_out/root_to_tip_regression.pdf
+--- saved divergence times in 
+	 work/step5c/treetime_paired_noaln/full_n859_noaln/treetime_out/dates.tsv
+
+--- tree saved in nexus format as  
+	 work/step5c/treetime_paired_noaln/full_n859_noaln/treetime_out/timetree.nexus
+
+--- tree saved in auspice json format as  
+	 work/step5c/treetime_paired_noaln/full_n859_noaln/treetime_out/auspice_tree.json
+
+--- divergence tree saved in nexus format as  
+	 work/step5c/treetime_paired_noaln/full_n859_noaln/treetime_out/divergence_tree.nexus
+
+--- saved detected outliers as work/step5c/treetime_paired_noaln/full_n859_noaln/treetime_out/outliers.tsv
+[Step 5c:pruned_n857_noaln] n_tips=857 (dropped=6)
+[Step 5c:pruned_n857_noaln] CMD: treetime --tree work/step5c/treetime_paired_noaln/pruned_n857_noaln/pruned_n857_noaln_input.nwk --dates work/step5c/treetime_paired_noaln/pruned_n857_noaln/pruned_n857_noaln_dates.csv --sequence-length 26942 --reroot least-squares --clock-filter 3 --covariation --confidence --outdir work/step5c/treetime_paired_noaln/pruned_n857_noaln/treetime_out
+
+Attempting to parse dates...
+	Using column 'name' as name. This needs match the taxon names in the tree!!
+	Using column 'date' as date.
+
+0.00	-TreeAnc: set-up
+
+0.14	TreeTime.reroot: with method or node: least-squares
+
+0.14	TreeTime.reroot: rerooting will ignore covariance and shared ancestry.
+
+0.92	TreeTime.reroot: with method or node: least-squares
+
+0.92	TreeTime.reroot: rerooting will account for covariance and shared ancestry.
+
+1.64	###TreeTime.run: INITIAL ROUND
+
+28.35	TreeTime.reroot: with method or node: least-squares
+
+28.35	TreeTime.reroot: rerooting will account for covariance and shared
+     	ancestry.
+
+29.05	###TreeTime.run: rerunning timetree after rerooting
+
+55.91	###TreeTime.run: ITERATION 1 out of 2 iterations
+
+55.91	DEPRECATION WARNING. TreeTime.resolve_polytomies: You are resolving
+     	polytomies using the old 'greedy' mode. This is not well suited for large
+     	polytomies. Stochastic resolution will become the default in future
+     	versions. To switch now, rerun with the flag `--stochastic-resolve`. To
+     	keep using the greedy method in the future, run with `--greedy-resolve`
+
+82.91	###TreeTime.run: CONVERGED
+
+164.91	###TreeTime.run: FINAL ROUND - confidence estimation via marginal
+      	reconstruction
+
+174.69	TreeTime: the following tips have been marked as outliers. Their date
+      	constraints were not used. Please remove them from the tree. Their dates
+      	have been reset:
+
+174.69	SAMD00497419, input date: 2019.5, apparent date: 2050.76
+
+174.69	SAMD00497489, input date: 2019.5, apparent date: 2048.80
+
+174.69	SAMN34111336, input date: 2020.5, apparent date: 2050.94
+
+174.69	SAMN08399994, input date: 2015.5, apparent date: 2044.31
+
+174.69	SAMN08399999, input date: 2015.5, apparent date: 2044.64
+
+174.69	SAMN08400003, input date: 2015.5, apparent date: 2045.03
+
+174.69	SAMN15355811, input date: 2014.5, apparent date: 2023.99
+
+174.69	SAMN08400012, input date: 2015.5, apparent date: 2028.55
+
+174.69	SAMN08400001, input date: 2015.5, apparent date: 2033.94
+
+174.69	SAMN08400004, input date: 2015.5, apparent date: 2033.13
+
+174.69	SAMN08400020, input date: 2015.5, apparent date: 2031.18
+
+174.69	SAMN08400002, input date: 2015.5, apparent date: 2030.81
+
+174.69	SAMN08400006, input date: 2015.5, apparent date: 2031.95
+
+174.69	SAMN08400027, input date: 2015.5, apparent date: 2031.94
+
+174.69	SAMN08399993, input date: 2015.5, apparent date: 2028.52
+
+174.69	SAMN08400016, input date: 2015.5, apparent date: 2028.90
+
+174.69	SAMN08400011, input date: 2015.5, apparent date: 2030.80
+
+174.69	SAMN08400017, input date: 2015.5, apparent date: 2030.03
+
+174.69	SAMN08400013, input date: 2015.5, apparent date: 2029.25
+
+174.69	SAMN08400014, input date: 2015.5, apparent date: 2030.04
+
+174.69	SAMN08400023, input date: 2015.5, apparent date: 2035.00
+
+174.69	SAMN08399997, input date: 2015.5, apparent date: 2031.17
+
+174.69	SAMN08399998, input date: 2015.5, apparent date: 2030.79
+
+174.69	SAMN08399996, input date: 2015.5, apparent date: 2033.08
+
+174.69	SAMN08400015, input date: 2015.5, apparent date: 2032.72
+
+174.69	SAMN08400022, input date: 2015.5, apparent date: 2030.78
+
+174.69	SAMN08400009, input date: 2015.5, apparent date: 2032.31
+
+174.69	SAMN08400000, input date: 2015.5, apparent date: 2032.34
+
+174.69	SAMN08400007, input date: 2015.5, apparent date: 2033.87
+
+174.69	SAMN08400025, input date: 2015.5, apparent date: 2033.82
+
+174.69	SAMN08400024, input date: 2015.5, apparent date: 2033.42
+
+174.69	SAMN15355660, input date: 2017.5, apparent date: 2044.21
+
+174.69	SAMN15355773, input date: 2017.5, apparent date: 2044.24
+
+174.69	SAMN15355655, input date: 2017.5, apparent date: 2044.50
+
+174.69	SAMN15355794, input date: 2017.5, apparent date: 2044.50
+
+174.69	SAMN15355723, input date: 2017.5, apparent date: 2045.61
+
+174.69	SAMN15355724, input date: 2017.5, apparent date: 2044.85
+
+174.69	SAMN15355699, input date: 2017.5, apparent date: 2045.21
+
+174.69	SAMN15355707, input date: 2017.5, apparent date: 2045.21
+
+174.69	SAMN15355716, input date: 2017.5, apparent date: 2045.96
+
+174.69	SAMN15355769, input date: 2017.5, apparent date: 2045.21
+
+174.69	SAMN15355656, input date: 2017.5, apparent date: 2044.84
+
+174.69	SAMN15355770, input date: 2017.5, apparent date: 2044.49
+
+174.69	SAMN15355652, input date: 2017.5, apparent date: 2045.99
+
+174.69	SAMN15355712, input date: 2017.5, apparent date: 2046.38
+
+174.69	SAMN15355670, input date: 2017.5, apparent date: 2045.22
+
+174.69	SAMN15355720, input date: 2017.5, apparent date: 2044.83
+
+174.69	SAMN15355728, input date: 2017.5, apparent date: 2045.25
+
+174.69	SAMN15355729, input date: 2017.5, apparent date: 2045.25
+
+174.69	SAMN15355701, input date: 2017.5, apparent date: 2044.85
+
+174.69	SAMN15355793, input date: 2017.5, apparent date: 2045.60
+
+174.69	SAMN15355722, input date: 2017.5, apparent date: 2046.78
+
+174.69	SAMN15355725, input date: 2017.5, apparent date: 2045.63
+
+174.69	SAMN30031162, input date: 2022.5, apparent date: 2044.75
+
+Inferred sequence evolution model (saved as work/step5c/treetime_paired_noaln/pruned_n857_noaln/treetime_out/sequence_evolution_model.txt):
+Substitution rate (mu): 1.0
+
+Equilibrium frequencies (pi_i):
+  A: 0.2
+  C: 0.2
+  G: 0.2
+  T: 0.2
+  -: 0.2
+
+Symmetrized rates from j->i (W_ij):
+	A	C	G	T	-
+  A	0	1.25	1.25	1.25	1.25
+  C	1.25	0	1.25	1.25	1.25
+  G	1.25	1.25	0	1.25	1.25
+  T	1.25	1.25	1.25	0	1.25
+  -	1.25	1.25	1.25	1.25	0
+
+Actual rates from j->i (Q_ij):
+	A	C	G	T	-
+  A	0	0.25	0.25	0.25	0.25
+  C	0.25	0	0.25	0.25	0.25
+  G	0.25	0.25	0	0.25	0.25
+  T	0.25	0.25	0.25	0	0.25
+  -	0.25	0.25	0.25	0.25	0
+
+
+--- molecular clock model (saved as work/step5c/treetime_paired_noaln/pruned_n857_noaln/treetime_out/molecular_clock.txt):
+
+Root-Tip-Regression:
+ --rate:	1.001e-04 +/- 3.57e-06 (one std-dev)
+ --chi^2:	1712218.51
+ --r^2:  	0.12
+
+--- saved tree as 
+	 work/step5c/treetime_paired_noaln/pruned_n857_noaln/treetime_out/timetree.pdf
+
+--- root-to-tip plot saved to  
+	work/step5c/treetime_paired_noaln/pruned_n857_noaln/treetime_out/root_to_tip_regression.pdf
+--- saved divergence times in 
+	 work/step5c/treetime_paired_noaln/pruned_n857_noaln/treetime_out/dates.tsv
+
+--- tree saved in nexus format as  
+	 work/step5c/treetime_paired_noaln/pruned_n857_noaln/treetime_out/timetree.nexus
+
+--- tree saved in auspice json format as  
+	 work/step5c/treetime_paired_noaln/pruned_n857_noaln/treetime_out/auspice_tree.json
+
+--- divergence tree saved in nexus format as  
+	 work/step5c/treetime_paired_noaln/pruned_n857_noaln/treetime_out/divergence_tree.nexus
+
+--- saved detected outliers as work/step5c/treetime_paired_noaln/pruned_n857_noaln/treetime_out/outliers.tsv
+[Step 5c:mugration] CMD: treetime mugration --tree work/step5c/treetime_paired_noaln/full_n859_noaln/treetime_out/timetree.nwk --states work/step5c/treetime_paired_noaln/full_n859_noaln/full_n859_noaln_dates.csv --attribute region --confidence --outdir work/step5c/treetime_paired_noaln/full_n859_noaln/mugration_region
+Using column 'name' as taxon name. This needs to match the taxa in the tree!
+
+0.02	WARNING: TreeTime has detected branches that are longer than 4. TreeTime
+    	requires trees where branch length is in units of average number of
+    	nucleotide or protein substitutions per site. Use on trees with longer
+    	branches is not recommended for ancestral sequence reconstruction.
+Assigned discrete traits to 859 out of 859 taxa.
+
+
+Completed mugration model inference of attribute 'region' for work/step5c/treetime_paired_noaln/full_n859_noaln/treetime_out/timetree.nwk
+
+Saved inferred mugration model as: work/step5c/treetime_paired_noaln/full_n859_noaln/mugration_region/GTR.txt
+Saved table with ancestral state confidences as: work/step5c/treetime_paired_noaln/full_n859_noaln/mugration_region/confidence.csv
+Saved annotated tree as: work/step5c/treetime_paired_noaln/full_n859_noaln/mugration_region/annotated_tree.nexus
+---Done!
+
+[DONE] Saved results/summary/step5c_treetime_paired_noaln.json, results/summary/step5c_treetime_paired_noaln_clades.tsv, and results/summary/step5c_mugration_paired_noaln_region.tsv

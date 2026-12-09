@@ -1,0 +1,497 @@
+{
+  "design_note": "Strictly matched no---aln TreeTime comparison using exact IQ-TREE 3.1.4 polymorphic-site alignment length (L_poly = 26,942) and --covariation --confidence. Preserves original Step 4a and Step 5b outputs untouched.",
+  "arm_A_full_n859_noaln": {
+    "n_tips_in_dated_tree": 859,
+    "n_clock_outliers_flagged": 54,
+    "clock_outliers_flagged": [
+      "SAMD00497419",
+      "SAMD00497489",
+      "SAMN34111336",
+      "SAMN08399994",
+      "SAMN08399999",
+      "SAMN08400003",
+      "SAMN15355811",
+      "SAMN08400012",
+      "SAMN08400001",
+      "SAMN08400004",
+      "SAMN08400020",
+      "SAMN08400002",
+      "SAMN08400006",
+      "SAMN08400027",
+      "SAMN08399993",
+      "SAMN08400016",
+      "SAMN08400011",
+      "SAMN08400017",
+      "SAMN08400013",
+      "SAMN08400014",
+      "SAMN08400023",
+      "SAMN08399997",
+      "SAMN08399998",
+      "SAMN08399996",
+      "SAMN08400015",
+      "SAMN08400022",
+      "SAMN08400009",
+      "SAMN08400000",
+      "SAMN08400007",
+      "SAMN08400025",
+      "SAMN08400024",
+      "SAMN15355660",
+      "SAMN15355773",
+      "SAMN15355655",
+      "SAMN15355794",
+      "SAMN15355723",
+      "SAMN15355724",
+      "SAMN15355699",
+      "SAMN15355707",
+      "SAMN15355716",
+      "SAMN15355769",
+      "SAMN15355656",
+      "SAMN15355770",
+      "SAMN15355652",
+      "SAMN15355712",
+      "SAMN15355670",
+      "SAMN15355720",
+      "SAMN15355728",
+      "SAMN15355729",
+      "SAMN15355701",
+      "SAMN15355793",
+      "SAMN15355722",
+      "SAMN15355725",
+      "SAMN30031162"
+    ],
+    "sequence_length_param": 26942,
+    "branch_length_unit": "substitutions per filtered polymorphic site (IQ-TREE 3.1.4 GTR+G, 26,942 cols, no +ASC)",
+    "clock_rate_subs_per_poly_site_per_year": 9.977e-05,
+    "derived_snps_per_genome_per_year": 2.688,
+    "derived_ref_chr_equiv_rate_per_bp_per_year": 5.0233e-07,
+    "root_to_tip_r2": 0.12,
+    "global_root": {
+      "node": "NODE_0000000",
+      "year": 672.28,
+      "ci_low": 589.07,
+      "ci_high": 754.82
+    },
+    "clades": {
+      "ST15-KL112": {
+        "best_F1_node": {
+          "node": "NODE_0000573",
+          "n_target": 281,
+          "hits": 281,
+          "clade_size": 286,
+          "F1": 0.9912,
+          "tMRCA_year": 1988.68,
+          "ci_low": 1987.69,
+          "ci_high": 1991.37
+        },
+        "strict_MRCA_node": {
+          "node": "NODE_0000573",
+          "n_target": 281,
+          "hits": 281,
+          "clade_size": 286,
+          "F1": 0.9912,
+          "tMRCA_year": 1988.68,
+          "ci_low": 1987.69,
+          "ci_high": 1991.37
+        }
+      },
+      "ST15-KL19_all": {
+        "best_F1_node": {
+          "node": "NODE_0000049",
+          "n_target": 124,
+          "hits": 124,
+          "clade_size": 129,
+          "F1": 0.9802,
+          "tMRCA_year": 1989.09,
+          "ci_low": 1987.6,
+          "ci_high": 1992.03
+        },
+        "strict_MRCA_node": {
+          "node": "NODE_0000049",
+          "n_target": 124,
+          "hits": 124,
+          "clade_size": 129,
+          "F1": 0.9802,
+          "tMRCA_year": 1989.09,
+          "ci_low": 1987.6,
+          "ci_high": 1992.03
+        }
+      },
+      "ST15-KL19_Clade1": {
+        "best_F1_node": {
+          "node": "NODE_0000072",
+          "n_target": 103,
+          "hits": 103,
+          "clade_size": 106,
+          "F1": 0.9856,
+          "tMRCA_year": 1990.6,
+          "ci_low": 1989.14,
+          "ci_high": 1993.33
+        },
+        "strict_MRCA_node": {
+          "node": "NODE_0000072",
+          "n_target": 103,
+          "hits": 103,
+          "clade_size": 106,
+          "F1": 0.9856,
+          "tMRCA_year": 1990.6,
+          "ci_low": 1989.14,
+          "ci_high": 1993.33
+        }
+      },
+      "ST15-KL19_Clade2": {
+        "best_F1_node": {
+          "node": "NODE_0000050",
+          "n_target": 21,
+          "hits": 21,
+          "clade_size": 23,
+          "F1": 0.9545,
+          "tMRCA_year": 1990.87,
+          "ci_low": 1989.21,
+          "ci_high": 1993.6
+        },
+        "strict_MRCA_node": {
+          "node": "NODE_0000050",
+          "n_target": 21,
+          "hits": 21,
+          "clade_size": 23,
+          "F1": 0.9545,
+          "tMRCA_year": 1990.87,
+          "ci_low": 1989.21,
+          "ci_high": 1993.6
+        }
+      },
+      "ST15-KL48": {
+        "best_F1_node": {
+          "node": "NODE_0000270",
+          "n_target": 21,
+          "hits": 21,
+          "clade_size": 21,
+          "F1": 1.0,
+          "tMRCA_year": 1991.03,
+          "ci_low": 1989.01,
+          "ci_high": 1993.38
+        },
+        "strict_MRCA_node": {
+          "node": "NODE_0000270",
+          "n_target": 21,
+          "hits": 21,
+          "clade_size": 21,
+          "F1": 1.0,
+          "tMRCA_year": 1991.03,
+          "ci_low": 1989.01,
+          "ci_high": 1993.38
+        }
+      },
+      "ST15-KL10": {
+        "best_F1_node": {
+          "node": "NODE_0000333",
+          "n_target": 67,
+          "hits": 67,
+          "clade_size": 67,
+          "F1": 1.0,
+          "tMRCA_year": 1994.15,
+          "ci_low": 1992.71,
+          "ci_high": 1996.51
+        },
+        "strict_MRCA_node": {
+          "node": "NODE_0000333",
+          "n_target": 67,
+          "hits": 67,
+          "clade_size": 67,
+          "F1": 1.0,
+          "tMRCA_year": 1994.15,
+          "ci_low": 1992.71,
+          "ci_high": 1996.51
+        }
+      },
+      "ST15-KL28": {
+        "best_F1_node": {
+          "node": "NODE_0000295",
+          "n_target": 24,
+          "hits": 23,
+          "clade_size": 23,
+          "F1": 0.9787,
+          "tMRCA_year": 2000.65,
+          "ci_low": 1998.32,
+          "ci_high": 2003.39
+        },
+        "strict_MRCA_node": {
+          "node": "NODE_0000290",
+          "n_target": 24,
+          "hits": 24,
+          "clade_size": 569,
+          "F1": 0.0809,
+          "tMRCA_year": 1984.19,
+          "ci_low": 1983.19,
+          "ci_high": 1987.29
+        }
+      }
+    },
+    "dropped_tips": [
+      "Reference",
+      "SAMN05213496",
+      "SAMN10241275",
+      "SAMN10241276"
+    ],
+    "treetime_cmd": "treetime --tree work/step5c/treetime_paired_noaln/full_n859_noaln/full_n859_noaln_input.nwk --dates work/step5c/treetime_paired_noaln/full_n859_noaln/full_n859_noaln_dates.csv --sequence-length 26942 --reroot least-squares --clock-filter 3 --covariation --confidence --outdir work/step5c/treetime_paired_noaln/full_n859_noaln/treetime_out"
+  },
+  "arm_B_pruned_n857_noaln": {
+    "n_tips_in_dated_tree": 857,
+    "n_clock_outliers_flagged": 54,
+    "clock_outliers_flagged": [
+      "SAMD00497419",
+      "SAMD00497489",
+      "SAMN34111336",
+      "SAMN08399994",
+      "SAMN08399999",
+      "SAMN08400003",
+      "SAMN15355811",
+      "SAMN08400012",
+      "SAMN08400001",
+      "SAMN08400004",
+      "SAMN08400020",
+      "SAMN08400002",
+      "SAMN08400006",
+      "SAMN08400027",
+      "SAMN08399993",
+      "SAMN08400016",
+      "SAMN08400011",
+      "SAMN08400017",
+      "SAMN08400013",
+      "SAMN08400014",
+      "SAMN08400023",
+      "SAMN08399997",
+      "SAMN08399998",
+      "SAMN08399996",
+      "SAMN08400015",
+      "SAMN08400022",
+      "SAMN08400009",
+      "SAMN08400000",
+      "SAMN08400007",
+      "SAMN08400025",
+      "SAMN08400024",
+      "SAMN15355660",
+      "SAMN15355773",
+      "SAMN15355655",
+      "SAMN15355794",
+      "SAMN15355723",
+      "SAMN15355724",
+      "SAMN15355699",
+      "SAMN15355707",
+      "SAMN15355716",
+      "SAMN15355769",
+      "SAMN15355656",
+      "SAMN15355770",
+      "SAMN15355652",
+      "SAMN15355712",
+      "SAMN15355670",
+      "SAMN15355720",
+      "SAMN15355728",
+      "SAMN15355729",
+      "SAMN15355701",
+      "SAMN15355793",
+      "SAMN15355722",
+      "SAMN15355725",
+      "SAMN30031162"
+    ],
+    "sequence_length_param": 26942,
+    "branch_length_unit": "substitutions per filtered polymorphic site (IQ-TREE 3.1.4 GTR+G, 26,942 cols, no +ASC)",
+    "clock_rate_subs_per_poly_site_per_year": 0.0001001,
+    "derived_snps_per_genome_per_year": 2.697,
+    "derived_ref_chr_equiv_rate_per_bp_per_year": 5.04e-07,
+    "root_to_tip_r2": 0.12,
+    "global_root": {
+      "node": "NODE_0000000",
+      "year": 684.73,
+      "ci_low": 601.42,
+      "ci_high": 766.94
+    },
+    "clades": {
+      "ST15-KL112": {
+        "best_F1_node": {
+          "node": "NODE_0000571",
+          "n_target": 281,
+          "hits": 281,
+          "clade_size": 286,
+          "F1": 0.9912,
+          "tMRCA_year": 1988.76,
+          "ci_low": 1987.74,
+          "ci_high": 1991.5
+        },
+        "strict_MRCA_node": {
+          "node": "NODE_0000571",
+          "n_target": 281,
+          "hits": 281,
+          "clade_size": 286,
+          "F1": 0.9912,
+          "tMRCA_year": 1988.76,
+          "ci_low": 1987.74,
+          "ci_high": 1991.5
+        }
+      },
+      "ST15-KL19_all": {
+        "best_F1_node": {
+          "node": "NODE_0000047",
+          "n_target": 124,
+          "hits": 124,
+          "clade_size": 129,
+          "F1": 0.9802,
+          "tMRCA_year": 1989.17,
+          "ci_low": 1987.66,
+          "ci_high": 1992.03
+        },
+        "strict_MRCA_node": {
+          "node": "NODE_0000047",
+          "n_target": 124,
+          "hits": 124,
+          "clade_size": 129,
+          "F1": 0.9802,
+          "tMRCA_year": 1989.17,
+          "ci_low": 1987.66,
+          "ci_high": 1992.03
+        }
+      },
+      "ST15-KL19_Clade1": {
+        "best_F1_node": {
+          "node": "NODE_0000070",
+          "n_target": 103,
+          "hits": 103,
+          "clade_size": 106,
+          "F1": 0.9856,
+          "tMRCA_year": 1990.67,
+          "ci_low": 1989.21,
+          "ci_high": 1993.38
+        },
+        "strict_MRCA_node": {
+          "node": "NODE_0000070",
+          "n_target": 103,
+          "hits": 103,
+          "clade_size": 106,
+          "F1": 0.9856,
+          "tMRCA_year": 1990.67,
+          "ci_low": 1989.21,
+          "ci_high": 1993.38
+        }
+      },
+      "ST15-KL19_Clade2": {
+        "best_F1_node": {
+          "node": "NODE_0000048",
+          "n_target": 21,
+          "hits": 21,
+          "clade_size": 23,
+          "F1": 0.9545,
+          "tMRCA_year": 1990.95,
+          "ci_low": 1989.26,
+          "ci_high": 1993.66
+        },
+        "strict_MRCA_node": {
+          "node": "NODE_0000048",
+          "n_target": 21,
+          "hits": 21,
+          "clade_size": 23,
+          "F1": 0.9545,
+          "tMRCA_year": 1990.95,
+          "ci_low": 1989.26,
+          "ci_high": 1993.66
+        }
+      },
+      "ST15-KL48": {
+        "best_F1_node": {
+          "node": "NODE_0000268",
+          "n_target": 21,
+          "hits": 21,
+          "clade_size": 21,
+          "F1": 1.0,
+          "tMRCA_year": 1991.11,
+          "ci_low": 1989.09,
+          "ci_high": 1993.51
+        },
+        "strict_MRCA_node": {
+          "node": "NODE_0000268",
+          "n_target": 21,
+          "hits": 21,
+          "clade_size": 21,
+          "F1": 1.0,
+          "tMRCA_year": 1991.11,
+          "ci_low": 1989.09,
+          "ci_high": 1993.51
+        }
+      },
+      "ST15-KL10": {
+        "best_F1_node": {
+          "node": "NODE_0000331",
+          "n_target": 67,
+          "hits": 67,
+          "clade_size": 67,
+          "F1": 1.0,
+          "tMRCA_year": 1994.22,
+          "ci_low": 1992.78,
+          "ci_high": 1996.56
+        },
+        "strict_MRCA_node": {
+          "node": "NODE_0000331",
+          "n_target": 67,
+          "hits": 67,
+          "clade_size": 67,
+          "F1": 1.0,
+          "tMRCA_year": 1994.22,
+          "ci_low": 1992.78,
+          "ci_high": 1996.56
+        }
+      },
+      "ST15-KL28": {
+        "best_F1_node": {
+          "node": "NODE_0000293",
+          "n_target": 24,
+          "hits": 23,
+          "clade_size": 23,
+          "F1": 0.9787,
+          "tMRCA_year": 2000.7,
+          "ci_low": 1998.38,
+          "ci_high": 2003.55
+        },
+        "strict_MRCA_node": {
+          "node": "NODE_0000288",
+          "n_target": 24,
+          "hits": 24,
+          "clade_size": 569,
+          "F1": 0.0809,
+          "tMRCA_year": 1984.29,
+          "ci_low": 1983.28,
+          "ci_high": 1987.6
+        }
+      }
+    },
+    "dropped_tips": [
+      "Reference",
+      "SAMEA113605413",
+      "SAMEA8948247",
+      "SAMN05213496",
+      "SAMN10241275",
+      "SAMN10241276"
+    ],
+    "treetime_cmd": "treetime --tree work/step5c/treetime_paired_noaln/pruned_n857_noaln/pruned_n857_noaln_input.nwk --dates work/step5c/treetime_paired_noaln/pruned_n857_noaln/pruned_n857_noaln_dates.csv --sequence-length 26942 --reroot least-squares --clock-filter 3 --covariation --confidence --outdir work/step5c/treetime_paired_noaln/pruned_n857_noaln/treetime_out"
+  },
+  "isolated_mugration_arm_A_n859_noaln": {
+    "total_transitions": 149,
+    "by_source": {
+      "Asia": {
+        "count": 81,
+        "pct": 54.36
+      },
+      "Europe": {
+        "count": 48,
+        "pct": 32.21
+      },
+      "Americas": {
+        "count": 17,
+        "pct": 11.41
+      },
+      "Oceania": {
+        "count": 3,
+        "pct": 2.01
+      }
+    },
+    "out_tsv": "results/summary/step5c_mugration_paired_noaln_region.tsv"
+  }
+}

@@ -1,0 +1,3 @@
+path	fs_exit_code	stage1_files	chunkcount_lines	cfactor	stage2_ok	stage3_mcmc_ok	stage4_tree_ok	overall_status
+PathA_unlinked	0	0	247	0.0268331603	TRUE	FALSE	FALSE	STAGE2_OK_DOWNSTREAM_INCOMPLETE
+PathB_linked_k10	0	0	247	0.0283640071	TRUE	TRUE	TRUE	PASS_ALL_STAGES
