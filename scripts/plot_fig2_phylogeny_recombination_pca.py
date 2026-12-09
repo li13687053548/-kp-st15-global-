@@ -172,27 +172,30 @@ axA.set_xlabel("Substitutions / polymorphic site (IQ-TREE 3.1.4 GTR+G; 99.3rd pc
 axA.set_title("Recombination-free core ML phylogeny of ST15 (n = 862)", loc="left", pad=14)
 add_panel_label(axA, "a", x=-0.06, y=1.05)
 
-# Place compact vertical legends cleanly inside the upper-left empty whitespace of Panel a
+# Place compact vertical legends in 100% branch-free zones:
+# Far-left single column (K-locus, O-locus, Region; stays well left of x=0.006 & above basal trunk)
+# plus CPase in the wide open right-hand pocket directly beside the CPase track (between KL112 & KL24)
 kl_handles = [Patch(fc=KL_COLORS[k], label=k) for k in ["KL112", "KL24", "KL19", "KL10", "KL28", "KL48", "Other"]]
 ol_handles = [Patch(fc=OL_COLORS[k], label=k) for k in ["OL2α.1", "OL2α.2", "Other"]]
 reg_handles = [Patch(fc=REG_COLORS[k], label=k) for k in ["Asia", "Americas", "Europe", "Oceania", "Africa"]]
 cp_handles = [Patch(fc=CP_COLORS[k], edgecolor="#94A3B8" if k == "None" else "none", label=k) for k in ["KPC", "NDM", "OXA-48-like", "Dual/Multi", "VIM", "IMP", "None"]]
 
-leg_kw = dict(frameon=False, handlelength=0.90, handletextpad=0.40, labelspacing=0.22,
-              fontsize=7.2, title_fontsize=7.5, borderpad=0.2, alignment="left")
-leg1 = axA.legend(handles=kl_handles, title="K-locus", ncol=1, loc="upper left", bbox_to_anchor=(-0.02, 0.96), **leg_kw)
+leg_kw = dict(frameon=False, handlelength=0.90, handletextpad=0.40, labelspacing=0.20,
+              fontsize=7.2, title_fontsize=7.5, borderpad=0.15, alignment="left")
+leg1 = axA.legend(handles=kl_handles, title="K-locus", ncol=1, loc="upper left", bbox_to_anchor=(-0.02, 0.97), **leg_kw)
 leg1.get_title().set_fontweight("bold")
 axA.add_artist(leg1)
 
-leg2 = axA.legend(handles=ol_handles, title="O-locus", ncol=1, loc="upper left", bbox_to_anchor=(0.105, 0.96), **leg_kw)
+leg2 = axA.legend(handles=ol_handles, title="O-locus", ncol=1, loc="upper left", bbox_to_anchor=(-0.02, 0.65), **leg_kw)
 leg2.get_title().set_fontweight("bold")
 axA.add_artist(leg2)
 
-leg3 = axA.legend(handles=reg_handles, title="Region", ncol=1, loc="upper left", bbox_to_anchor=(-0.02, 0.56), **leg_kw)
+leg3 = axA.legend(handles=reg_handles, title="Region", ncol=1, loc="upper left", bbox_to_anchor=(-0.02, 0.46), **leg_kw)
 leg3.get_title().set_fontweight("bold")
 axA.add_artist(leg3)
 
-leg4 = axA.legend(handles=cp_handles, title="CPase", ncol=1, loc="upper left", bbox_to_anchor=(0.105, 0.72), **leg_kw)
+leg4 = axA.legend(handles=cp_handles, title="CPase", ncol=2, loc="upper left",
+                  bbox_to_anchor=(0.67, 0.74), columnspacing=0.65, **leg_kw)
 leg4.get_title().set_fontweight("bold")
 
 # Panel b: Pairwise Recombination-Free Core SNP Distance Matrix
