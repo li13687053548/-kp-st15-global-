@@ -110,8 +110,8 @@ n_tips = len(leaves)
 leaf_xs = [l.x for l in leaves]
 x_cap = float(np.percentile(leaf_xs, 99.3))
 
-fig = plt.figure(figsize=(13.2, 11.4))
-gs = gridspec.GridSpec(2, 2, figure=fig, width_ratios=[1.22, 1.0], height_ratios=[1.26, 0.90], wspace=0.30, hspace=0.62)
+fig = plt.figure(figsize=(13.2, 10.1))
+gs = gridspec.GridSpec(2, 2, figure=fig, width_ratios=[1.22, 1.0], height_ratios=[1.22, 0.92], wspace=0.30, hspace=0.38)
 
 # Panel a: Recombination-free ML Phylogeny (n = 862 + Reference) with 4 color tracks
 axA = fig.add_subplot(gs[0, 0])
@@ -169,19 +169,31 @@ axA.set_ylim(n_tips + 14, -65)
 axA.set_yticks([])
 axA.spines["left"].set_visible(False)
 axA.set_xlabel("Substitutions / polymorphic site (IQ-TREE 3.1.4 GTR+G; 99.3rd pct cap)")
-axA.set_title("Recombination-free core ML phylogeny of ST15 (n = 862)", loc="left", pad=16)
-add_panel_label(axA, "a", x=-0.06, y=1.06)
+axA.set_title("Recombination-free core ML phylogeny of ST15 (n = 862)", loc="left", pad=14)
+add_panel_label(axA, "a", x=-0.06, y=1.05)
 
+# Place compact vertical legends cleanly inside the upper-left empty whitespace of Panel a
 kl_handles = [Patch(fc=KL_COLORS[k], label=k) for k in ["KL112", "KL24", "KL19", "KL10", "KL28", "KL48", "Other"]]
 ol_handles = [Patch(fc=OL_COLORS[k], label=k) for k in ["OL2α.1", "OL2α.2", "Other"]]
 reg_handles = [Patch(fc=REG_COLORS[k], label=k) for k in ["Asia", "Americas", "Europe", "Oceania", "Africa"]]
 cp_handles = [Patch(fc=CP_COLORS[k], edgecolor="#94A3B8" if k == "None" else "none", label=k) for k in ["KPC", "NDM", "OXA-48-like", "Dual/Multi", "VIM", "IMP", "None"]]
 
-leg1 = axA.legend(handles=kl_handles, title="K-locus", ncol=7, loc="upper left", bbox_to_anchor=(-0.02, -0.11), handlelength=1.0, columnspacing=0.65, fontsize=7.6, title_fontsize=7.8)
+leg_kw = dict(frameon=False, handlelength=0.90, handletextpad=0.40, labelspacing=0.22,
+              fontsize=7.2, title_fontsize=7.5, borderpad=0.2, alignment="left")
+leg1 = axA.legend(handles=kl_handles, title="K-locus", ncol=1, loc="upper left", bbox_to_anchor=(-0.02, 0.96), **leg_kw)
+leg1.get_title().set_fontweight("bold")
 axA.add_artist(leg1)
-leg2 = axA.legend(handles=ol_handles + reg_handles, title="O-locus (left 3)  |  Continent (right 5)", ncol=8, loc="upper left", bbox_to_anchor=(-0.02, -0.22), handlelength=1.0, columnspacing=0.6, fontsize=7.4, title_fontsize=7.8)
+
+leg2 = axA.legend(handles=ol_handles, title="O-locus", ncol=1, loc="upper left", bbox_to_anchor=(0.105, 0.96), **leg_kw)
+leg2.get_title().set_fontweight("bold")
 axA.add_artist(leg2)
-axA.legend(handles=cp_handles, title="Carbapenemase (CPase)", ncol=7, loc="upper left", bbox_to_anchor=(-0.02, -0.33), handlelength=1.0, columnspacing=0.6, fontsize=7.4, title_fontsize=7.8)
+
+leg3 = axA.legend(handles=reg_handles, title="Region", ncol=1, loc="upper left", bbox_to_anchor=(-0.02, 0.56), **leg_kw)
+leg3.get_title().set_fontweight("bold")
+axA.add_artist(leg3)
+
+leg4 = axA.legend(handles=cp_handles, title="CPase", ncol=1, loc="upper left", bbox_to_anchor=(0.105, 0.72), **leg_kw)
+leg4.get_title().set_fontweight("bold")
 
 # Panel b: Pairwise Recombination-Free Core SNP Distance Matrix
 axB = fig.add_subplot(gs[0, 1])
@@ -219,8 +231,8 @@ axB.set_title("Within- vs between-sublineage core SNP divergence", loc="left", p
 add_panel_label(axB, "b", x=-0.18, y=1.05)
 cbB = fig.colorbar(imB, ax=axB, fraction=0.045, pad=0.04)
 style_colorbar(cbB, "Median core SNPs")
-axB.text(0.5, -0.17, "Red outline = within-sublineage diversity; off-diagonal = between-sublineage",
-         transform=axB.transAxes, ha="center", va="top", fontsize=7.8, style="italic", color=MUTED)
+axB.text(0.5, -0.155, "Red outline = within-sublineage diversity; off-diagonal = between-sublineage",
+         transform=axB.transAxes, ha="center", va="top", fontsize=7.6, style="italic", color=MUTED)
 
 # Panel c: MUMmer 1 kb Sliding-Window SNP Density
 axC = fig.add_subplot(gs[1, 0])
