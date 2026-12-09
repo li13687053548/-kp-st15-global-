@@ -329,18 +329,18 @@ def build_table1(doc):
         ("Sampling span (years)", "1980–2023", "2004–2023", "2007–2023", "2012–2020", "—"),
         ("Dominant O-antigen locus", "OL2α.1 (100%)", "OL2α.1 (99.2%)", "OL2α.2 (100%)", "OL2α.1 (100%)", "—"),
         ("NCBI assemblies analyzed (n = 862)", "264", "286", "124", "67", "—"),
-        ("Core-tree monophyly (F1) / median SNPs", "Paraphyletic / 140", "0.988 / 133", "0.980 / 124", "1.000 / 65", "—"),
+        ("Core-tree monophyly (F1) / median SNPs", "Basal, paraphyletic / 140", "0.988 / 133", "0.980 / 124", "1.000 / 65", "—"),
         ("Pan-genome clusters / Heaps' γ",
          f"{s3['KL24']['total_pan_genes']:,} / {s3['KL24']['heaps_gamma']:.3f}",
          f"{s3['KL112']['total_pan_genes']:,} / {s3['KL112']['heaps_gamma']:.3f}",
          f"{s3['KL19']['total_pan_genes']:,} / {s3['KL19']['heaps_gamma']:.3f}",
          f"{s3['KL10']['total_pan_genes']:,} / {s3['KL10']['heaps_gamma']:.3f}", "—"),
-        ("Strict core genes (≥99% prevalence)",
+        ("Strict core clusters (≥99% prevalence)",
          f"{s3['KL24']['strict_core_99pct']:,}",
          f"{s3['KL112']['strict_core_99pct']:,}",
          f"{s3['KL19']['strict_core_99pct']:,}",
          f"{s3['KL10']['strict_core_99pct']:,}", "—"),
-        ("Inferred tMRCA (TreeTime) / origin", "Ancestral trunk", "~1988.9 / Europe", "~1990.1 / Asia", "~1993.3 / Asia", "—"),
+        ("Exploratory tMRCA (TreeTime n=859, 95% CI)", "Basal, paraphyletic", "1988.7 (1987.7–1991.4)", "1989.1 (1987.6–1992.0)", "1994.2 (1992.7–1996.5)", "—"),
     ]
 
     key_feats = [
@@ -353,8 +353,8 @@ def build_table1(doc):
         ("ybt 14; ICEKp12", "`ybt 14`; ICEKp12"),
         ("ybt 17; ICEKp10 + clb 3", "`ybt 17`; ICEKp10 + `clb 3`"),
         ("Aerobactin (iuc+)", "Aerobactin (`iuc+`)"),
-        ("rmpA2 truncated (decay)", "Truncated `rmpA2` (decay)"),
-        ("Convergent Carbapenemase + iuc+", "Convergent carbapenemase + `iuc+`"),
+        ("rmpA2 truncated (decay)", "Truncated `rmpA2`"),
+        ("Convergent Carbapenemase + iuc+", "Carbapenemase + `iuc+` co-occurrence"),
         ("repB(R1701)", "Plasmid replicon `repB(R1701)`"),
         ("IncFII(pSDP9R)", "Plasmid replicon `IncFII(pSDP9R)`"),
         ("IncHI1B(pNDM-MAR)", "Plasmid replicon `IncHI1B(pNDM-MAR)`"),
@@ -390,7 +390,7 @@ def build_table1(doc):
     p_fn.paragraph_format.space_after = Pt(8)
     add_formatted_runs(
         p_fn,
-        "*Notes:* Categorical four-way comparisons (*n* = 741 major-sublineage NCBI assemblies) used 4×2 Pearson's χ² tests; continuous counts used Kruskal–Wallis tests with Benjamini–Hochberg FDR correction. Complete 29-feature comparisons are provided in Supplementary Table S1.",
+        "*Notes:* Categorical four-way lineage-association comparisons (*n* = 741 major-sublineage NCBI assemblies) used 4×2 Pearson's χ² tests; continuous counts used Kruskal–Wallis tests with Benjamini–Hochberg FDR correction (not adjusted for phylogenetic non-independence). Exploratory TreeTime tMRCAs are point estimates from the *n* = 859 alignment-based run ($R^2 = 0.09$; node-level 95% CIs unavailable). Complete 29-feature comparisons are provided in Supplementary Table S1.",
         base_size=8.8, base_color=MUTED
     )
 
@@ -507,7 +507,7 @@ def main():
         ("Ping Li", "1,2,†"),
         ("Yanghua Xiao", "1,2,†"),
         ("TianYu Zou", "1,3"),
-        ("Yin Huang", ""),
+        ("Yin Huang", "[affiliation pending]"),
         ("Jingwen Zhang", "1,3"),
         ("Feng Nie", "3,5"),
         ("Ying Liu", "2,4"),

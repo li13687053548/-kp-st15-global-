@@ -134,28 +134,51 @@ def main():
     h6b, r6b = read_tsv("results/summary/step5_candidate_metrics.tsv")
     write_sheet_table(wb, "Table_S6b_KL19_Tract_95", h6b, r6b)
 
-    # Sheet 7: Table S7 (TreeTime sensitivity summary + 40 balanced subsampling replicates)
+    # Sheet 7: Table S7 (Matched Step 5c paired no---aln TreeTime & fineSTRUCTURE + archived Step 4a/5b sensitivity + 40 replicates)
     s5b = json.load(open("results/summary/step5b_treetime_mugration_sensitivity.json", encoding="utf-8"))
+    s5c = json.load(open("results/summary/step5c_treetime_paired_noaln.json", encoding="utf-8"))
     h7_rep, r7_rep = read_tsv("results/summary/step5b_mugration_subsampling_replicates.tsv")
 
-    # Put TreeTime sensitivity comparison on Table_S7a and 40 replicates on Table_S7b
-    h7a = ["clade_or_metric", "full_n859_value", "pruned_no_norway2_n857_value", "difference_yrs_or_note"]
-    orig = s5b["original_treetime_n859_reparsed"]
-    sens = s5b["sensitivity_treetime_no_norway2_n857"]
+    h7a = ["clade_or_metric", "arm_A_or_full_n859", "arm_B_pruned_or_subsampled", "difference_or_methodological_note"]
+    armA = s5c["arm_A_full_n859_noaln"]
+    armB = s5c["arm_B_pruned_n857_noaln"]
+    mug5c = s5c["isolated_mugration_arm_A_n859_noaln"]
     r7a = [
-        ["n_tips", 859, 857, "Excluded 2 Norway basal hyper-recombinants (SAMEA113605413, SAMEA8948247)"],
-        ["root_to_tip_R2", orig["root_to_tip_r2"], sens["root_to_tip_r2"], "Intrinsic paraphyletic KL24 deep diversity"],
-        ["clock_rate_subs_per_site_per_yr", orig["clock_rate_subs_per_site_per_year"], "Branch-length sensitivity mode", "Full alignment rate = 4.80e-7 (~2.57 SNPs/genome/yr)"],
+        ["[Step 5c MATCHED no---aln] TreeTime n_tips", 859, 857, "Identical mode (--sequence-length 26942 --reroot least-squares --clock-filter 3 --covariation --confidence); ONLY difference = pruning 2 Norway basal isolates"],
+        ["[Step 5c MATCHED no---aln] root_to_tip_R2", armA["root_to_tip_r2"], armB["root_to_tip_r2"], "Weak global temporal signal (R^2 = 0.12) in both arms; dates remain exploratory"],
+        ["[Step 5c MATCHED no---aln] clock_rate (subs/poly-site/yr)", armA["clock_rate_subs_per_poly_site_per_year"], armB["clock_rate_subs_per_poly_site_per_year"], f"Ratio = {armB['clock_rate_subs_per_poly_site_per_year']/armA['clock_rate_subs_per_poly_site_per_year']:.4f}x ({armA['derived_snps_per_genome_per_year']} vs {armB['derived_snps_per_genome_per_year']} SNPs/genome/yr; ref-chr equiv 5.02e-7 vs 5.04e-7)"],
+        ["[Step 5c MATCHED no---aln] clock_outliers_flagged", armA["n_clock_outliers_flagged"], armB["n_clock_outliers_flagged"], "Identical 54 tips flagged by --clock-filter 3 in both arms"],
+        ["[Step 5c MATCHED no---aln] global_root (year, 95% CI)", f"{armA['global_root']['year']} ({armA['global_root']['ci_low']}-{armA['global_root']['ci_high']})", f"{armB['global_root']['year']} ({armB['global_root']['ci_low']}-{armB['global_root']['ci_high']})", "Deep root across paraphyletic KL24 on SNP-only tree without +ASC (exploratory only)"],
     ]
     for cl in ("ST15-KL112", "ST15-KL19_all", "ST15-KL19_Clade1", "ST15-KL19_Clade2", "ST15-KL48", "ST15-KL10", "ST15-KL28"):
-        v1 = orig["clade_tMRCAs"][cl]["tMRCA_year"]
-        v2 = sens["clade_tMRCAs"][cl]["tMRCA_year"]
-        r7a.append([f"{cl} tMRCA (year)", v1, v2, f"Delta = {round(v2 - v1, 2)} yr (F1={sens['clade_tMRCAs'][cl]['F1']})"])
+        a = armA["clades"][cl]["best_F1_node"]
+        b = armB["clades"][cl]["best_F1_node"]
+        diff = round(b["tMRCA_year"] - a["tMRCA_year"], 2)
+        extra = "" if cl != "ST15-KL28" else f"; strict 24-tip MRCA pulled to 569-tip internal node ({armA['clades'][cl]['strict_MRCA_node']['tMRCA_year']})"
+        r7a.append([
+            f"[Step 5c MATCHED] {cl} tMRCA (95% CI)",
+            f"{a['tMRCA_year']} ({a['ci_low']}-{a['ci_high']})",
+            f"{b['tMRCA_year']} ({b['ci_low']}-{b['ci_high']})",
+            f"Delta = {diff:+.2f} yr; nodes {a['node']}/{b['node']} (size={a['clade_size']}, F1={a['F1']}){extra}"
+        ])
+    r7a.append(["[Step 5c ISOLATED] Mugration n=859 no---aln total", mug5c["total_transitions"], "Asia 81 (54.4%), Europe 48 (32.2%)", "Americas 17 (11.4%), Oceania 3 (2.0%), Africa 0 (0.0%); isolated from Step 4a --aln run (156 total)"])
+    r7a.append(["[Step 5c COMPLETED] fineSTRUCTURE v4.1.1 linked haploid", "c = 0.028364 (-s2chunksperregion 10)", "K = 103 pops; 101/103 (98.1%) pure", "All 4 stages passed (238/245 [97.1%] isolates in sublineage-pure pops; 87.3x row-norm / 16.7x raw enrichment)"])
+
+    orig = s5b["original_treetime_n859_reparsed"]
+    sens = s5b["sensitivity_treetime_no_norway2_n857"]
+    r7a.extend([
+        ["[Archived Step 4a vs 5b] TreeTime mode audit", "Step 4a --aln (n=859, R^2=0.09, no CI)", "Step 5b confounded no---aln (n=857, L=5.35M)", "Archived audit: omitting --aln with L=5,351,706 caused 189.88x rate shift (resolved in Step 5c above)"],
+        ["[Archived Step 4a vs 5b] clock_rate (subs/site/yr)", orig["clock_rate_subs_per_site_per_year"], sens["clock_rate_subs_per_site_per_year"], "189.88x rate-scale shift due to SNP-only branch lengths without --aln; NOT used for dating claims"],
+    ])
     for dname, dinfo in s5b["balanced_mugration_subsampling"].items():
-        r7a.append([f"Mugration [{dname}] Asia export % (mean ± SD)", "Full raw: 60.2%", f"{dinfo['asia_export_pct']['mean']}% ± {dinfo['asia_export_pct']['sd']}%", f"Median {dinfo['asia_export_pct']['median']}%, IQR {dinfo['asia_export_pct']['iqr']}"])
-        r7a.append([f"Mugration [{dname}] Europe export % (mean ± SD)", "Full raw: 22.3%", f"{dinfo['europe_export_pct']['mean']}% ± {dinfo['europe_export_pct']['sd']}%", f"Median {dinfo['europe_export_pct']['median']}%, IQR {dinfo['europe_export_pct']['iqr']}"])
-        r7a.append([f"Mugration [{dname}] Americas export % (mean ± SD)", "Full raw: 9.0%", f"{dinfo['americas_export_pct']['mean']}% ± {dinfo['americas_export_pct']['sd']}%", f"Median {dinfo['americas_export_pct']['median']}%, IQR {dinfo['americas_export_pct']['iqr']}"])
-    write_sheet_table(wb, "Table_S7a_Sensitivity_Summary", h7a, r7a, max_col_width=56)
+        r7a.append([f"Mugration [{dname}] total transitions (mean ± SD)", "Step 4a: 156 | Step 5c: 149", f"{dinfo['total_transitions']['mean']} ± {dinfo['total_transitions']['sd']}", f"Median {dinfo['total_transitions']['median']}, IQR {dinfo['total_transitions']['iqr']}, n_tips={dinfo['n_tips_per_rep']}"])
+        r7a.append([f"Mugration [{dname}] Asia outflow % (mean ± SD)", "Step 4a: 64.1% | Step 5c: 54.4%", f"{dinfo['asia_export_pct']['mean']}% ± {dinfo['asia_export_pct']['sd']}%", f"Median {dinfo['asia_export_pct']['median']}%, IQR {dinfo['asia_export_pct']['iqr']}, range [{dinfo['asia_export_pct']['min']}%, {dinfo['asia_export_pct']['max']}%]"])
+        r7a.append([f"Mugration [{dname}] Europe outflow % (mean ± SD)", "Step 4a: 23.7% | Step 5c: 32.2%", f"{dinfo['europe_export_pct']['mean']}% ± {dinfo['europe_export_pct']['sd']}%", f"Median {dinfo['europe_export_pct']['median']}%, IQR {dinfo['europe_export_pct']['iqr']}, range [{dinfo['europe_export_pct']['min']}%, {dinfo['europe_export_pct']['max']}%]"])
+        r7a.append([f"Mugration [{dname}] Americas outflow % (mean ± SD)", "Step 4a: 9.6% | Step 5c: 11.4%", f"{dinfo['americas_export_pct']['mean']}% ± {dinfo['americas_export_pct']['sd']}%", f"Median {dinfo['americas_export_pct']['median']}%, IQR {dinfo['americas_export_pct']['iqr']}, range [{dinfo['americas_export_pct']['min']}%, {dinfo['americas_export_pct']['max']}%]"])
+        for cl, votes in dinfo["clade_ancestral_region_votes"].items():
+            v_str = "; ".join(f"{k}:{v}" for k, v in votes.items())
+            r7a.append([f"Mugration [{dname}] {cl} ancestral votes", "Resampling sensitivity", v_str, f"Valid replicates = {sum(votes.values())}/{dinfo['n_replicates']} (not posterior probabilities)"])
+    write_sheet_table(wb, "Table_S7a_Sensitivity_Summary", h7a, r7a, max_col_width=58)
     write_sheet_table(wb, "Table_S7b_Mugration_40Reps", h7_rep, r7_rep)
 
     # Populate Cover Sheet ("Contents")
@@ -177,11 +200,11 @@ def main():
         ("Table_S2_Complete_Plasmids", "Table S2", len(r2), "Complete catalog of 49 closed circular plasmids extracted from 20 complete ST15 genomes (PlasmidFinder, ResFinder, VFDB)."),
         ("Table_S3_Cohort_1031", "Table S3", len(r3), "Audited global cohort of 1,031 QC-passed ST15 genomes (55 countries, 1980–2023) with Pathogenwatch genotypes and 862 NCBI assembly accessions."),
         ("Table_S4_Panaroo_Enriched", "Table S4", len(r4), "All 1,559 Panaroo strict sublineage-enriched accessory gene clusters (Fisher BH-FDR q < 0.01, Δ ≥ 30%) with Prokka annotations."),
-        ("Table_S5_Mugration", "Table S5", len(r5), "Complete TreeTime mugration intercontinental (region) and inter-country transition counts across 859 genomes."),
+        ("Table_S5_Mugration", "Table S5", len(r5), "Complete TreeTime mugration intercontinental (region; ALL_ST15 total = 156) and inter-country transition counts across the full n = 859 dated tree."),
         ("Table_S6a_KL19_ST_Census", "Table S6a", len(r6a), "Auditable Pathogenwatch global census of 865 deduplicated KL19 + OL2α.2 BioSamples across ST15 and 33 non-ST15 STs (UTC 2026-12-08)."),
-        ("Table_S6b_KL19_Tract_95", "Table S6b", len(r6b), "Base-pair MUMmer4 recombinant-tract (1,659–1,920 kb) vs chromosomal-background divergence metrics for 95 comparative genomes."),
-        ("Table_S7a_Sensitivity_Summary", "Table S7a", len(r7a), "Outlier-pruned TreeTime dating sensitivity (n = 857 vs 859) and aggregated 20-replicate equal-continent mugration subsampling summaries."),
-        ("Table_S7b_Mugration_40Reps", "Table S7b", len(r7_rep), "All 40 individual balanced continental subsampling mugration replicates (20 reps x n=150 3-major-continent + 20 reps x n=35 4-continent)."),
+        ("Table_S6b_KL19_Tract_95", "Table S6b", len(r6b), "MUMmer4 recombinant-tract (207 kb automated window 1,659–1,866 kb on SAMN16770105) vs chromosomal-background divergence metrics for 95 compared genomes (14 non-ST15 STs + ST15 controls)."),
+        ("Table_S7a_Sensitivity_Summary", "Table S7a", len(r7a), "Matched Step 5c no---aln TreeTime paired arms (n = 859 vs n = 857, L = 26,942, 95% CIs, delta <= 0.08 yr), isolated n = 859 mugration (149), completed 4-stage fineSTRUCTURE v4.1.1 (c = 0.0284, K = 103), archived Step 4a/5b audit, and 20-rep subsampling summaries."),
+        ("Table_S7b_Mugration_40Reps", "Table S7b", len(r7_rep), "All 40 individual balanced continental subsampling mugration replicates on the n = 857 tree (20 reps x n=150 3-major-continent + 20 reps x n=35 4-continent)."),
     ]
     for r_idx, crow in enumerate(contents_rows, start=3):
         ws0.append(list(crow))
