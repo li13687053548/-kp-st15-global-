@@ -21,7 +21,9 @@ import collections
 import concurrent.futures
 import csv
 import datetime as dt
+import gzip
 import hashlib
+import http.client
 import json
 import os
 import re
@@ -158,32 +160,99 @@ def classify_broad_iuc(report):
     return 'indeterminate', 'unrecognized_reported_call'
 
 
-def download_file_if_needed(url, dest_path, timeout=240):
-    if dest_path.is_file() and dest_path.stat().st_size > 100000:
-        print('[CACHE] Reusing %s (%.2f MB)' % (dest_path.name, dest_path.stat().st_size / 1e6), flush=True)
-        return
-    dest_path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = dest_path.with_suffix(dest_path.suffix + '.tmp')
+def count_tsv_data_rows(path):
+    if not path.is_file():
+        return 0
+    n = 0
+    with path.open('rb') as f:
+        for _ in f:
+            n += 1
+    return max(0, n - 1)
+
+
+def ena_expected_count(result_type):
+    url = 'https://www.ebi.ac.uk/ena/portal/api/count?result=%s&query=tax_eq(573)' % result_type
     for attempt in range(3):
-        t0 = time.time()
         try:
             req = urllib.request.Request(url, headers={'User-Agent': 'KlebIucOptionC1Audit/1.0'})
-            with urllib.request.urlopen(req, timeout=timeout) as resp, tmp.open('wb') as f:
-                nbytes = 0
-                while True:
-                    chunk = resp.read(262144)
-                    if not chunk:
-                        break
-                    f.write(chunk)
-                    nbytes += len(chunk)
-            if nbytes < 100000:
-                raise ValueError('Unexpectedly small ENA response: %d bytes' % nbytes)
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                lines = [ln.strip() for ln in resp.read().decode('utf-8', errors='replace').splitlines() if ln.strip()]
+            return int(lines[-1])
+        except Exception as exc:
+            if attempt == 2:
+                print('[WARN] Could not fetch ENA expected count for %s: %s' % (result_type, exc), flush=True)
+                return 0
+            time.sleep(2 * (attempt + 1))
+
+
+def _stream_ena_tsv(url, out_handle, write_header=True, timeout=240):
+    req = urllib.request.Request(
+        url,
+        headers={'Accept-Encoding': 'gzip', 'User-Agent': 'KlebIucOptionC1Audit/1.0'},
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        enc = (resp.headers.get('Content-Encoding') or '').lower()
+        stream = gzip.GzipFile(fileobj=resp) if 'gzip' in enc else resp
+        first_line = True
+        rows = 0
+        for raw_line in stream:
+            if first_line:
+                first_line = False
+                if write_header:
+                    out_handle.write(raw_line)
+                continue
+            if raw_line.strip():
+                out_handle.write(raw_line)
+                rows += 1
+    return rows
+
+
+def download_ena_verified(result_type, fields, dest_path, timeout=240):
+    expected = ena_expected_count(result_type)
+    min_ok = int(expected * 0.99) if expected > 0 else 100000
+    if dest_path.is_file():
+        cached_rows = count_tsv_data_rows(dest_path)
+        if cached_rows >= min_ok:
+            print('[CACHE] Reusing verified %s (%d rows; expected %d)' % (dest_path.name, cached_rows, expected), flush=True)
+            return
+        print('[CACHE] Discarding truncated %s (%d rows < min %d; expected %d)' % (dest_path.name, cached_rows, min_ok, expected), flush=True)
+        try:
+            dest_path.unlink()
+        except OSError:
+            pass
+
+    dest_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest_path.with_suffix(dest_path.suffix + '.tmp')
+    base_url = (
+        'https://www.ebi.ac.uk/ena/portal/api/search?result=%s&query=tax_eq(573)'
+        '&fields=%s&limit=0&format=tsv' % (result_type, fields)
+    )
+    for attempt in range(4):
+        t0 = time.time()
+        try:
+            if attempt < 2 or result_type != 'read_run':
+                with tmp.open('wb') as f:
+                    rows = _stream_ena_tsv(base_url, f, write_header=True, timeout=timeout)
+            else:
+                # Fallback: split read_run into 3 smaller prefix streams so proxy/TCP never truncates
+                rows = 0
+                with tmp.open('wb') as f:
+                    first_chunk = True
+                    for pref in ('PRJNA*', 'PRJEB*', 'PRJDB*'):
+                        q = urllib.parse.quote('tax_eq(573) AND study_accession="%s"' % pref)
+                        u = 'https://www.ebi.ac.uk/ena/portal/api/search?result=read_run&query=%s&fields=%s&limit=0&format=tsv' % (q, fields)
+                        rows += _stream_ena_tsv(u, f, write_header=first_chunk, timeout=timeout)
+                        first_chunk = False
+            if rows < min_ok:
+                raise ValueError('Truncated ENA %s download: got %d rows, expected >= %d (total %d)' % (result_type, rows, min_ok, expected))
             tmp.replace(dest_path)
-            print('[ENA] Downloaded %s (%.2f MB in %.1fs)' % (dest_path.name, nbytes / 1e6, time.time() - t0), flush=True)
+            print('[ENA] Verified %s: %d/%d rows (%.2f MB in %.1fs)' % (
+                dest_path.name, rows, expected, dest_path.stat().st_size / 1e6, time.time() - t0
+            ), flush=True)
             return
         except Exception as exc:
             print('[WARN] ENA download attempt %d failed (%s): %s' % (attempt + 1, dest_path.name, exc), flush=True)
-            if attempt == 2:
+            if attempt == 3:
                 raise
             time.sleep(5 * (attempt + 1))
 
@@ -191,14 +260,14 @@ def download_file_if_needed(url, dest_path, timeout=240):
 def load_ena_metadata(cache_dir):
     rr_path = cache_dir / 'ena_read_run_kp573.tsv'
     sm_path = cache_dir / 'ena_sample_kp573.tsv'
-    download_file_if_needed(
-        'https://www.ebi.ac.uk/ena/portal/api/search?result=read_run&query=tax_eq(573)'
-        '&fields=study_accession,sample_accession,isolation_source,host,collection_date,country&limit=0&format=tsv',
+    download_ena_verified(
+        'read_run',
+        'study_accession,sample_accession,isolation_source,host,collection_date,country',
         rr_path,
     )
-    download_file_if_needed(
-        'https://www.ebi.ac.uk/ena/portal/api/search?result=sample&query=tax_eq(573)'
-        '&fields=sample_accession,isolation_source,host,collection_date,country&limit=0&format=tsv',
+    download_ena_verified(
+        'sample',
+        'sample_accession,isolation_source,host,collection_date,country',
         sm_path,
     )
     bs_to_proj = collections.defaultdict(set)
@@ -357,23 +426,57 @@ class RateLimiter(object):
             self.next_ts = now + self.interval
 
 
+_TLS = threading.local()
+
+
+def _get_pw_conn(timeout=30):
+    conn = getattr(_TLS, 'pw_conn', None)
+    if conn is None:
+        conn = http.client.HTTPSConnection('pathogen.watch', timeout=timeout)
+        _TLS.pw_conn = conn
+    return conn
+
+
+def _reset_pw_conn():
+    conn = getattr(_TLS, 'pw_conn', None)
+    if conn is not None:
+        try:
+            conn.close()
+        except Exception:
+            pass
+    _TLS.pw_conn = None
+
+
 def fetch_json_polite(path, limiter, timeout=30):
+    headers = {
+        'Accept': 'application/json',
+        'Accept-Encoding': 'gzip',
+        'Connection': 'keep-alive',
+        'User-Agent': 'KlebIucOptionC1Audit/1.0',
+    }
     for attempt in range(4):
         limiter.wait()
-        req = urllib.request.Request(
-            PW_BASE + path,
-            headers={'Accept': 'application/json', 'User-Agent': 'KlebIucOptionC1Audit/1.0'},
-        )
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
-                return json.loads(resp.read().decode('utf-8'))
-        except urllib.error.HTTPError as exc:
-            if exc.code not in (429, 500, 502, 503, 504) or attempt == 3:
-                raise
-            retry_after = exc.headers.get('Retry-After', '')
+            conn = _get_pw_conn(timeout=timeout)
+            conn.request('GET', path, headers=headers)
+            resp = conn.getresponse()
+            body = resp.read()
+            status = resp.status
+            enc = (resp.getheader('Content-Encoding') or '').lower()
+            retry_after = resp.getheader('Retry-After') or ''
+            if status == 200:
+                if 'gzip' in enc:
+                    body = gzip.decompress(body)
+                return json.loads(body.decode('utf-8'))
+            _reset_pw_conn()
+            if status not in (429, 500, 502, 503, 504) or attempt == 3:
+                raise urllib.error.HTTPError(PW_BASE + path, status, resp.reason, resp.headers, None)
             wait_s = int(retry_after) if retry_after.isdigit() else min(30, 2 ** (attempt + 1))
             time.sleep(max(1, wait_s))
-        except (OSError, ValueError):
+        except urllib.error.HTTPError:
+            raise
+        except Exception:
+            _reset_pw_conn()
             if attempt == 3:
                 raise
             time.sleep(min(20, 2 ** (attempt + 1)))
@@ -809,6 +912,7 @@ def git_publish_results(out_dir, run_id):
     for k in ('GIT_ASKPASS', 'VSCODE_GIT_ASKPASS_MAIN', 'VSCODE_GIT_IPC_HANDLE'):
         push_env.pop(k, None)
     push_env['GIT_TERMINAL_PROMPT'] = '0'
+    subprocess.run(['git', 'pull', '--rebase', 'origin', 'main'], cwd=str(repo), env=push_env, check=True)
     subprocess.run(['git', 'push', 'origin', 'HEAD'], cwd=str(repo), env=push_env, check=True)
     print('[GIT] Published aggregate Option C1 results and deliverables to origin/HEAD.', flush=True)
 
@@ -835,8 +939,8 @@ def run_self_check():
 def main():
     ap = argparse.ArgumentParser(description='One-stop Option C1 Dual-Path K. pneumoniae iuc pipeline.')
     ap.add_argument('--run-id', default='c1_dualpath_v1')
-    ap.add_argument('--rate', type=float, default=2.5, help='Pathogenwatch API requests/sec (default 2.5)')
-    ap.add_argument('--workers', type=int, default=4, help='Concurrent worker threads (default 4)')
+    ap.add_argument('--rate', type=float, default=3.0, help='Pathogenwatch API requests/sec (default 3.0)')
+    ap.add_argument('--workers', type=int, default=16, help='Concurrent Keep-Alive worker threads (default 16)')
     ap.add_argument('--details-audit-n', type=int, default=500, help='Deterministic /details concordance audit size')
     ap.add_argument('--smoke-test', type=int, default=0, help='Optional limit for fast end-to-end test (0 = full 35,188)')
     ap.add_argument('--git-publish', action='store_true', help='Auto-commit and push aggregate results to origin/HEAD')
@@ -866,6 +970,11 @@ def main():
     print('[COHORT] Universe=%d unique BioSamples | Tier1=%d projects | Option C1 selected=%d' % (
         meta['unique_biosamples_universe'], meta['tier1_projects_count'], len(selected)
     ), flush=True)
+    if meta['tier1_projects_count'] < 15:
+        raise RuntimeError(
+            'Refusing to run on incomplete ENA BioProject map: found only %d Tier-1 projects (expected >=15, full=18). '
+            'Check ENA download logs.' % meta['tier1_projects_count']
+        )
 
     if args.smoke_test > 0:
         # Deterministic outcome-blind subsample across strata for quick pipeline verification
