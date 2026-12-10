@@ -1,0 +1,49 @@
+{
+  "temporal_exposure_support": {
+    "late_ge2022_vs_early_le2018": {
+      "total_bioproject_st_strata": 3131,
+      "both_period_strata_all": 200,
+      "both_period_n_all": 8877,
+      "both_period_bioprojects_all": 23,
+      "both_period_shared_country_strata": 200,
+      "both_period_shared_country_anatomical_source_strata": 145,
+      "informative_discordant_strata_all": 63,
+      "both_period_strata_excl_PRJNA288601": 83,
+      "both_period_n_excl_PRJNA288601": 1596,
+      "both_period_bioprojects_excl_PRJNA288601": 22,
+      "informative_discordant_strata_excl_PRJNA288601": 20
+    },
+    "mid_2019_2021_vs_early_le2018": {
+      "total_bioproject_st_strata": 3131,
+      "both_period_strata_all": 366,
+      "both_period_n_all": 8720,
+      "both_period_bioprojects_all": 74,
+      "both_period_shared_country_strata": 364,
+      "both_period_shared_country_anatomical_source_strata": 213,
+      "informative_discordant_strata_all": 70,
+      "both_period_strata_excl_PRJNA288601": 280,
+      "both_period_n_excl_PRJNA288601": 6068,
+      "both_period_bioprojects_excl_PRJNA288601": 73,
+      "informative_discordant_strata_excl_PRJNA288601": 52
+    }
+  },
+  "outcome_coexistence_diagnostics": {
+    "note": "Measures coexistence of detected_reported and not_detected_reported records within BioProject x ST strata (NOT temporal comparability and NOT strictly nested).",
+    "total_bioproject_st_strata": 3131,
+    "mixed_status_strata": 254,
+    "mixed_with_shared_year_country": 200,
+    "mixed_with_shared_period_country": 231,
+    "mixed_with_shared_period_country_anatomical_source": 139
+  },
+  "indeterminate_bounds": {
+    "primary_prop": 0.17749729944851897,
+    "lower_bound_prop": 0.1774468568830283,
+    "upper_bound_prop": 0.1777310446743208,
+    "indeterminate_n": 10,
+    "indeterminate_pct": 0.028,
+    "indeterminate_reasons": {
+      "request_or_parse_failed": 9,
+      "unrecognized_reported_call": 1
+    }
+  }
+}
