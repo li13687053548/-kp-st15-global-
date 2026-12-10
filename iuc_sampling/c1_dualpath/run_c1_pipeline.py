@@ -1,20 +1,25 @@
 #!/usr/bin/env python3
 """One-stop Option C1 Dual-Path Public K. pneumoniae iuc Study Pipeline (Python >=3.6).
 
-Scope (100% outcome-blind selection):
+Methodological Scope (Post-Audit v2 — aligned with dual independent pre-submission reviews):
   Layer A: 18 Tier-1 multi-year source-rich public BioProjects (n >= 200, span >= 4y,
-           >= 2 periods with >= 20 each, >= 5 STs, ENA valid isolation_source >= 50%)
+           >= 2 periods with >= 20 each, >= 5 STs, ENA non-placeholder isolation_source >= 50%)
   Layer B: Full deduplicated global census of Top 4 dominant hospital clones
            (ST258, ST11, ST147, ST307)
-  Union  : Option C1 (~35,188 unique BioSamples; zero sequence downloads)
+  Union  : Option C1 (35,188 unique BioSamples; zero sequence downloads)
 
-Features:
-  - Resumable single-file SQLite cache in gitignored iuc_sampling/cache/<run_id>/
-  - ENA Portal API BioProject + isolation_source + host backfill
-  - Broad iuc reported status ONLY (detected_reported / not_detected_reported / indeterminate)
-    No subtypes, no virulence combinations, no functional/causal claims
-  - Aggregate-only outputs pushed to GitHub (NO accession-level iuc tables published!)
-  - Full pure-Python statistical engine + 4 publication figures + English draft + Chinese summary
+Key Statistical & Audit Guarantees:
+  - Resumable SQLite cache in gitignored iuc_sampling/cache/<cache_id>/
+  - Verified sampling-frame taxonomy (separates umbrella CDC HAI-Seq, ARCH carriage,
+    EDS-HAT hospital HAI, unverified-protocol BSI/clinical cohorts, AMR/CRE, outbreak, veterinary)
+  - Multi-category, order-independent specimen-source standardization separating host/setting-only
+    strings and ambiguous multi-site strings from anatomical sites (anatomical site != infection)
+  - Sato (1989) / Greenland-Robins (1985) sparse-data-consistent MH RD variance & 95% CI,
+    separate p_CMH and p_RD_Sato, same-support crude contrasts, fixed-N directly standardized RD,
+    BioProject-cluster bootstrap with effective cluster count G_eff, and Leave-One-Project-Out (LOPO)
+  - Explicit separation of temporal exposure common-support vs outcome-coexistence diagnostics
+  - Aggregate-only public outputs pushed to GitHub (NO accession-level iuc tables, NO subtypes,
+    NO virulence combinations, NO functional/causal claims)
 """
 import argparse
 import collections
@@ -42,6 +47,7 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
 from stats_engine import (
+    cluster_bootstrap_mh,
     crude_2x2,
     fit_logistic_clustered,
     mantel_haenszel,
@@ -61,14 +67,15 @@ PLACEHOLDER_RE = re.compile(
 )
 TOP4_CLONES = ('258', '11', '147', '307')
 
-# Curated sampling frames verified from official ENA/NCBI BioProject descriptions
+# Audited sampling frames based on official ENA/NCBI BioProject descriptions and published protocols.
+# Cohorts without verified original-paper inclusion criteria are explicitly labeled *_Unverified.
 CURATED_TIER1_FRAMES = {
     'PRJNA288601': 'Umbrella_HAI_PRJNA288601',
-    'PRJNA962904': 'General_Clinical_Invasive',
-    'PRJNA475751': 'General_Clinical_Invasive',
-    'PRJNA1438095': 'General_Clinical_Invasive',
-    'PRJNA674961': 'General_Clinical_Invasive',
-    'PRJNA1265413': 'General_Clinical_Invasive',
+    'PRJNA962904': 'Carriage_Surveillance_ARCH',
+    'PRJNA475751': 'Hospital_HAI_Surveillance_EDSHAT',
+    'PRJNA1438095': 'Unverified_BSI_PRJNA1438095',
+    'PRJNA674961': 'Hospital_Clinical_Unverified',
+    'PRJNA1265413': 'Invasive_Clinical_Surveillance',
     'PRJNA577535': 'AMR_CRE_Surveillance',
     'PRJNA1028672': 'AMR_CRE_Surveillance',
     'PRJNA1106484': 'AMR_CRE_Surveillance',
@@ -77,34 +84,94 @@ CURATED_TIER1_FRAMES = {
     'PRJNA855907': 'AMR_CRE_Surveillance',
     'PRJNA797179': 'AMR_CRE_Surveillance',
     'PRJEB50614': 'AMR_CRE_Surveillance',
-    'PRJNA857686': 'AMR_CRE_Surveillance',
+    'PRJNA857686': 'Public_Health_HAI_Unverified',
     'PRJEB63361': 'Outbreak_Triggered_CRKP',
     'PRJNA686897': 'Outbreak_Triggered_CRKP',
     'PRJNA325243': 'Veterinary_Surveillance',
 }
 
+# Benchmark 9 cohorts (Option C2 — single-period external reference benchmarks only;
+# 0/9 span both <=2018 and >=2022, and 3,411 BioSamples overlap C1 Layer B).
 BENCHMARK_9_FRAMES = {
     'PRJEB10018': 'Benchmark_AMR_Quota_EuSCAPE',
-    'PRJEB27342': 'Benchmark_General_OneHealth_SpARK',
+    'PRJEB27342': 'Benchmark_OneHealth_SpARK',
     'PRJNA658369': 'Benchmark_AMR_CRE_CRACKLE2',
-    'PRJNA376414': 'Benchmark_General_Clinical_Houston',
+    'PRJNA376414': 'Benchmark_ESBL_Clinical_Houston',
     'PRJNA1429228': 'Benchmark_AMR_CRE_INTEGRATE',
-    'PRJEB48268': 'Benchmark_General_Clinical_NORKAB',
-    'PRJEB27256': 'Benchmark_General_Clinical_NORKLEB',
+    'PRJEB48268': 'Benchmark_Unselected_Clinical_NORKAB',
+    'PRJEB27256': 'Benchmark_Unselected_Clinical_NORKLEB',
     'PRJEB63349': 'Benchmark_AMR_CRE_COMBACTE',
-    'PRJNA1369306': 'Benchmark_General_Invasive_Johannesburg',
+    'PRJNA1369306': 'Benchmark_Invasive_Clinical_Johannesburg',
 }
 BENCHMARK_9_BROAD_CLASS = {
     'PRJEB10018': 'AMR_CRE_Surveillance',
-    'PRJEB27342': 'General_Clinical_Invasive',
+    'PRJEB27342': 'OneHealth_Mixed_SpARK',
     'PRJNA658369': 'AMR_CRE_Surveillance',
-    'PRJNA376414': 'General_Clinical_Invasive',
+    'PRJNA376414': 'ESBL_Selected_Clinical',
     'PRJNA1429228': 'AMR_CRE_Surveillance',
-    'PRJEB48268': 'General_Clinical_Invasive',
-    'PRJEB27256': 'General_Clinical_Invasive',
+    'PRJEB48268': 'Unselected_Clinical_Invasive',
+    'PRJEB27256': 'Unselected_Clinical_Invasive',
     'PRJEB63349': 'AMR_CRE_Surveillance',
-    'PRJNA1369306': 'General_Clinical_Invasive',
+    'PRJNA1369306': 'Unselected_Clinical_Invasive',
 }
+
+NON_ANATOMICAL_EXACT_RE = re.compile(
+    r'^(?:human|homo|homo\s+sapiens|patient|inpatient|outpatient|hospital|clinic|laboratory|'
+    r'lab|physical|lisbon|human\s+body\s+sites\s+or\s+biosamples|human\s+clinical|homo\s+sapiens\s+clinical|'
+    r'clinical|clinical\s+isolate|clinical\s+sample|clinical\s+material|clinical\s+specimen|isolate|sample)$',
+    re.I,
+)
+NON_HUMAN_HOST_RE = re.compile(
+    r'\b(dog|canis|canine|cat|felis|feline|cow|bos|bovine|cattle|pig|sus|porcine|swine|'
+    r'chicken|gallus|poultry|turkey|avian|bird|horse|equus|equine|sheep|ovine|goat|caprine|'
+    r'mouse|mus|rat|rattus|fish|shellfish|bivalve|mussel|oyster|animal|veterinary|environment\w*|water|soil|wastewater|food|meat|milk)\b',
+    re.I,
+)
+ANIMAL_ENV_FOOD_SRC_RE = re.compile(
+    r'\b(water|wastewater|sewage|soil|river|lake|sink|drainage\s+water|surface|environment\w*|'
+    r'food|meat|chicken|pork|beef|milk|dairy|poultry|pig|swine|cattle|bovine|cow|dog|canine|'
+    r'cat|feline|equine|horse|avian|animal|veterinary|farm|slaughter|seawater|bivalve|shellfish)\b',
+    re.I,
+)
+ANATOMICAL_PATTERNS = (
+    (
+        'Bloodstream_Sterile',
+        re.compile(
+            r'(?<!non-)\bsterile\b|\b(bactera?emi\w*|csf|cerebrospinal|ascit\w*|pleural\s+fluid|'
+            r'peritoneal|joint|synovial|sepsis|body\s+fluid|bile|pericard\w*|bloodstream|blood\s+culture|blood)\b',
+            re.I,
+        ),
+    ),
+    (
+        'Respiratory',
+        re.compile(
+            r'\b(sputum|trache\w*|bronch\w*|balf?|lung|respirat\w*|resp|throat|nasopharyng\w*|'
+            r'oropharyng\w*|pharyng\w*|airway|endotracheal|pneumonia|pulmonary)\b',
+            re.I,
+        ),
+    ),
+    (
+        'Urinary',
+        re.compile(r'\b(urin\w*|uti|bladder|midstream|kidney|renal)\b', re.I),
+    ),
+    (
+        'Rectal_Fecal_Carriage',
+        re.compile(
+            r'\b(rectal\w*|rectum|stool\w*|fa?ec(?:al|es)\w*|gut|intestin\w*|bowel|anal|perianal|'
+            r'coloni[sz]\w*|carriage|gastro\w*|cloaca\w*|ca?ec(?:al|um)\w*)\b',
+            re.I,
+        ),
+    ),
+    (
+        'Wound_Tissue_Abscess',
+        re.compile(
+            r'\b(wound\w*|abscess\w*|pus|tissue\w*|skin|ulcer\w*|burn\w*|surgical|biopsy|bone|'
+            r'drain\w*|exudate|lesion\w*|soft\s+tissue)\b',
+            re.I,
+        ),
+    ),
+)
+ANATOMICAL_BUCKETS = frozenset(k for k, _ in ANATOMICAL_PATTERNS) | frozenset(['Animal_Environment_Food'])
 
 
 def strval(v):
@@ -124,24 +191,52 @@ def period_3(yr_int):
     return 'late_ge2022'
 
 
-def standardize_source(raw_src):
-    """Conservative, transparent grouping of ENA isolation_source (never uses host)."""
+def standardize_source(raw_src, raw_host=''):
+    """Transparent, order-independent standardization of ENA isolation_source.
+
+    Separates:
+      - Missing (placeholder/blank)
+      - Unspecified_Host_Or_Setting (host-only or facility-only strings like 'human', 'hospital')
+      - Animal_Environment_Food (environmental/food/animal source or explicitly non-human host)
+      - 5 human anatomical specimen categories (Bloodstream_Sterile, Respiratory, Urinary,
+        Rectal_Fecal_Carriage, Wound_Tissue_Abscess) — note: anatomical site != clinical infection
+      - Ambiguous_Or_MultiSite (strings matching >=2 distinct categories or mixed human/env)
+      - Unspecified_Clinical_Or_Other (generic clinical terms such as 'swab', 'non-sterile swab')
+    """
     s = clean_val(raw_src).lower()
+    h = clean_val(raw_host).lower()
     if not s:
         return 'Missing'
-    if re.search(r'\b(blood\w*|bactera?emi\w*|csf|cerebrospinal|ascit\w*|pleural|peritoneal|joint|synovial|sterile|sepsis|body\s+fluid|bile|pericard\w*)\b', s):
-        return 'Bloodstream_Sterile'
-    if re.search(r'\b(sputum|trache\w*|bronch\w*|bal|lung|respirat\w*|throat|nasopharyng\w*|oropharyng\w*|pharyng\w*|airway|endotracheal|pneumonia|pulmonary|pleura\w*)\b', s):
-        return 'Respiratory'
-    if re.search(r'\b(urin\w*|uti|bladder|midstream|kidney|renal)\b', s):
-        return 'Urinary'
-    if re.search(r'\b(rectal\w*|stool\w*|f[ae]c[ae]\w*|gut|intestin\w*|bowel|anal|perianal|coloniz\w*|carriage|gastro\w*|cloaca\w*|caec\w*|cec\w*)\b', s):
-        return 'Rectal_Fecal_Carriage'
-    if re.search(r'\b(wound\w*|abscess\w*|pus|tissue\w*|skin|ulcer\w*|burn\w*|surgical|biopsy|bone|drain\w*|exudate|lesion\w*|swab.*wound|soft\s+tissue)\b', s):
-        return 'Wound_Tissue_Abscess'
-    if re.search(r'\b(water|wastewater|sewage|soil|river|lake|sink|surface|environment\w*|food|meat|chicken|pork|beef|milk|dairy|poultry|pig|swine|cattle|bovine|cow|dog|canine|cat|feline|equine|horse|avian|animal|veterinary|farm|slaughter)\b', s):
+
+    # Handle explicit non-anatomical host/setting/generic labels before site matching
+    if NON_ANATOMICAL_EXACT_RE.match(s):
+        if 'clinical' in s or s in ('isolate', 'sample'):
+            return 'Unspecified_Clinical_Or_Other'
+        return 'Unspecified_Host_Or_Setting'
+
+    # Check non-human host or environmental/animal/food source
+    is_non_human_host = bool(h and not re.search(r'\b(homo\s+sapiens|human)\b', h, re.I) and NON_HUMAN_HOST_RE.search(h))
+    has_env_animal = bool(ANIMAL_ENV_FOOD_SRC_RE.search(s))
+    if has_env_animal:
+        # Mixed human-patient + environmental strings (e.g., "patient or hospital wastewater site")
+        if re.search(r'\b(patient|inpatient|human|clinical)\b', s) and re.search(r'\bor\b|/', s):
+            return 'Ambiguous_Or_MultiSite'
         return 'Animal_Environment_Food'
-    return 'Other_Clinical_Unspecified'
+    if is_non_human_host:
+        return 'Animal_Environment_Food'
+
+    # Exclude 'bloody stool' from matching Bloodstream_Sterile
+    s_for_match = re.sub(r'\bbloody\s+stool\b', 'stool', s)
+    matched = []
+    for bucket, pat in ANATOMICAL_PATTERNS:
+        if pat.search(s_for_match):
+            matched.append(bucket)
+
+    if len(matched) == 1:
+        return matched[0]
+    if len(matched) > 1:
+        return 'Ambiguous_Or_MultiSite'
+    return 'Unspecified_Clinical_Or_Other'
 
 
 def walk(node):
@@ -197,7 +292,7 @@ def ena_expected_count(result_type):
     url = 'https://www.ebi.ac.uk/ena/portal/api/count?result=%s&query=tax_eq(573)' % result_type
     for attempt in range(3):
         try:
-            req = urllib.request.Request(url, headers={'User-Agent': 'KlebIucOptionC1Audit/1.0'})
+            req = urllib.request.Request(url, headers={'User-Agent': 'KlebIucOptionC1Audit/2.0'})
             with urllib.request.urlopen(req, timeout=30) as resp:
                 lines = [ln.strip() for ln in resp.read().decode('utf-8', errors='replace').splitlines() if ln.strip()]
             return int(lines[-1])
@@ -211,7 +306,7 @@ def ena_expected_count(result_type):
 def _stream_ena_tsv(url, out_handle, write_header=True, timeout=240):
     req = urllib.request.Request(
         url,
-        headers={'Accept-Encoding': 'gzip', 'User-Agent': 'KlebIucOptionC1Audit/1.0'},
+        headers={'Accept-Encoding': 'gzip', 'User-Agent': 'KlebIucOptionC1Audit/2.0'},
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         enc = (resp.headers.get('Content-Encoding') or '').lower()
@@ -230,7 +325,12 @@ def _stream_ena_tsv(url, out_handle, write_header=True, timeout=240):
     return rows
 
 
-def download_ena_verified(result_type, fields, dest_path, timeout=240):
+def download_ena_verified(result_type, fields, dest_path, timeout=240, offline_cache_only=False):
+    if offline_cache_only:
+        if not dest_path.is_file():
+            raise FileNotFoundError('Offline mode requested but missing cache file: ' + str(dest_path))
+        print('[CACHE-OFFLINE] Reusing %s (%d rows)' % (dest_path.name, count_tsv_data_rows(dest_path)), flush=True)
+        return
     expected = ena_expected_count(result_type)
     min_ok = int(expected * 0.99) if expected > 0 else 100000
     if dest_path.is_file():
@@ -257,7 +357,6 @@ def download_ena_verified(result_type, fields, dest_path, timeout=240):
                 with tmp.open('wb') as f:
                     rows = _stream_ena_tsv(base_url, f, write_header=True, timeout=timeout)
             else:
-                # Fallback: split read_run into 3 smaller prefix streams so proxy/TCP never truncates
                 rows = 0
                 with tmp.open('wb') as f:
                     first_chunk = True
@@ -280,18 +379,20 @@ def download_ena_verified(result_type, fields, dest_path, timeout=240):
             time.sleep(5 * (attempt + 1))
 
 
-def load_ena_metadata(cache_dir):
+def load_ena_metadata(cache_dir, offline_cache_only=False):
     rr_path = cache_dir / 'ena_read_run_kp573.tsv'
     sm_path = cache_dir / 'ena_sample_kp573.tsv'
     download_ena_verified(
         'read_run',
         'study_accession,sample_accession,isolation_source,host,collection_date,country',
         rr_path,
+        offline_cache_only=offline_cache_only,
     )
     download_ena_verified(
         'sample',
         'sample_accession,isolation_source,host,collection_date,country',
         sm_path,
+        offline_cache_only=offline_cache_only,
     )
     bs_to_proj = collections.defaultdict(set)
     bs_source = {}
@@ -337,6 +438,33 @@ def build_c1_cohort(metadata_screen_path, bs_to_proj, bs_source, bs_host, includ
             pw_elig += 1
             raw_elig.append(row)
 
+    # Audit duplicate BioSample metadata discordances BEFORE deduplicating
+    by_bs_raw = collections.defaultdict(list)
+    non_bs_n = 0
+    for row in raw_elig:
+        nm = strval(row['name'])
+        if BIOSAMPLE_RE.match(nm):
+            by_bs_raw[nm].append((row['ST'], row['year'], row['country']))
+        else:
+            non_bs_n += 1
+
+    discordant_bs = set()
+    dup_st_disc = dup_yr_disc = dup_ct_disc = 0
+    for nm, vals in by_bs_raw.items():
+        if len(vals) <= 1:
+            continue
+        st_d = len({x[0] for x in vals}) > 1
+        yr_d = len({x[1] for x in vals}) > 1
+        ct_d = len({x[2] for x in vals}) > 1
+        if st_d:
+            dup_st_disc += 1
+        if yr_d:
+            dup_yr_disc += 1
+        if ct_d:
+            dup_ct_disc += 1
+        if st_d or yr_d or ct_d:
+            discordant_bs.add(nm)
+
     # Deterministic priority when deduplicating BioSamples:
     # Always-on preferred over Archive, then lexicographic uuid
     raw_elig.sort(key=lambda r: (0 if r.get('platform_project') == 'Always-on' else 1, r['uuid']))
@@ -364,6 +492,7 @@ def build_c1_cohort(metadata_screen_path, bs_to_proj, bs_source, bs_host, includ
         yr = int(row['year'])
         src_raw = bs_source.get(name, '') if is_bs else ''
         hst_raw = bs_host.get(name, '') if is_bs else ''
+        sb = standardize_source(src_raw, hst_raw)
         universe.append({
             'uuid': row['uuid'],
             'biosample': name if is_bs else ('NONBS::' + row['uuid']),
@@ -375,8 +504,10 @@ def build_c1_cohort(metadata_screen_path, bs_to_proj, bs_source, bs_host, includ
             'proj_status': pstat,
             'bioproject': proj,
             'has_source': 1 if src_raw else 0,
+            'has_anatomical_source': 1 if sb in ANATOMICAL_BUCKETS else 0,
             'has_host': 1 if hst_raw else 0,
-            'source_bucket': standardize_source(src_raw),
+            'source_bucket': sb,
+            'dup_metadata_discordant': 1 if (is_bs and name in discordant_bs) else 0,
         })
 
     # Identify Tier-1 multi-year source-rich BioProjects strictly from structural metrics (outcome-blind)
@@ -399,7 +530,6 @@ def build_c1_cohort(metadata_screen_path, bs_to_proj, bs_source, bs_host, includ
         if span >= 4 and ((p2['pre2020'] >= 20 and p2['ge2020'] >= 20) or sum(1 for v in p3.values() if v >= 20) >= 2) and len(sts) >= 5 and src_frac >= 0.5:
             tier1_projects.add(proj)
 
-    # Universe clonal-shift summary for Figure 1c
     top4_shift = {st: collections.Counter() for st in TOP4_CLONES}
     for r in universe:
         if r['st'] in top4_shift:
@@ -427,16 +557,23 @@ def build_c1_cohort(metadata_screen_path, bs_to_proj, bs_source, bs_host, includ
             selected.append(rec)
 
     meta = {
+        'pipeline_version': 'c1_dualpath_v2_audited',
         'include_benchmarks': bool(include_benchmarks),
         'benchmark_9_list': sorted(BENCHMARK_9_FRAMES.keys()) if include_benchmarks else [],
         'pw_total_uuids': pw_total,
         'pw_metadata_eligible_uuids': pw_elig,
         'pw_duplicate_biosample_dropped': dup_dropped,
+        'pw_non_biosample_records': non_bs_n,
+        'dup_biosample_st_discordant': dup_st_disc,
+        'dup_biosample_year_discordant': dup_yr_disc,
+        'dup_biosample_country_discordant': dup_ct_disc,
+        'dup_biosample_any_discordant': len(discordant_bs),
         'unique_biosamples_universe': len(universe),
         'unique_bioproject_mapped_universe': proj_counts_map['unique_bioproject'],
         'multi_bioproject_universe': proj_counts_map['multi_bioproject'],
         'unmapped_in_ena_universe': proj_counts_map['unmapped_in_ena'],
         'universe_ena_source_frac': sum(r['has_source'] for r in universe) / float(len(universe)),
+        'universe_ena_anatomical_source_frac': sum(r['has_anatomical_source'] for r in universe) / float(len(universe)),
         'universe_ena_host_frac': sum(r['has_host'] for r in universe) / float(len(universe)),
         'tier1_projects_count': len(tier1_projects),
         'tier1_projects_list': sorted(tier1_projects),
@@ -487,7 +624,7 @@ def fetch_json_polite(path, limiter, timeout=30):
         'Accept': 'application/json',
         'Accept-Encoding': 'gzip',
         'Connection': 'keep-alive',
-        'User-Agent': 'KlebIucOptionC1Audit/1.0',
+        'User-Agent': 'KlebIucOptionC1Audit/2.0',
     }
     for attempt in range(4):
         limiter.wait()
@@ -517,7 +654,7 @@ def fetch_json_polite(path, limiter, timeout=30):
             time.sleep(min(20, 2 ** (attempt + 1)))
 
 
-def fetch_all_reports_sqlite(selected, db_path, rate=2.5, workers=4):
+def fetch_all_reports_sqlite(selected, db_path, rate=2.5, workers=4, offline_cache_only=False):
     """Fetch broad iuc calls via /api/genomes/report?id=<uuid> with resumable SQLite cache."""
     db_path.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(str(db_path))
@@ -532,9 +669,12 @@ def fetch_all_reports_sqlite(selected, db_path, rate=2.5, workers=4):
         existing[row[0]] = {'report_name': row[1], 'status': row[2], 'call_reason': row[3], 'error': row[4]}
 
     todo = [r for r in selected if r['uuid'] not in existing]
-    print('[FETCH] Total Option C1 records: %d | Cached: %d | Remaining: %d (rate=%.1f req/s, workers=%d)' % (
+    print('[FETCH] Total records: %d | Cached: %d | Remaining: %d (rate=%.1f req/s, workers=%d)' % (
         len(selected), len(selected) - len(todo), len(todo), rate, workers
     ), flush=True)
+    if offline_cache_only and todo:
+        conn.close()
+        raise RuntimeError('Offline cache-only mode requested but %d records are missing from %s' % (len(todo), db_path))
 
     limiter = RateLimiter(rate)
     t_start = time.time()
@@ -580,8 +720,11 @@ def fetch_all_reports_sqlite(selected, db_path, rate=2.5, workers=4):
     return existing
 
 
-def run_details_concordance_audit(selected, db_path, n_audit=500, rate=2.0, seed='c1-details-audit-v1'):
-    """Deterministic /api/genomes/details audit to verify QC, species, ST, and ENA BioProject concordance."""
+def run_details_concordance_audit(selected, db_path, n_audit=500, rate=2.0, seed='c1-details-audit-v1', offline_cache_only=False):
+    """Deterministic platform-internal /api/genomes/details field concordance audit
+    (verifies internal agreement on QC, species, ST, and studyAccession vs ENA BioProject;
+    explicitly reports denominator and reasons for unchecked BioProject records).
+    """
     sample = sorted(
         selected,
         key=lambda r: hashlib.sha256((seed + ':' + r['uuid']).encode('utf-8')).hexdigest(),
@@ -595,8 +738,8 @@ def run_details_concordance_audit(selected, db_path, n_audit=500, rate=2.0, seed
     cached = {row[0]: row[1:] for row in conn.execute('SELECT uuid, qc_ok, sp_ok, st_ok, bp_checked, bp_ok, error FROM details_audit')}
     todo = [r for r in sample if r['uuid'] not in cached]
     limiter = RateLimiter(rate)
-    if todo:
-        print('[AUDIT] Running /details concordance check on %d remaining of %d deterministic records...' % (len(todo), len(sample)), flush=True)
+    if todo and not offline_cache_only:
+        print('[AUDIT] Running platform-internal /details concordance check on %d remaining of %d records...' % (len(todo), len(sample)), flush=True)
         for idx, rec in enumerate(todo, 1):
             u = rec['uuid']
             try:
@@ -618,16 +761,31 @@ def run_details_concordance_audit(selected, db_path, n_audit=500, rate=2.0, seed
                 print('[AUDIT] %d/%d done' % (idx, len(todo)), flush=True)
     conn.close()
 
-    rows = [cached[r['uuid']] for r in sample]
+    rows = []
+    bp_unchecked_reasons = collections.Counter()
+    for r in sample:
+        row = cached.get(r['uuid'])
+        if row is None:
+            continue
+        rows.append(row)
+        if not row[5] and not row[3]:
+            if r['proj_status'] != 'unique_bioproject':
+                bp_unchecked_reasons['ena_' + r['proj_status']] += 1
+            else:
+                bp_unchecked_reasons['pw_details_missing_or_nonstandard_studyAccession'] += 1
+
     n_ok_req = sum(1 for x in rows if not x[5])
     n_bp_chk = sum(x[3] for x in rows)
     return {
-        'n_audited': len(sample),
+        'audit_scope': 'platform_internal_field_concordance_not_external_biological_validation',
+        'n_audited': len(rows),
         'n_fetched_ok': n_ok_req,
         'qc_agree_frac': sum(x[0] for x in rows) / float(max(1, n_ok_req)),
         'species_agree_frac': sum(x[1] for x in rows) / float(max(1, n_ok_req)),
         'st_agree_frac': sum(x[2] for x in rows) / float(max(1, n_ok_req)),
         'bioproject_checked_n': n_bp_chk,
+        'bioproject_unchecked_n': max(0, n_ok_req - n_bp_chk),
+        'bioproject_unchecked_reasons': dict(bp_unchecked_reasons),
         'bioproject_agree_frac': sum(x[4] for x in rows) / float(max(1, n_bp_chk)),
     }
 
@@ -639,10 +797,86 @@ def write_tsv(path, rows, fields):
         w.writerows(rows)
 
 
+def _eval_stratified_model(recs, exp_fn, ref_fn, strata_fn=None, n_boot=1000, seed=20261210):
+    """Evaluate unadjusted or stratified MH contrast with Sato (1989) RD CI,
+    same-support crude baseline, fixed-N directly standardized RD, and BioProject-cluster bootstrap.
+    """
+    sub = [r for r in recs if r['status'] in ('detected_reported', 'not_detected_reported') and (exp_fn(r) or ref_fn(r))]
+    if strata_fn is None:
+        a = sum(1 for r in sub if exp_fn(r) and r['status'] == 'detected_reported')
+        b = sum(1 for r in sub if exp_fn(r) and r['status'] == 'not_detected_reported')
+        c = sum(1 for r in sub if ref_fn(r) and r['status'] == 'detected_reported')
+        d = sum(1 for r in sub if ref_fn(r) and r['status'] == 'not_detected_reported')
+        res = crude_2x2(a, b, c, d)
+        bps = {r['bioproject'] for r in sub if r['proj_status'] == 'unique_bioproject'}
+        return {
+            'n_analyzed': a + b + c + d,
+            'n_bioprojects': len(bps),
+            'effective_n_bioprojects': '',
+            'top_project_id': '',
+            'top_project_weight_share': '',
+            'both_arm_strata': '',
+            'informative_strata': '',
+            'same_support_crude_or': res['or'],
+            'same_support_crude_ard': res['ard'],
+            'or': res['or'], 'or_lo': res['or_lo'], 'or_hi': res['or_hi'], 'or_note': '',
+            'ard': res['ard'], 'ard_lo': res['ard_lo'], 'ard_hi': res['ard_hi'],
+            'std_n_ard': res['ard'],
+            'p_cmh': res['p_value'],
+            'p_rd_sato': res['p_value'],
+            'boot_or_lo': '', 'boot_or_hi': '',
+            'boot_ard_lo': '', 'boot_ard_hi': '',
+            'cluster_boot_reliable': '',
+        }
+
+    groups = collections.defaultdict(lambda: [0, 0, 0, 0])
+    group_bp = {}
+    for r in sub:
+        k = strata_fn(r)
+        if k is None:
+            continue
+        idx = (0 if r['status'] == 'detected_reported' else 1) if exp_fn(r) else (2 if r['status'] == 'detected_reported' else 3)
+        groups[k][idx] += 1
+        if k not in group_bp:
+            group_bp[k] = r['bioproject'] if r['proj_status'] == 'unique_bioproject' else 'UNMAPPED_OR_MULTI'
+
+    mh = mantel_haenszel(groups.values())
+
+    # Group strata by BioProject for cluster-level diagnostics and bootstrap
+    proj_strata = collections.defaultdict(list)
+    for k, tab in groups.items():
+        bp_key = k[0] if (isinstance(k, tuple) and BIOPROJECT_RE.match(str(k[0]))) else (
+            k if (isinstance(k, str) and BIOPROJECT_RE.match(k)) else group_bp[k]
+        )
+        proj_strata[bp_key].append(tuple(tab))
+    cb = cluster_bootstrap_mh(proj_strata, n_boot=n_boot, seed=seed)
+
+    return {
+        'n_analyzed': mh['n_in_both_arm_strata'],
+        'n_bioprojects': cb['n_bioprojects'],
+        'effective_n_bioprojects': cb['effective_n_bioprojects'],
+        'top_project_id': cb['top_project_id'],
+        'top_project_weight_share': cb['top_project_weight_share'],
+        'both_arm_strata': mh['both_arm_strata'],
+        'informative_strata': mh['informative_strata'],
+        'same_support_crude_or': mh['same_support_crude_or'],
+        'same_support_crude_ard': mh['same_support_crude_ard'],
+        'or': mh['mh_or'], 'or_lo': mh['mh_or_lo'], 'or_hi': mh['mh_or_hi'], 'or_note': mh['mh_or_note'],
+        'ard': mh['mh_ard'], 'ard_lo': mh['mh_ard_lo'], 'ard_hi': mh['mh_ard_hi'],
+        'std_n_ard': mh['std_n_ard'],
+        'p_cmh': mh['cmh_p_value'],
+        'p_rd_sato': mh['rd_p_value'],
+        'boot_or_lo': cb['boot_or_lo'], 'boot_or_hi': cb['boot_or_hi'],
+        'boot_ard_lo': cb['boot_ard_lo'], 'boot_ard_hi': cb['boot_ard_hi'],
+        'cluster_boot_reliable': cb['cluster_boot_reliable'],
+    }
+
+
 def compute_aggregates_and_stats(records, out_dir, meta, audit_d, smoke_limit):
-    """Compute strictly aggregated outputs & statistical models (ZERO strain-level tables written)."""
+    """Compute strictly aggregated outputs & audited statistical models (ZERO strain-level tables)."""
     classifiable = [r for r in records if r['status'] in ('detected_reported', 'not_detected_reported')]
     st_counts = collections.Counter(r['status'] for r in records)
+    indet_reasons = collections.Counter(r['call_reason'] for r in records if r['status'] == 'indeterminate')
     n_det = st_counts['detected_reported']
     n_neg = st_counts['not_detected_reported']
     n_ind = st_counts['indeterminate']
@@ -662,12 +896,13 @@ def compute_aggregates_and_stats(records, out_dir, meta, audit_d, smoke_limit):
             'ci_hi': round(hi, 6) if hi is not None else '',
         }
 
-    # 1. Annual summary (C1_all, LayerA_Tier1, LayerB_Top4)
+    # 1. Annual summary (C1_all, LayerA_Tier1, LayerB_Top4, C1_excl_PRJNA288601)
     yr_rows = []
     for sub_name, sub_recs in [
         ('C1_all', records),
         ('LayerA_Tier1', [r for r in records if r['in_layer_A']]),
         ('LayerB_Top4', [r for r in records if r['in_layer_B']]),
+        ('C1_excl_PRJNA288601', [r for r in records if r['bioproject'] != 'PRJNA288601']),
     ]:
         by_y = collections.defaultdict(list)
         for r in sub_recs:
@@ -679,7 +914,7 @@ def compute_aggregates_and_stats(records, out_dir, meta, audit_d, smoke_limit):
     write_tsv(out_dir / 'by_year_summary.tsv', yr_rows,
               ['subset', 'year', 'total', 'detected_reported', 'not_detected_reported', 'indeterminate', 'classifiable', 'determinable_pct', 'prop', 'ci_lo', 'ci_hi'])
 
-    # 2. Sampling frame x period summary (Layer A Tier-1 projects)
+    # 2. Sampling frame x period summary (Layer A Tier-1 projects with refined verified taxonomy)
     fp_rows = []
     by_fp = collections.defaultdict(list)
     for r in records:
@@ -693,9 +928,14 @@ def compute_aggregates_and_stats(records, out_dir, meta, audit_d, smoke_limit):
     write_tsv(out_dir / 'by_frame_period_summary.tsv', fp_rows,
               ['sampling_frame', 'period', 'total', 'detected_reported', 'not_detected_reported', 'indeterminate', 'classifiable', 'determinable_pct', 'prop', 'ci_lo', 'ci_hi'])
 
-    # 3. Standardized ENA specimen source summary
+    # 3. Standardized ENA specimen source summary (fixed multi-category classifier)
     src_rows = []
-    for sub_name, sub_recs in [('C1_all', records), ('LayerA_Tier1', [r for r in records if r['in_layer_A']]), ('LayerB_Top4', [r for r in records if r['in_layer_B']])]:
+    for sub_name, sub_recs in [
+        ('C1_all', records),
+        ('LayerA_Tier1', [r for r in records if r['in_layer_A']]),
+        ('LayerB_Top4', [r for r in records if r['in_layer_B']]),
+        ('C1_excl_PRJNA288601', [r for r in records if r['bioproject'] != 'PRJNA288601']),
+    ]:
         by_s = collections.defaultdict(list)
         for r in sub_recs:
             by_s[r['source_bucket']].append(r)
@@ -706,29 +946,46 @@ def compute_aggregates_and_stats(records, out_dir, meta, audit_d, smoke_limit):
     write_tsv(out_dir / 'by_source_summary.tsv', src_rows,
               ['subset', 'source_bucket', 'total', 'detected_reported', 'not_detected_reported', 'indeterminate', 'classifiable', 'determinable_pct', 'prop', 'ci_lo', 'ci_hi'])
 
-    # 4. Tier-1 BioProject aggregate summary (NO accession lists, NO rare-strain cross-tabs)
+    # 4. Tier-1 BioProject aggregate summary + Period Matrix (for Table 1 and Fig 4d)
     t1_rows = []
+    t1_pm_rows = []
     by_t1 = collections.defaultdict(list)
     for r in records:
         if r['in_layer_A']:
             by_t1[r['bioproject']].append(r)
     for bp in sorted(by_t1):
         recs = by_t1[bp]
+        pc = collections.Counter(r['period'] for r in recs)
         row = {
             'BioProject': bp,
             'sampling_frame': CURATED_TIER1_FRAMES.get(bp, 'Other'),
             'n_distinct_STs': len({r['st'] for r in recs}),
+            'n_countries': len({r['country'] for r in recs}),
             'min_year': min(r['year'] for r in recs),
             'max_year': max(r['year'] for r in recs),
+            'early_n': pc['early_le2018'],
+            'mid_n': pc['mid_2019_2021'],
+            'late_n': pc['late_ge2022'],
+            'has_both_early_and_late': 1 if (pc['early_le2018'] > 0 and pc['late_ge2022'] > 0) else 0,
             'ena_source_valid_pct': round(100.0 * sum(r['has_source'] for r in recs) / float(len(recs)), 1),
+            'ena_anatomical_source_pct': round(100.0 * sum(r['has_anatomical_source'] for r in recs) / float(len(recs)), 1),
         }
         row.update(summarize_group(recs))
         t1_rows.append(row)
+        for per in ('early_le2018', 'mid_2019_2021', 'late_ge2022'):
+            precs = [r for r in recs if r['period'] == per]
+            pm = {'BioProject': bp, 'sampling_frame': row['sampling_frame'], 'period': per}
+            pm.update(summarize_group(precs))
+            t1_pm_rows.append(pm)
     t1_rows.sort(key=lambda x: -x['total'])
     write_tsv(out_dir / 'tier1_bioproject_summary.tsv', t1_rows,
-              ['BioProject', 'sampling_frame', 'total', 'detected_reported', 'not_detected_reported', 'indeterminate', 'classifiable', 'determinable_pct', 'prop', 'ci_lo', 'ci_hi', 'n_distinct_STs', 'min_year', 'max_year', 'ena_source_valid_pct'])
+              ['BioProject', 'sampling_frame', 'total', 'detected_reported', 'not_detected_reported', 'indeterminate', 'classifiable', 'determinable_pct',
+               'prop', 'ci_lo', 'ci_hi', 'n_distinct_STs', 'n_countries', 'min_year', 'max_year', 'early_n', 'mid_n', 'late_n',
+               'has_both_early_and_late', 'ena_source_valid_pct', 'ena_anatomical_source_pct'])
+    write_tsv(out_dir / 'tier1_bioproject_period_matrix.tsv', t1_pm_rows,
+              ['BioProject', 'sampling_frame', 'period', 'total', 'detected_reported', 'not_detected_reported', 'indeterminate', 'classifiable', 'determinable_pct', 'prop', 'ci_lo', 'ci_hi'])
 
-    # 4b. Landmark 9 Benchmark Cohorts summary (populated when --include-benchmarks is enabled)
+    # 4b. Landmark 9 Benchmark Cohorts (single-period external reference table ONLY when --include-benchmarks)
     bm_rows = []
     by_bm = collections.defaultdict(list)
     for r in records:
@@ -736,6 +993,8 @@ def compute_aggregates_and_stats(records, out_dir, meta, audit_d, smoke_limit):
             by_bm[r['bioproject']].append(r)
     for bp in sorted(by_bm):
         recs = by_bm[bp]
+        pc = collections.Counter(r['period'] for r in recs)
+        ov_n = sum(1 for r in recs if r['in_layer_A'] or r['in_layer_B'])
         row = {
             'BioProject': bp,
             'benchmark_label': BENCHMARK_9_FRAMES.get(bp, bp),
@@ -744,6 +1003,11 @@ def compute_aggregates_and_stats(records, out_dir, meta, audit_d, smoke_limit):
             'n_countries': len({r['country'] for r in recs}),
             'min_year': min(r['year'] for r in recs),
             'max_year': max(r['year'] for r in recs),
+            'early_n': pc['early_le2018'],
+            'mid_n': pc['mid_2019_2021'],
+            'late_n': pc['late_ge2022'],
+            'overlap_with_C1_n': ov_n,
+            'net_new_C2_n': len(recs) - ov_n,
             'ena_source_valid_pct': round(100.0 * sum(r['has_source'] for r in recs) / float(len(recs)), 1),
         }
         row.update(summarize_group(recs))
@@ -751,19 +1015,65 @@ def compute_aggregates_and_stats(records, out_dir, meta, audit_d, smoke_limit):
     bm_rows.sort(key=lambda x: -x['total'])
     if bm_rows:
         write_tsv(out_dir / 'benchmark_9cohorts_summary.tsv', bm_rows,
-                  ['BioProject', 'benchmark_label', 'broad_frame', 'total', 'detected_reported', 'not_detected_reported', 'indeterminate', 'classifiable', 'determinable_pct', 'prop', 'ci_lo', 'ci_hi', 'n_distinct_STs', 'n_countries', 'min_year', 'max_year', 'ena_source_valid_pct'])
+                  ['BioProject', 'benchmark_label', 'broad_frame', 'total', 'detected_reported', 'not_detected_reported', 'indeterminate', 'classifiable',
+                   'determinable_pct', 'prop', 'ci_lo', 'ci_hi', 'n_distinct_STs', 'n_countries', 'min_year', 'max_year',
+                   'early_n', 'mid_n', 'late_n', 'overlap_with_C1_n', 'net_new_C2_n', 'ena_source_valid_pct'])
 
-    # 5. BioProject x ST aggregate support & overlap (WITHOUT geographic/host rare-strain details!)
+    # 5. Separate Temporal Exposure Common-Support vs Outcome-Coexistence Diagnostics (Codex M4!)
     by_bs_st = collections.defaultdict(list)
     for r in records:
         if r['proj_status'] == 'unique_bioproject':
             by_bs_st[(r['bioproject'], r['st'])].append(r)
 
     support_rows = []
-    mixed_n = 0
-    mixed_yc = 0
-    mixed_pc = 0
-    mixed_pcs = 0
+    mixed_n = mixed_yc = mixed_pc = mixed_pcs = 0
+    temporal_support = {}
+    for c_name, p_exp, p_ref in [
+        ('late_ge2022_vs_early_le2018', 'late_ge2022', 'early_le2018'),
+        ('mid_2019_2021_vs_early_le2018', 'mid_2019_2021', 'early_le2018'),
+    ]:
+        both_all = both_no288 = both_shared_ct = both_shared_ct_src = 0
+        inf_all = inf_no288 = 0
+        n_both_all = n_both_no288 = 0
+        bps_all = set()
+        bps_no288 = set()
+        for (bp, st), recs in by_bs_st.items():
+            re_exp = [r for r in recs if r['period'] == p_exp and r['status'] != 'indeterminate']
+            re_ref = [r for r in recs if r['period'] == p_ref and r['status'] != 'indeterminate']
+            if not (re_exp and re_ref):
+                continue
+            both_all += 1
+            n_pair = len(re_exp) + len(re_ref)
+            n_both_all += n_pair
+            bps_all.add(bp)
+            pos_pair = sum(1 for r in (re_exp + re_ref) if r['status'] == 'detected_reported')
+            is_inf = (0 < pos_pair < n_pair)
+            if is_inf:
+                inf_all += 1
+            if bp != 'PRJNA288601':
+                both_no288 += 1
+                n_both_no288 += n_pair
+                bps_no288.add(bp)
+                if is_inf:
+                    inf_no288 += 1
+            if {r['country'] for r in re_exp} & {r['country'] for r in re_ref}:
+                both_shared_ct += 1
+            if {(r['country'], r['source_bucket']) for r in re_exp if r['has_anatomical_source']} & {(r['country'], r['source_bucket']) for r in re_ref if r['has_anatomical_source']}:
+                both_shared_ct_src += 1
+        temporal_support[c_name] = {
+            'total_bioproject_st_strata': len(by_bs_st),
+            'both_period_strata_all': both_all,
+            'both_period_n_all': n_both_all,
+            'both_period_bioprojects_all': len(bps_all),
+            'both_period_shared_country_strata': both_shared_ct,
+            'both_period_shared_country_anatomical_source_strata': both_shared_ct_src,
+            'informative_discordant_strata_all': inf_all,
+            'both_period_strata_excl_PRJNA288601': both_no288,
+            'both_period_n_excl_PRJNA288601': n_both_no288,
+            'both_period_bioprojects_excl_PRJNA288601': len(bps_no288),
+            'informative_discordant_strata_excl_PRJNA288601': inf_no288,
+        }
+
     for (bp, st), recs in sorted(by_bs_st.items()):
         sg = summarize_group(recs)
         pos = [r for r in recs if r['status'] == 'detected_reported']
@@ -771,11 +1081,12 @@ def compute_aggregates_and_stats(records, out_dir, meta, audit_d, smoke_limit):
         yc_shared = len({(r['year'], r['country']) for r in pos} & {(r['year'], r['country']) for r in neg})
         pc_shared = len({(r['period'], r['country']) for r in pos} & {(r['period'], r['country']) for r in neg})
         pcs_shared = len(
-            {(r['period'], r['country'], r['source_bucket']) for r in pos if r['has_source']}
-            & {(r['period'], r['country'], r['source_bucket']) for r in neg if r['has_source']}
+            {(r['period'], r['country'], r['source_bucket']) for r in pos if r['has_anatomical_source']}
+            & {(r['period'], r['country'], r['source_bucket']) for r in neg if r['has_anatomical_source']}
         )
         p_counts = collections.Counter(r['period'] for r in recs if r['status'] != 'indeterminate')
-        both_early_late = 1 if (p_counts['early_le2018'] > 0 and p_counts['late_ge2022'] > 0) else 0
+        both_el = 1 if (p_counts['early_le2018'] > 0 and p_counts['late_ge2022'] > 0) else 0
+        both_em = 1 if (p_counts['early_le2018'] > 0 and p_counts['mid_2019_2021'] > 0) else 0
         if pos and neg:
             mixed_n += 1
             if yc_shared > 0: mixed_yc += 1
@@ -786,16 +1097,21 @@ def compute_aggregates_and_stats(records, out_dir, meta, audit_d, smoke_limit):
             'total': sg['total'], 'detected_reported': sg['detected_reported'],
             'not_detected_reported': sg['not_detected_reported'], 'indeterminate': sg['indeterminate'],
             'determinable_pct': sg['determinable_pct'],
-            'shared_year_country_cells': yc_shared,
-            'shared_period_country_cells': pc_shared,
-            'shared_period_country_source_cells': pcs_shared,
-            'has_both_early_and_late_classifiable': both_early_late,
-            'source_missing_n': sum(1 - r['has_source'] for r in recs),
+            'early_classifiable': p_counts['early_le2018'],
+            'mid_classifiable': p_counts['mid_2019_2021'],
+            'late_classifiable': p_counts['late_ge2022'],
+            'has_both_early_and_late': both_el,
+            'has_both_early_and_mid': both_em,
+            'outcome_coexist_year_country_cells': yc_shared,
+            'outcome_coexist_period_country_cells': pc_shared,
+            'outcome_coexist_period_country_source_cells': pcs_shared,
+            'anatomical_source_missing_n': sum(1 - r['has_anatomical_source'] for r in recs),
         })
     write_tsv(out_dir / 'BioProject_ST_aggregate_support.tsv', support_rows,
               ['BioProject', 'ST', 'total', 'detected_reported', 'not_detected_reported', 'indeterminate', 'determinable_pct',
-               'shared_year_country_cells', 'shared_period_country_cells', 'shared_period_country_source_cells',
-               'has_both_early_and_late_classifiable', 'source_missing_n'])
+               'early_classifiable', 'mid_classifiable', 'late_classifiable', 'has_both_early_and_late', 'has_both_early_and_mid',
+               'outcome_coexist_year_country_cells', 'outcome_coexist_period_country_cells', 'outcome_coexist_period_country_source_cells',
+               'anatomical_source_missing_n'])
 
     # 6. Top 4 Clones period table
     cp_rows = []
@@ -809,74 +1125,61 @@ def compute_aggregates_and_stats(records, out_dir, meta, audit_d, smoke_limit):
     write_tsv(out_dir / 'top4_clones_by_period.tsv', cp_rows,
               ['ST', 'period', 'total', 'detected_reported', 'not_detected_reported', 'indeterminate', 'classifiable', 'determinable_pct', 'prop', 'ci_lo', 'ci_hi'])
 
-    # 7. Core Statistical Models: Crude vs ST-adjusted vs BioProject x ST vs BioProject x ST x Source vs Leave-PRJNA288601-Out vs Clustered Logit
-    def eval_contrast(recs, exp_period, ref_period, strata_fn=None):
-        sub = [r for r in recs if r['status'] in ('detected_reported', 'not_detected_reported') and r['period'] in (exp_period, ref_period)]
-        if strata_fn is None:
-            a = sum(1 for r in sub if r['period'] == exp_period and r['status'] == 'detected_reported')
-            b = sum(1 for r in sub if r['period'] == exp_period and r['status'] == 'not_detected_reported')
-            c = sum(1 for r in sub if r['period'] == ref_period and r['status'] == 'detected_reported')
-            d = sum(1 for r in sub if r['period'] == ref_period and r['status'] == 'not_detected_reported')
-            res = crude_2x2(a, b, c, d)
-            return {
-                'n_analyzed': a + b + c + d, 'both_arm_strata': '', 'informative_strata': '',
-                'or': res['or'], 'or_lo': res['or_lo'], 'or_hi': res['or_hi'],
-                'ard': res['ard'], 'ard_lo': res['ard_lo'], 'ard_hi': res['ard_hi'],
-                'p_value': res['p_value'],
-            }
-        groups = collections.defaultdict(lambda: [0, 0, 0, 0])
-        for r in sub:
-            k = strata_fn(r)
-            if k is None:
-                continue
-            idx = (0 if r['status'] == 'detected_reported' else 1) if r['period'] == exp_period else (2 if r['status'] == 'detected_reported' else 3)
-            groups[k][idx] += 1
-        mh = mantel_haenszel(groups.values())
-        return {
-            'n_analyzed': mh['n_in_both_arm_strata'],
-            'both_arm_strata': mh['both_arm_strata'],
-            'informative_strata': mh['informative_strata'],
-            'or': mh['mh_or'], 'or_lo': mh['mh_or_lo'], 'or_hi': mh['mh_or_hi'],
-            'ard': mh['mh_ard'], 'ard_lo': mh['mh_ard_lo'], 'ard_hi': mh['mh_ard_hi'],
-            'p_value': mh['cmh_p_value'],
-        }
-
+    # 7. Core Statistical Models (with same-support crude, Sato 1989 RD CI, G_eff, cluster bootstrap)
+    MODEL_FIELDS = [
+        'model', 'contrast', 'estimand_scope', 'n_analyzed', 'n_bioprojects', 'effective_n_bioprojects',
+        'top_project_id', 'top_project_weight_share', 'both_arm_strata', 'informative_strata',
+        'same_support_crude_or', 'same_support_crude_ard',
+        'or', 'or_lo', 'or_hi', 'or_note',
+        'ard', 'ard_lo', 'ard_hi', 'std_n_ard',
+        'p_cmh', 'p_rd_sato',
+        'boot_or_lo', 'boot_or_hi', 'boot_ard_lo', 'boot_ard_hi', 'cluster_boot_reliable',
+    ]
     model_rows = []
+    boot_reps = 200 if smoke_limit else 1000
+
     for contrast_name, exp_p, ref_p in [
         ('late_ge2022_vs_early_le2018', 'late_ge2022', 'early_le2018'),
         ('mid_2019_2021_vs_early_le2018', 'mid_2019_2021', 'early_le2018'),
     ]:
+        exp_fn = lambda r, ep=exp_p: r['period'] == ep
+        ref_fn = lambda r, rp=ref_p: r['period'] == rp
         specs = [
-            ('Crude_Pooled_C1', records, None),
-            ('MH_Stratified_ST', records, lambda r: r['st']),
-            ('MH_Stratified_BioProject', records, lambda r: r['bioproject'] if r['proj_status'] == 'unique_bioproject' else None),
-            ('MH_Stratified_BioProject_x_ST', records, lambda r: (r['bioproject'], r['st']) if r['proj_status'] == 'unique_bioproject' else None),
-            ('MH_Stratified_BioProject_x_ST_x_Source', [r for r in records if r['has_source']], lambda r: (r['bioproject'], r['st'], r['source_bucket']) if r['proj_status'] == 'unique_bioproject' else None),
-            ('MH_BioProject_x_ST_LeaveOut_PRJNA288601', [r for r in records if r['bioproject'] != 'PRJNA288601'], lambda r: (r['bioproject'], r['st']) if r['proj_status'] == 'unique_bioproject' else None),
-            ('Crude_General_Clinical_Tier1', [r for r in records if r['in_layer_A'] and r['sampling_frame'] == 'General_Clinical_Invasive'], None),
-            ('MH_General_Clinical_Tier1_BP_x_ST', [r for r in records if r['in_layer_A'] and r['sampling_frame'] == 'General_Clinical_Invasive'], lambda r: (r['bioproject'], r['st'])),
-            ('Crude_AMR_CRE_Tier1', [r for r in records if r['in_layer_A'] and r['sampling_frame'] == 'AMR_CRE_Surveillance'], None),
-            ('MH_AMR_CRE_Tier1_BP_x_ST', [r for r in records if r['in_layer_A'] and r['sampling_frame'] == 'AMR_CRE_Surveillance'], lambda r: (r['bioproject'], r['st'])),
+            ('Crude_Pooled_C1', 'exploratory_unadjusted', records, None),
+            ('Crude_LayerA_Tier1', 'exploratory_unadjusted', [r for r in records if r['in_layer_A']], None),
+            ('Crude_LayerB_Top4', 'exploratory_unadjusted', [r for r in records if r['in_layer_B']], None),
+            ('Crude_C1_LeaveOut_PRJNA288601', 'sensitivity', [r for r in records if r['bioproject'] != 'PRJNA288601'], None),
+            ('MH_Stratified_ST', 'primary_stratified', records, lambda r: r['st']),
+            ('MH_Stratified_BioProject', 'primary_stratified', records, lambda r: r['bioproject'] if r['proj_status'] == 'unique_bioproject' else None),
+            ('MH_Stratified_BioProject_x_ST', 'primary_within_project', records, lambda r: (r['bioproject'], r['st']) if r['proj_status'] == 'unique_bioproject' else None),
+            ('MH_Stratified_BioProject_x_ST_x_AnatomicalSource', 'sensitivity_complete_source', [r for r in records if r['has_anatomical_source']], lambda r: (r['bioproject'], r['st'], r['source_bucket']) if r['proj_status'] == 'unique_bioproject' else None),
+            ('MH_BioProject_x_ST_LeaveOut_PRJNA288601', 'primary_sensitivity_leaveout', [r for r in records if r['bioproject'] != 'PRJNA288601'], lambda r: (r['bioproject'], r['st']) if r['proj_status'] == 'unique_bioproject' else None),
+            ('MH_BioProject_x_ST_LeaveOut_PRJNA288601_and_PRJNA1438095', 'sensitivity_leaveout', [r for r in records if r['bioproject'] not in ('PRJNA288601', 'PRJNA1438095')], lambda r: (r['bioproject'], r['st']) if r['proj_status'] == 'unique_bioproject' else None),
+            ('MH_LayerA_Tier1_BP_x_ST', 'sensitivity_layer', [r for r in records if r['in_layer_A']], lambda r: (r['bioproject'], r['st'])),
+            ('MH_LayerB_Top4_BP_x_ST', 'sensitivity_layer', [r for r in records if r['in_layer_B']], lambda r: (r['bioproject'], r['st']) if r['proj_status'] == 'unique_bioproject' else None),
+            ('Crude_AMR_CRE_Tier1', 'exploratory_frame', [r for r in records if r['in_layer_A'] and r['sampling_frame'] == 'AMR_CRE_Surveillance'], None),
+            ('MH_AMR_CRE_Tier1_BP_x_ST', 'exploratory_frame', [r for r in records if r['in_layer_A'] and r['sampling_frame'] == 'AMR_CRE_Surveillance'], lambda r: (r['bioproject'], r['st'])),
+            ('MH_Hospital_EDSHAT_BP_x_ST', 'exploratory_frame', [r for r in records if r['bioproject'] == 'PRJNA475751'], lambda r: (r['bioproject'], r['st'])),
+            ('MH_Carriage_ARCH_BP_x_ST', 'exploratory_frame', [r for r in records if r['bioproject'] == 'PRJNA962904'], lambda r: (r['bioproject'], r['st'])),
+            ('MH_Unverified_BSI_PRJNA1438095_BP_x_ST', 'exploratory_frame', [r for r in records if r['bioproject'] == 'PRJNA1438095'], lambda r: (r['bioproject'], r['st'])),
         ]
-        if meta.get('include_benchmarks'):
-            specs.extend([
-                ('Crude_General_Tier1_Plus_Benchmarks', [r for r in records if (r['in_layer_A'] or r.get('in_benchmark_9')) and r.get('broad_frame') == 'General_Clinical_Invasive'], None),
-                ('MH_General_Tier1_Plus_Benchmarks_ST', [r for r in records if (r['in_layer_A'] or r.get('in_benchmark_9')) and r.get('broad_frame') == 'General_Clinical_Invasive'], lambda r: r['st']),
-                ('Crude_AMR_Tier1_Plus_Benchmarks', [r for r in records if (r['in_layer_A'] or r.get('in_benchmark_9')) and r.get('broad_frame') == 'AMR_CRE_Surveillance'], None),
-                ('MH_AMR_Tier1_Plus_Benchmarks_ST', [r for r in records if (r['in_layer_A'] or r.get('in_benchmark_9')) and r.get('broad_frame') == 'AMR_CRE_Surveillance'], lambda r: r['st']),
-            ])
-        for m_name, m_recs, s_fn in specs:
-            rdict = eval_contrast(m_recs, exp_p, ref_p, s_fn)
-            row = {'model': m_name, 'contrast': contrast_name}
+        for m_name, scope, m_recs, s_fn in specs:
+            rdict = _eval_stratified_model(m_recs, exp_fn, ref_fn, s_fn, n_boot=boot_reps)
+            row = {'model': m_name, 'contrast': contrast_name, 'estimand_scope': scope}
             row.update(rdict)
             model_rows.append(row)
 
-    # Clustered multivariable logistic regression (BioProject-clustered sandwich SEs)
-    # Features: intercept + period dummies (mid, late) + top-12 ST dummies + sampling frame dummies
-    cl_recs = [r for r in classifiable if r['proj_status'] == 'unique_bioproject']
-    if len(cl_recs) >= 30:
+    # Marginal IRLS logistic regression with BioProject-cluster sandwich SEs (explicitly NOT within-BioProject FE)
+    def run_marginal_logit(subset_recs, model_label, scope_label):
+        cl_recs = [r for r in subset_recs if r['status'] in ('detected_reported', 'not_detected_reported') and r['proj_status'] == 'unique_bioproject']
+        if len(cl_recs) < 30:
+            return
         top_sts = [k for k, _ in collections.Counter(r['st'] for r in cl_recs).most_common(12)]
-        frames = ['General_Clinical_Invasive', 'AMR_CRE_Surveillance', 'Umbrella_HAI_PRJNA288601']
+        frames = [
+            'AMR_CRE_Surveillance', 'Umbrella_HAI_PRJNA288601', 'Carriage_Surveillance_ARCH',
+            'Hospital_HAI_Surveillance_EDSHAT', 'Unverified_BSI_PRJNA1438095',
+        ]
+        frames = [fr for fr in frames if any(r['sampling_frame'] == fr for r in cl_recs)]
         col_names = ['intercept', 'mid_2019_2021', 'late_ge2022'] + ['ST_' + s for s in top_sts] + ['Frame_' + fr for fr in frames]
         X, y, cls_ids = [], [], []
         for r in cl_recs:
@@ -890,46 +1193,126 @@ def compute_aggregates_and_stats(records, out_dir, meta, audit_d, smoke_limit):
         for c_key, cname in [('late_ge2022', 'late_ge2022_vs_early_le2018'), ('mid_2019_2021', 'mid_2019_2021_vs_early_le2018')]:
             pr = fit.get('params', {}).get(c_key, {})
             model_rows.append({
-                'model': 'Clustered_Logit_BioProject_ST_Adjusted',
+                'model': model_label,
                 'contrast': cname,
+                'estimand_scope': scope_label,
                 'n_analyzed': fit.get('n', 0),
-                'both_arm_strata': fit.get('n_clusters', 0),
+                'n_bioprojects': fit.get('n_clusters', 0),
+                'effective_n_bioprojects': fit.get('effective_n_clusters', ''),
+                'top_project_id': fit.get('top_cluster_id', ''),
+                'top_project_weight_share': fit.get('top_cluster_share', ''),
+                'both_arm_strata': '',
                 'informative_strata': '',
+                'same_support_crude_or': '',
+                'same_support_crude_ard': '',
                 'or': pr.get('or'), 'or_lo': pr.get('or_lo'), 'or_hi': pr.get('or_hi'),
-                'ard': '', 'ard_lo': '', 'ard_hi': '',
-                'p_value': pr.get('p_cluster'),
+                'or_note': 'marginal_not_within_project_FE',
+                'ard': '', 'ard_lo': '', 'ard_hi': '', 'std_n_ard': '',
+                'p_cmh': '', 'p_rd_sato': pr.get('p_cluster'),
+                'boot_or_lo': '', 'boot_or_hi': '', 'boot_ard_lo': '', 'boot_ard_hi': '',
+                'cluster_boot_reliable': (fit.get('effective_n_clusters', 0) >= 5.0),
             })
-    write_tsv(out_dir / 'temporal_model_comparison.tsv', model_rows,
-              ['model', 'contrast', 'n_analyzed', 'both_arm_strata', 'informative_strata', 'or', 'or_lo', 'or_hi', 'ard', 'ard_lo', 'ard_hi', 'p_value'])
 
-    # 8. Within-Clone Temporal Models for ST258, ST11, ST147, ST307
+    run_marginal_logit(records, 'Marginal_Logit_Top12ST_Frame_ClusterSE', 'exploratory_marginal')
+    run_marginal_logit([r for r in records if r['bioproject'] != 'PRJNA288601'], 'Marginal_Logit_Top12ST_Frame_LeaveOut_PRJNA288601', 'sensitivity_marginal')
+
+    write_tsv(out_dir / 'temporal_model_comparison.tsv', model_rows, MODEL_FIELDS)
+
+    # 7b. Leave-One-BioProject-Out (LOPO) influence audit for primary MH BP x ST
+    lopo_rows = []
+    for contrast_name, exp_p, ref_p in [
+        ('late_ge2022_vs_early_le2018', 'late_ge2022', 'early_le2018'),
+        ('mid_2019_2021_vs_early_le2018', 'mid_2019_2021', 'early_le2018'),
+    ]:
+        exp_fn = lambda r, ep=exp_p: r['period'] == ep
+        ref_fn = lambda r, rp=ref_p: r['period'] == rp
+        # Identify contributing BioProjects with >= 20 both-arm samples in BP x ST
+        bp_contrib = collections.Counter()
+        by_bpst = collections.defaultdict(lambda: [0, 0])
+        for r in classifiable:
+            if r['proj_status'] == 'unique_bioproject' and (exp_fn(r) or ref_fn(r)):
+                by_bpst[(r['bioproject'], r['st'])][0 if exp_fn(r) else 1] += 1
+        for (bp, st), (n1, n0) in by_bpst.items():
+            if n1 > 0 and n0 > 0:
+                bp_contrib[bp] += (n1 + n0)
+        for bp, bp_n in bp_contrib.most_common(12):
+            if bp_n < 20:
+                continue
+            rdict = _eval_stratified_model(
+                [r for r in records if r['bioproject'] != bp],
+                exp_fn, ref_fn,
+                lambda r: (r['bioproject'], r['st']) if r['proj_status'] == 'unique_bioproject' else None,
+                n_boot=200,
+            )
+            row = {'excluded_BioProject': bp, 'excluded_both_arm_n': bp_n, 'contrast': contrast_name}
+            row.update(rdict)
+            lopo_rows.append(row)
+    write_tsv(out_dir / 'leave_one_project_out.tsv', lopo_rows,
+              ['excluded_BioProject', 'excluded_both_arm_n', 'contrast', 'n_analyzed', 'n_bioprojects',
+               'effective_n_bioprojects', 'top_project_id', 'top_project_weight_share',
+               'both_arm_strata', 'informative_strata', 'same_support_crude_ard',
+               'or', 'or_lo', 'or_hi', 'ard', 'ard_lo', 'ard_hi', 'std_n_ard', 'p_cmh', 'p_rd_sato'])
+
+    # 7c. Alternative Window (2012-2024), Alternative Cutoff (>=2020 vs <=2019), & Duplicate-Discordance Sensitivity
+    sens_rows = []
+    w_recs = [r for r in records if 2012 <= r['year'] <= 2024]
+    clean_dup_recs = [r for r in records if not r['dup_metadata_discordant']]
+    sens_specs = [
+        ('Window_2012_2024_Crude', 'late_2022_2024_vs_early_2012_2018', w_recs, lambda r: r['year'] >= 2022, lambda r: r['year'] <= 2018, None),
+        ('Window_2012_2024_MH_BP_x_ST', 'late_2022_2024_vs_early_2012_2018', w_recs, lambda r: r['year'] >= 2022, lambda r: r['year'] <= 2018, lambda r: (r['bioproject'], r['st']) if r['proj_status'] == 'unique_bioproject' else None),
+        ('Window_2012_2024_MH_BP_x_ST_LeaveOut_PRJNA288601', 'late_2022_2024_vs_early_2012_2018', [r for r in w_recs if r['bioproject'] != 'PRJNA288601'], lambda r: r['year'] >= 2022, lambda r: r['year'] <= 2018, lambda r: (r['bioproject'], r['st']) if r['proj_status'] == 'unique_bioproject' else None),
+        ('Cutoff_ge2020_vs_pre2020_Crude', 'ge2020_vs_le2019', records, lambda r: r['year'] >= 2020, lambda r: r['year'] <= 2019, None),
+        ('Cutoff_ge2020_vs_pre2020_MH_BP_x_ST', 'ge2020_vs_le2019', records, lambda r: r['year'] >= 2020, lambda r: r['year'] <= 2019, lambda r: (r['bioproject'], r['st']) if r['proj_status'] == 'unique_bioproject' else None),
+        ('Cutoff_ge2020_vs_pre2020_MH_BP_x_ST_LeaveOut_PRJNA288601', 'ge2020_vs_le2019', [r for r in records if r['bioproject'] != 'PRJNA288601'], lambda r: r['year'] >= 2020, lambda r: r['year'] <= 2019, lambda r: (r['bioproject'], r['st']) if r['proj_status'] == 'unique_bioproject' else None),
+        ('Excl_DupDiscordant_MH_BP_x_ST', 'late_ge2022_vs_early_le2018', clean_dup_recs, lambda r: r['period'] == 'late_ge2022', lambda r: r['period'] == 'early_le2018', lambda r: (r['bioproject'], r['st']) if r['proj_status'] == 'unique_bioproject' else None),
+        ('Excl_DupDiscordant_LeaveOut_PRJNA288601', 'late_ge2022_vs_early_le2018', [r for r in clean_dup_recs if r['bioproject'] != 'PRJNA288601'], lambda r: r['period'] == 'late_ge2022', lambda r: r['period'] == 'early_le2018', lambda r: (r['bioproject'], r['st']) if r['proj_status'] == 'unique_bioproject' else None),
+    ]
+    for s_name, c_name, s_recs, e_fn, r_fn, st_fn in sens_specs:
+        rdict = _eval_stratified_model(s_recs, e_fn, r_fn, st_fn, n_boot=boot_reps)
+        row = {'model': s_name, 'contrast': c_name, 'estimand_scope': 'sensitivity'}
+        row.update(rdict)
+        sens_rows.append(row)
+    write_tsv(out_dir / 'sensitivity_windows_and_cutoffs.tsv', sens_rows, MODEL_FIELDS)
+
+    # 8. Within-Clone Temporal Models for ST258, ST11, ST147, ST307 (WITH Leave-PRJNA288601-Out!)
     clone_model_rows = []
     for st in TOP4_CLONES:
         srecs = [r for r in records if r['st'] == st]
+        srecs_no288 = [r for r in srecs if r['bioproject'] != 'PRJNA288601']
         for contrast_name, exp_p, ref_p in [
             ('late_ge2022_vs_early_le2018', 'late_ge2022', 'early_le2018'),
             ('mid_2019_2021_vs_early_le2018', 'mid_2019_2021', 'early_le2018'),
         ]:
-            for est_name, s_fn in [
-                ('Crude', None),
-                ('MH_by_BioProject', lambda r: r['bioproject'] if r['proj_status'] == 'unique_bioproject' else None),
-                ('MH_by_BioProject_x_Source', lambda r: (r['bioproject'], r['source_bucket']) if (r['proj_status'] == 'unique_bioproject' and r['has_source']) else None),
+            e_fn = lambda r, ep=exp_p: r['period'] == ep
+            r_fn = lambda r, rp=ref_p: r['period'] == rp
+            for est_name, sub_r, s_fn in [
+                ('Crude', srecs, None),
+                ('MH_by_BioProject', srecs, lambda r: r['bioproject'] if r['proj_status'] == 'unique_bioproject' else None),
+                ('MH_by_BioProject_LeaveOut_PRJNA288601', srecs_no288, lambda r: r['bioproject'] if r['proj_status'] == 'unique_bioproject' else None),
+                ('MH_by_BioProject_x_AnatomicalSource', [r for r in srecs if r['has_anatomical_source']], lambda r: (r['bioproject'], r['source_bucket']) if r['proj_status'] == 'unique_bioproject' else None),
             ]:
-                rd = eval_contrast(srecs, exp_p, ref_p, s_fn)
+                rd = _eval_stratified_model(sub_r, e_fn, r_fn, s_fn, n_boot=boot_reps)
                 row = {'ST': 'ST' + st, 'contrast': contrast_name, 'estimator': est_name}
                 row.update(rd)
                 clone_model_rows.append(row)
     write_tsv(out_dir / 'top4_clones_temporal_models.tsv', clone_model_rows,
-              ['ST', 'contrast', 'estimator', 'n_analyzed', 'both_arm_strata', 'informative_strata', 'or', 'or_lo', 'or_hi', 'ard', 'ard_lo', 'ard_hi', 'p_value'])
+              ['ST', 'contrast', 'estimator', 'n_analyzed', 'n_bioprojects', 'effective_n_bioprojects',
+               'top_project_id', 'top_project_weight_share', 'both_arm_strata', 'informative_strata',
+               'same_support_crude_or', 'same_support_crude_ard',
+               'or', 'or_lo', 'or_hi', 'or_note',
+               'ard', 'ard_lo', 'ard_hi', 'std_n_ard',
+               'p_cmh', 'p_rd_sato', 'boot_ard_lo', 'boot_ard_hi', 'cluster_boot_reliable'])
 
     # Save JSON summaries
     stats_summary = {
-        'common_support': {
+        'temporal_exposure_support': temporal_support,
+        'outcome_coexistence_diagnostics': {
+            'note': 'Measures coexistence of detected_reported and not_detected_reported records within BioProject x ST strata (NOT temporal comparability and NOT strictly nested).',
             'total_bioproject_st_strata': len(support_rows),
             'mixed_status_strata': mixed_n,
             'mixed_with_shared_year_country': mixed_yc,
             'mixed_with_shared_period_country': mixed_pc,
-            'mixed_with_shared_period_country_source': mixed_pcs,
+            'mixed_with_shared_period_country_anatomical_source': mixed_pcs,
         },
         'indeterminate_bounds': {
             'primary_prop': n_det / float(n_cls) if n_cls else 0.0,
@@ -937,6 +1320,7 @@ def compute_aggregates_and_stats(records, out_dir, meta, audit_d, smoke_limit):
             'upper_bound_prop': (n_det + n_ind) / float(n_tot) if n_tot else 0.0,
             'indeterminate_n': n_ind,
             'indeterminate_pct': round(100.0 * n_ind / float(max(1, n_tot)), 3),
+            'indeterminate_reasons': dict(indet_reasons),
         },
     }
     (out_dir / 'statistical_summary.json').write_text(json.dumps(stats_summary, indent=2), encoding='utf-8')
@@ -948,12 +1332,15 @@ def compute_aggregates_and_stats(records, out_dir, meta, audit_d, smoke_limit):
         'c1_selected_total': n_tot,
         'c1_classifiable_total': n_cls,
         'c1_status_counts': dict(st_counts),
+        'c1_indeterminate_reasons': dict(indet_reasons),
         'c1_layer_A_total': sum(r['in_layer_A'] for r in records),
         'c1_layer_B_total': sum(r['in_layer_B'] for r in records),
         'c1_both_layers_total': sum(1 for r in records if r['in_layer_A'] and r['in_layer_B']),
         'c2_benchmark_9_total': sum(r.get('in_benchmark_9', 0) for r in records),
         'c1_ena_source_frac': sum(r['has_source'] for r in records) / float(max(1, n_tot)),
+        'c1_ena_anatomical_source_frac': sum(r['has_anatomical_source'] for r in records) / float(max(1, n_tot)),
         'c1_ena_host_frac': sum(r['has_host'] for r in records) / float(max(1, n_tot)),
+        'c1_dup_discordant_n': sum(r['dup_metadata_discordant'] for r in records),
         'details_concordance_audit': audit_d,
         'privacy_and_scope_guard': 'Aggregate-only public outputs; no accession-level iuc tables, no iuc subtypes, no virulence combinations, no functional predictions.',
     })
@@ -970,12 +1357,11 @@ def git_publish_results(out_dir, run_id):
     staged = subprocess.check_output(['git', 'diff', '--cached', '--name-only'], cwd=str(repo), universal_newlines=True).splitlines()
     if any(not p.startswith(rel + '/') for p in staged):
         raise RuntimeError('Unexpected staged path; refusing commit.')
-    # Double-check NO cache or strain-level files accidentally staged
     for p in staged:
         if 'cache' in p or 'sqlite' in p or 'records.tsv' in p:
             raise RuntimeError('Safety guard blocked staging of cache/strain-level file: ' + p)
     if staged:
-        subprocess.run(['git', 'commit', '-m', 'Add Option C1 dual-path iuc study results ' + run_id, '--', rel], cwd=str(repo), check=True)
+        subprocess.run(['git', 'commit', '-m', 'Add audited Option C1 dual-path iuc results ' + run_id, '--', rel], cwd=str(repo), check=True)
     push_env = os.environ.copy()
     for k in ('GIT_ASKPASS', 'VSCODE_GIT_ASKPASS_MAIN', 'VSCODE_GIT_IPC_HANDLE'):
         push_env.pop(k, None)
@@ -996,28 +1382,44 @@ def run_self_check():
     assert classify_broad_iuc(fixture('-', '-'))[0] == 'not_detected_reported'
     assert classify_broad_iuc(fixture('-', ''))[0] == 'indeterminate'
     assert classify_broad_iuc({})[0] == 'indeterminate'
+
+    # Audited specimen source standardization unit tests (post-review edge cases)
     assert standardize_source('missing') == 'Missing'
     assert standardize_source('missing: third party data') == 'Missing'
     assert standardize_source('Blood culture') == 'Bloodstream_Sterile'
-    assert standardize_source('urine') == 'Urinary'
-    assert standardize_source('urinary tract') == 'Urinary'
+    assert standardize_source('pleural fluid') == 'Bloodstream_Sterile'
+    assert standardize_source('non-sterile swab') == 'Unspecified_Clinical_Or_Other'
+    assert standardize_source('bloody stool') == 'Rectal_Fecal_Carriage'
+    assert standardize_source('faeces') == 'Rectal_Fecal_Carriage'
+    assert standardize_source('faecal') == 'Rectal_Fecal_Carriage'
+    assert standardize_source('rectum swab') == 'Rectal_Fecal_Carriage'
+    assert standardize_source('perianal colonisation') == 'Rectal_Fecal_Carriage'
+    assert standardize_source('balf') == 'Respiratory'
     assert standardize_source('tracheal aspirate') == 'Respiratory'
-    assert standardize_source('feces') == 'Rectal_Fecal_Carriage'
-    assert standardize_source('rectal swab') == 'Rectal_Fecal_Carriage'
+    assert standardize_source('urine') == 'Urinary'
+    assert standardize_source('dog urine') == 'Animal_Environment_Food'
+    assert standardize_source('urine', raw_host='Canis lupus familiaris') == 'Animal_Environment_Food'
+    assert standardize_source('patient or hospital wastewater site') == 'Ambiguous_Or_MultiSite'
+    assert standardize_source('urine/rectal swab') == 'Ambiguous_Or_MultiSite'
+    assert standardize_source('human') == 'Unspecified_Host_Or_Setting'
+    assert standardize_source('Homo sapiens') == 'Unspecified_Host_Or_Setting'
+    assert standardize_source('clinical sample') == 'Unspecified_Clinical_Or_Other'
+
     msg = stats_self_tests()
-    print('PASS: Option C1 parser, source standardization, and statistical engine verified.')
+    print('PASS: Option C1 v2 parser, audited source standardization, and statistical engine verified.')
     print('  ' + msg)
 
 
 def main():
-    ap = argparse.ArgumentParser(description='One-stop Option C1 Dual-Path K. pneumoniae iuc pipeline.')
-    ap.add_argument('--run-id', default='c1_dualpath_v1')
-    ap.add_argument('--cache-id', default='', help='Optional existing cache folder name to reuse ENA/SQLite cache (defaults to --run-id)')
-    ap.add_argument('--include-benchmarks', action='store_true', help='Expand Option C1 to Option C2 by adding 9 landmark benchmark cohorts (+6,676 unique BioSamples)')
+    ap = argparse.ArgumentParser(description='Audited Option C1 Dual-Path K. pneumoniae iuc pipeline (v2).')
+    ap.add_argument('--run-id', default='c1_dualpath_v2')
+    ap.add_argument('--cache-id', default='', help='Existing cache folder name to reuse ENA/SQLite cache (defaults to --run-id)')
+    ap.add_argument('--include-benchmarks', action='store_true', help='Add 9 external single-period reference benchmark cohorts')
+    ap.add_argument('--offline-cache-only', action='store_true', help='Fail if any API call would be needed; recompute purely from local ENA+SQLite cache')
     ap.add_argument('--rate', type=float, default=3.0, help='Pathogenwatch API requests/sec (default 3.0)')
     ap.add_argument('--workers', type=int, default=16, help='Concurrent Keep-Alive worker threads (default 16)')
     ap.add_argument('--details-audit-n', type=int, default=500, help='Deterministic /details concordance audit size')
-    ap.add_argument('--smoke-test', type=int, default=0, help='Optional limit for fast end-to-end test (0 = full 35,188)')
+    ap.add_argument('--smoke-test', type=int, default=0, help='Optional limit for fast end-to-end test (0 = full)')
     ap.add_argument('--git-publish', action='store_true', help='Auto-commit and push aggregate results to origin/HEAD')
     ap.add_argument('--self-check', action='store_true')
     args = ap.parse_args()
@@ -1042,22 +1444,20 @@ def main():
     cache_dir.mkdir(parents=True, exist_ok=True)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    print('=== OPTION %s DUAL-PATH STUDY PIPELINE: %s (cache=%s) ===' % (
-        'C2 (+9 BENCHMARKS)' if args.include_benchmarks else 'C1', args.run_id, cache_name
+    print('=== AUDITED OPTION %s DUAL-PATH STUDY PIPELINE: %s (cache=%s, offline=%s) ===' % (
+        'C2 (+9 EXTERNAL BENCHMARKS)' if args.include_benchmarks else 'C1', args.run_id, cache_name, args.offline_cache_only
     ), flush=True)
-    bs_to_proj, bs_source, bs_host = load_ena_metadata(cache_dir)
+    bs_to_proj, bs_source, bs_host = load_ena_metadata(cache_dir, offline_cache_only=args.offline_cache_only)
     selected, meta = build_c1_cohort(pw_screen, bs_to_proj, bs_source, bs_host, include_benchmarks=args.include_benchmarks)
-    print('[COHORT] Universe=%d unique BioSamples | Tier1=%d projects | Option C1 selected=%d' % (
-        meta['unique_biosamples_universe'], meta['tier1_projects_count'], len(selected)
+    print('[COHORT] Universe=%d unique BioSamples | Tier1=%d projects | Selected=%d | DupDiscordant=%d' % (
+        meta['unique_biosamples_universe'], meta['tier1_projects_count'], len(selected), meta['dup_biosample_any_discordant']
     ), flush=True)
     if meta['tier1_projects_count'] < 15:
         raise RuntimeError(
-            'Refusing to run on incomplete ENA BioProject map: found only %d Tier-1 projects (expected >=15, full=18). '
-            'Check ENA download logs.' % meta['tier1_projects_count']
+            'Refusing to run on incomplete ENA BioProject map: found only %d Tier-1 projects (expected >=15, full=18).' % meta['tier1_projects_count']
         )
 
     if args.smoke_test > 0:
-        # Deterministic outcome-blind subsample across strata for quick pipeline verification
         selected = sorted(
             selected,
             key=lambda r: hashlib.sha256(('smoke:' + r['uuid']).encode('utf-8')).hexdigest(),
@@ -1065,10 +1465,10 @@ def main():
         print('[SMOKE] Subsampled to %d deterministic records.' % len(selected), flush=True)
 
     db_path = cache_dir / 'report_cache.sqlite'
-    rep_map = fetch_all_reports_sqlite(selected, db_path, rate=args.rate, workers=args.workers)
+    rep_map = fetch_all_reports_sqlite(selected, db_path, rate=args.rate, workers=args.workers, offline_cache_only=args.offline_cache_only)
 
     audit_n = min(args.details_audit_n, 10 if args.smoke_test > 0 else args.details_audit_n)
-    audit_d = run_details_concordance_audit(selected, db_path, n_audit=audit_n, rate=min(args.rate, 2.0))
+    audit_d = run_details_concordance_audit(selected, db_path, n_audit=audit_n, rate=min(args.rate, 2.0), offline_cache_only=args.offline_cache_only)
 
     enriched = []
     for r in selected:
@@ -1078,10 +1478,10 @@ def main():
         rec['call_reason'] = rep['call_reason']
         enriched.append(rec)
 
-    print('[STATS] Computing aggregate tables, Mantel-Haenszel & BioProject-clustered models...', flush=True)
+    print('[STATS] Computing audited aggregates, Sato-1989 MH, same-support baselines, LOPO & window sensitivities...', flush=True)
     manifest, stats_summary = compute_aggregates_and_stats(enriched, out_dir, meta, audit_d, args.smoke_test)
 
-    print('[DELIVERABLES] Building figures, English draft, Chinese summary & HTML report...', flush=True)
+    print('[DELIVERABLES] Building upgraded figures, English draft, Chinese summary & HTML report...', flush=True)
     deliv = create_deliverables(out_dir)
     print('[DONE] Deliverables:', json.dumps(deliv), flush=True)
 
