@@ -19,4 +19,4 @@
 ## 三、交付物与合规边界
 - 全部对外输出均为**聚合统计表、模型结果、发表级图表与论文初稿**，不含任何菌株级 accession 清单、不含 `iuc` 亚型/毒力组合/功能预测。
 - 原始逐条解析缓存仅保存在本地 gitignore 目录 `iuc_sampling/cache/`，绝不提交至 GitHub。
-- 图件状态：服务器缺 matplotlib，未出图：matplotlib unavailable (No module named 'matplotlib'); figures can be rendered locally after git pull.
+- 图件状态：已生成 4 张 300-DPI PNG + Type-42 PDF + SVG
