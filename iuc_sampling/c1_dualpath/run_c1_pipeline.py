@@ -83,6 +83,29 @@ CURATED_TIER1_FRAMES = {
     'PRJNA325243': 'Veterinary_Surveillance',
 }
 
+BENCHMARK_9_FRAMES = {
+    'PRJEB10018': 'Benchmark_AMR_Quota_EuSCAPE',
+    'PRJEB27342': 'Benchmark_General_OneHealth_SpARK',
+    'PRJNA658369': 'Benchmark_AMR_CRE_CRACKLE2',
+    'PRJNA376414': 'Benchmark_General_Clinical_Houston',
+    'PRJNA1429228': 'Benchmark_AMR_CRE_INTEGRATE',
+    'PRJEB48268': 'Benchmark_General_Clinical_NORKAB',
+    'PRJEB27256': 'Benchmark_General_Clinical_NORKLEB',
+    'PRJEB63349': 'Benchmark_AMR_CRE_COMBACTE',
+    'PRJNA1369306': 'Benchmark_General_Invasive_Johannesburg',
+}
+BENCHMARK_9_BROAD_CLASS = {
+    'PRJEB10018': 'AMR_CRE_Surveillance',
+    'PRJEB27342': 'General_Clinical_Invasive',
+    'PRJNA658369': 'AMR_CRE_Surveillance',
+    'PRJNA376414': 'General_Clinical_Invasive',
+    'PRJNA1429228': 'AMR_CRE_Surveillance',
+    'PRJEB48268': 'General_Clinical_Invasive',
+    'PRJEB27256': 'General_Clinical_Invasive',
+    'PRJEB63349': 'AMR_CRE_Surveillance',
+    'PRJNA1369306': 'General_Clinical_Invasive',
+}
+
 
 def strval(v):
     return '' if v is None else str(v).strip()
@@ -301,8 +324,8 @@ def load_ena_metadata(cache_dir):
     return bs_to_proj, bs_source, bs_host
 
 
-def build_c1_cohort(metadata_screen_path, bs_to_proj, bs_source, bs_host):
-    """Deterministic, 100% outcome-blind BioSample deduplication and Option C1 selection."""
+def build_c1_cohort(metadata_screen_path, bs_to_proj, bs_source, bs_host, include_benchmarks=False):
+    """Deterministic, 100% outcome-blind BioSample deduplication and Option C1/C2 selection."""
     pw_total = 0
     pw_elig = 0
     raw_elig = []
@@ -386,14 +409,26 @@ def build_c1_cohort(metadata_screen_path, bs_to_proj, bs_source, bs_host):
     for r in universe:
         in_a = 1 if (r['proj_status'] == 'unique_bioproject' and r['bioproject'] in tier1_projects) else 0
         in_b = 1 if (r['st'] in TOP4_CLONES) else 0
-        if in_a or in_b:
+        in_bm = 1 if (include_benchmarks and r['proj_status'] == 'unique_bioproject' and r['bioproject'] in BENCHMARK_9_FRAMES) else 0
+        if in_a or in_b or in_bm:
             rec = dict(r)
             rec['in_layer_A'] = in_a
             rec['in_layer_B'] = in_b
-            rec['sampling_frame'] = CURATED_TIER1_FRAMES.get(r['bioproject'], 'Other_or_NonTier1')
+            rec['in_benchmark_9'] = in_bm
+            if in_a:
+                rec['sampling_frame'] = CURATED_TIER1_FRAMES.get(r['bioproject'], 'Other_or_NonTier1')
+                rec['broad_frame'] = rec['sampling_frame']
+            elif in_bm:
+                rec['sampling_frame'] = BENCHMARK_9_FRAMES[r['bioproject']]
+                rec['broad_frame'] = BENCHMARK_9_BROAD_CLASS[r['bioproject']]
+            else:
+                rec['sampling_frame'] = 'Other_or_NonTier1'
+                rec['broad_frame'] = 'Other_or_NonTier1'
             selected.append(rec)
 
     meta = {
+        'include_benchmarks': bool(include_benchmarks),
+        'benchmark_9_list': sorted(BENCHMARK_9_FRAMES.keys()) if include_benchmarks else [],
         'pw_total_uuids': pw_total,
         'pw_metadata_eligible_uuids': pw_elig,
         'pw_duplicate_biosample_dropped': dup_dropped,
@@ -693,6 +728,31 @@ def compute_aggregates_and_stats(records, out_dir, meta, audit_d, smoke_limit):
     write_tsv(out_dir / 'tier1_bioproject_summary.tsv', t1_rows,
               ['BioProject', 'sampling_frame', 'total', 'detected_reported', 'not_detected_reported', 'indeterminate', 'classifiable', 'determinable_pct', 'prop', 'ci_lo', 'ci_hi', 'n_distinct_STs', 'min_year', 'max_year', 'ena_source_valid_pct'])
 
+    # 4b. Landmark 9 Benchmark Cohorts summary (populated when --include-benchmarks is enabled)
+    bm_rows = []
+    by_bm = collections.defaultdict(list)
+    for r in records:
+        if r.get('in_benchmark_9'):
+            by_bm[r['bioproject']].append(r)
+    for bp in sorted(by_bm):
+        recs = by_bm[bp]
+        row = {
+            'BioProject': bp,
+            'benchmark_label': BENCHMARK_9_FRAMES.get(bp, bp),
+            'broad_frame': BENCHMARK_9_BROAD_CLASS.get(bp, 'Other'),
+            'n_distinct_STs': len({r['st'] for r in recs}),
+            'n_countries': len({r['country'] for r in recs}),
+            'min_year': min(r['year'] for r in recs),
+            'max_year': max(r['year'] for r in recs),
+            'ena_source_valid_pct': round(100.0 * sum(r['has_source'] for r in recs) / float(len(recs)), 1),
+        }
+        row.update(summarize_group(recs))
+        bm_rows.append(row)
+    bm_rows.sort(key=lambda x: -x['total'])
+    if bm_rows:
+        write_tsv(out_dir / 'benchmark_9cohorts_summary.tsv', bm_rows,
+                  ['BioProject', 'benchmark_label', 'broad_frame', 'total', 'detected_reported', 'not_detected_reported', 'indeterminate', 'classifiable', 'determinable_pct', 'prop', 'ci_lo', 'ci_hi', 'n_distinct_STs', 'n_countries', 'min_year', 'max_year', 'ena_source_valid_pct'])
+
     # 5. BioProject x ST aggregate support & overlap (WITHOUT geographic/host rare-strain details!)
     by_bs_st = collections.defaultdict(list)
     for r in records:
@@ -798,6 +858,13 @@ def compute_aggregates_and_stats(records, out_dir, meta, audit_d, smoke_limit):
             ('Crude_AMR_CRE_Tier1', [r for r in records if r['in_layer_A'] and r['sampling_frame'] == 'AMR_CRE_Surveillance'], None),
             ('MH_AMR_CRE_Tier1_BP_x_ST', [r for r in records if r['in_layer_A'] and r['sampling_frame'] == 'AMR_CRE_Surveillance'], lambda r: (r['bioproject'], r['st'])),
         ]
+        if meta.get('include_benchmarks'):
+            specs.extend([
+                ('Crude_General_Tier1_Plus_Benchmarks', [r for r in records if (r['in_layer_A'] or r.get('in_benchmark_9')) and r.get('broad_frame') == 'General_Clinical_Invasive'], None),
+                ('MH_General_Tier1_Plus_Benchmarks_ST', [r for r in records if (r['in_layer_A'] or r.get('in_benchmark_9')) and r.get('broad_frame') == 'General_Clinical_Invasive'], lambda r: r['st']),
+                ('Crude_AMR_Tier1_Plus_Benchmarks', [r for r in records if (r['in_layer_A'] or r.get('in_benchmark_9')) and r.get('broad_frame') == 'AMR_CRE_Surveillance'], None),
+                ('MH_AMR_Tier1_Plus_Benchmarks_ST', [r for r in records if (r['in_layer_A'] or r.get('in_benchmark_9')) and r.get('broad_frame') == 'AMR_CRE_Surveillance'], lambda r: r['st']),
+            ])
         for m_name, m_recs, s_fn in specs:
             rdict = eval_contrast(m_recs, exp_p, ref_p, s_fn)
             row = {'model': m_name, 'contrast': contrast_name}
@@ -884,6 +951,7 @@ def compute_aggregates_and_stats(records, out_dir, meta, audit_d, smoke_limit):
         'c1_layer_A_total': sum(r['in_layer_A'] for r in records),
         'c1_layer_B_total': sum(r['in_layer_B'] for r in records),
         'c1_both_layers_total': sum(1 for r in records if r['in_layer_A'] and r['in_layer_B']),
+        'c2_benchmark_9_total': sum(r.get('in_benchmark_9', 0) for r in records),
         'c1_ena_source_frac': sum(r['has_source'] for r in records) / float(max(1, n_tot)),
         'c1_ena_host_frac': sum(r['has_host'] for r in records) / float(max(1, n_tot)),
         'details_concordance_audit': audit_d,
@@ -944,6 +1012,8 @@ def run_self_check():
 def main():
     ap = argparse.ArgumentParser(description='One-stop Option C1 Dual-Path K. pneumoniae iuc pipeline.')
     ap.add_argument('--run-id', default='c1_dualpath_v1')
+    ap.add_argument('--cache-id', default='', help='Optional existing cache folder name to reuse ENA/SQLite cache (defaults to --run-id)')
+    ap.add_argument('--include-benchmarks', action='store_true', help='Expand Option C1 to Option C2 by adding 9 landmark benchmark cohorts (+6,676 unique BioSamples)')
     ap.add_argument('--rate', type=float, default=3.0, help='Pathogenwatch API requests/sec (default 3.0)')
     ap.add_argument('--workers', type=int, default=16, help='Concurrent Keep-Alive worker threads (default 16)')
     ap.add_argument('--details-audit-n', type=int, default=500, help='Deterministic /details concordance audit size')
@@ -964,14 +1034,19 @@ def main():
     if not pw_screen.is_file():
         raise FileNotFoundError('Required metadata_screen.tsv not found at ' + str(pw_screen))
 
-    cache_dir = iuc_root / 'cache' / args.run_id
+    cache_name = args.cache_id or args.run_id
+    if not re.fullmatch(r'[A-Za-z0-9_-]+', cache_name):
+        ap.error('Invalid --cache-id')
+    cache_dir = iuc_root / 'cache' / cache_name
     out_dir = iuc_root / 'results' / args.run_id
     cache_dir.mkdir(parents=True, exist_ok=True)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    print('=== OPTION C1 DUAL-PATH STUDY PIPELINE: %s ===' % args.run_id, flush=True)
+    print('=== OPTION %s DUAL-PATH STUDY PIPELINE: %s (cache=%s) ===' % (
+        'C2 (+9 BENCHMARKS)' if args.include_benchmarks else 'C1', args.run_id, cache_name
+    ), flush=True)
     bs_to_proj, bs_source, bs_host = load_ena_metadata(cache_dir)
-    selected, meta = build_c1_cohort(pw_screen, bs_to_proj, bs_source, bs_host)
+    selected, meta = build_c1_cohort(pw_screen, bs_to_proj, bs_source, bs_host, include_benchmarks=args.include_benchmarks)
     print('[COHORT] Universe=%d unique BioSamples | Tier1=%d projects | Option C1 selected=%d' % (
         meta['unique_biosamples_universe'], meta['tier1_projects_count'], len(selected)
     ), flush=True)
