@@ -1,0 +1,91 @@
+{
+  "include_benchmarks": true,
+  "benchmark_9_list": [
+    "PRJEB10018",
+    "PRJEB27256",
+    "PRJEB27342",
+    "PRJEB48268",
+    "PRJEB63349",
+    "PRJNA1369306",
+    "PRJNA1429228",
+    "PRJNA376414",
+    "PRJNA658369"
+  ],
+  "pw_total_uuids": 144574,
+  "pw_metadata_eligible_uuids": 113154,
+  "pw_duplicate_biosample_dropped": 37344,
+  "unique_biosamples_universe": 75810,
+  "unique_bioproject_mapped_universe": 72359,
+  "multi_bioproject_universe": 215,
+  "unmapped_in_ena_universe": 3236,
+  "universe_ena_source_frac": 0.7068328716528163,
+  "universe_ena_host_frac": 0.7981928505474212,
+  "tier1_projects_count": 18,
+  "tier1_projects_list": [
+    "PRJEB50614",
+    "PRJEB63361",
+    "PRJNA1028672",
+    "PRJNA1106484",
+    "PRJNA1265413",
+    "PRJNA1305037",
+    "PRJNA1438095",
+    "PRJNA288601",
+    "PRJNA325243",
+    "PRJNA475751",
+    "PRJNA529744",
+    "PRJNA577535",
+    "PRJNA674961",
+    "PRJNA686897",
+    "PRJNA797179",
+    "PRJNA855907",
+    "PRJNA857686",
+    "PRJNA962904"
+  ],
+  "universe_top4_period_counts": {
+    "258": {
+      "early_le2018": 6091,
+      "mid_2019_2021": 750,
+      "late_ge2022": 1068
+    },
+    "11": {
+      "late_ge2022": 881,
+      "early_le2018": 3423,
+      "mid_2019_2021": 1732
+    },
+    "147": {
+      "late_ge2022": 2937,
+      "mid_2019_2021": 1108,
+      "early_le2018": 1432
+    },
+    "307": {
+      "early_le2018": 2176,
+      "mid_2019_2021": 1217,
+      "late_ge2022": 1406
+    }
+  },
+  "completed_utc": "2026-12-10T02:48:20.389889+00:00",
+  "smoke_test_limit": 0,
+  "c1_selected_total": 41864,
+  "c1_classifiable_total": 41851,
+  "c1_status_counts": {
+    "not_detected_reported": 35348,
+    "detected_reported": 6503,
+    "indeterminate": 13
+  },
+  "c1_layer_A_total": 17154,
+  "c1_layer_B_total": 24221,
+  "c1_both_layers_total": 6187,
+  "c2_benchmark_9_total": 10087,
+  "c1_ena_source_frac": 0.8119386585132811,
+  "c1_ena_host_frac": 0.8502054270972673,
+  "details_concordance_audit": {
+    "n_audited": 500,
+    "n_fetched_ok": 500,
+    "qc_agree_frac": 1.0,
+    "species_agree_frac": 1.0,
+    "st_agree_frac": 1.0,
+    "bioproject_checked_n": 491,
+    "bioproject_agree_frac": 1.0
+  },
+  "privacy_and_scope_guard": "Aggregate-only public outputs; no accession-level iuc tables, no iuc subtypes, no virulence combinations, no functional predictions."
+}

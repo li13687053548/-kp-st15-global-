@@ -1,0 +1,16 @@
+{
+  "common_support": {
+    "total_bioproject_st_strata": 4928,
+    "mixed_status_strata": 289,
+    "mixed_with_shared_year_country": 222,
+    "mixed_with_shared_period_country": 258,
+    "mixed_with_shared_period_country_source": 183
+  },
+  "indeterminate_bounds": {
+    "primary_prop": 0.15538457862416669,
+    "lower_bound_prop": 0.15533632715459583,
+    "upper_bound_prop": 0.15564685648767437,
+    "indeterminate_n": 13,
+    "indeterminate_pct": 0.031
+  }
+}

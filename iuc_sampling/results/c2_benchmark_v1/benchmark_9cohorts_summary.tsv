@@ -1,0 +1,10 @@
+﻿BioProject	benchmark_label	broad_frame	total	detected_reported	not_detected_reported	indeterminate	classifiable	determinable_pct	prop	ci_lo	ci_hi	n_distinct_STs	n_countries	min_year	max_year	ena_source_valid_pct
+PRJEB10018	Benchmark_AMR_Quota_EuSCAPE	AMR_CRE_Surveillance	1649	41	1608	0	1649	100.0	0.024864	0.01838	0.033555	285	31	2012	2014	99.8
+PRJEB27342	Benchmark_General_OneHealth_SpARK	General_Clinical_Invasive	1634	57	1577	0	1634	100.0	0.034884	0.027022	0.044927	433	1	2017	2018	100.0
+PRJNA658369	Benchmark_AMR_CRE_CRACKLE2	AMR_CRE_Surveillance	1530	328	1202	0	1530	100.0	0.214379	0.194544	0.235645	146	8	2016	2018	95.1
+PRJNA376414	Benchmark_General_Clinical_Houston	General_Clinical_Invasive	1509	6	1503	0	1509	100.0	0.003976	0.001824	0.008648	103	1	2011	2015	100.0
+PRJNA1429228	Benchmark_AMR_CRE_INTEGRATE	AMR_CRE_Surveillance	1010	24	985	1	1009	99.9	0.023786	0.016035	0.035149	49	1	2021	2023	100.0
+PRJEB48268	Benchmark_General_Clinical_NORKAB	General_Clinical_Invasive	839	37	801	1	838	99.88	0.044153	0.0322	0.060265	361	1	2016	2018	100.0
+PRJEB27256	Benchmark_General_Clinical_NORKLEB	General_Clinical_Invasive	700	21	679	0	700	100.0	0.03	0.019704	0.045426	275	1	2001	2015	100.0
+PRJEB63349	Benchmark_AMR_CRE_COMBACTE	AMR_CRE_Surveillance	627	9	618	0	627	100.0	0.014354	0.00757	0.027053	46	9	2016	2018	100.0
+PRJNA1369306	Benchmark_General_Invasive_Johannesburg	General_Clinical_Invasive	589	47	540	2	587	99.66	0.080068	0.060745	0.104852	132	1	2023	2024	100.0
