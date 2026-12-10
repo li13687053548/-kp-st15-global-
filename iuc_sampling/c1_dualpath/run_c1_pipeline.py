@@ -830,26 +830,29 @@ def _eval_stratified_model(recs, exp_fn, ref_fn, strata_fn=None, n_boot=1000, se
         }
 
     groups = collections.defaultdict(lambda: [0, 0, 0, 0])
-    group_bp = {}
+    group_bp = collections.defaultdict(set)
     for r in sub:
         k = strata_fn(r)
         if k is None:
             continue
         idx = (0 if r['status'] == 'detected_reported' else 1) if exp_fn(r) else (2 if r['status'] == 'detected_reported' else 3)
         groups[k][idx] += 1
-        if k not in group_bp:
-            group_bp[k] = r['bioproject'] if r['proj_status'] == 'unique_bioproject' else 'UNMAPPED_OR_MULTI'
+        group_bp[k].add(r['bioproject'] if r['proj_status'] == 'unique_bioproject' else 'UNMAPPED_OR_MULTI')
 
     mh = mantel_haenszel(groups.values())
 
     # Group strata by BioProject for cluster-level diagnostics and bootstrap
     proj_strata = collections.defaultdict(list)
-    for k, tab in groups.items():
-        bp_key = k[0] if (isinstance(k, tuple) and BIOPROJECT_RE.match(str(k[0]))) else (
-            k if (isinstance(k, str) and BIOPROJECT_RE.match(k)) else group_bp[k]
-        )
-        proj_strata[bp_key].append(tuple(tab))
-    cb = cluster_bootstrap_mh(proj_strata, n_boot=n_boot, seed=seed)
+    supported = {k for k, t in groups.items() if t[0]+t[1] and t[2]+t[3]}
+    cluster_valid = all(len(group_bp[k]) == 1 and 'UNMAPPED_OR_MULTI' not in group_bp[k] for k in supported)
+    if cluster_valid:
+        for k in supported:
+            proj_strata[next(iter(group_bp[k]))].append(tuple(groups[k]))
+        cb = cluster_bootstrap_mh(proj_strata, n_boot=n_boot, seed=seed)
+    else:
+        cb = {key: '' for key in ('effective_n_bioprojects', 'top_project_id', 'top_project_weight_share',
+              'boot_or_lo', 'boot_or_hi', 'boot_ard_lo', 'boot_ard_hi', 'cluster_boot_reliable')}
+        cb['n_bioprojects'] = len(set().union(*(group_bp[k] for k in supported)) - {'UNMAPPED_OR_MULTI'})
 
     return {
         'n_analyzed': mh['n_in_both_arm_strata'],
@@ -899,10 +902,10 @@ def compute_aggregates_and_stats(records, out_dir, meta, audit_d, smoke_limit):
     # 1. Annual summary (C1_all, LayerA_Tier1, LayerB_Top4, C1_excl_PRJNA288601)
     yr_rows = []
     for sub_name, sub_recs in [
-        ('C1_all', records),
+        ('C2_expanded' if meta.get('include_benchmarks') else 'C1_all', records),
         ('LayerA_Tier1', [r for r in records if r['in_layer_A']]),
         ('LayerB_Top4', [r for r in records if r['in_layer_B']]),
-        ('C1_excl_PRJNA288601', [r for r in records if r['bioproject'] != 'PRJNA288601']),
+        ('C2_expanded_excl_PRJNA288601' if meta.get('include_benchmarks') else 'C1_excl_PRJNA288601', [r for r in records if r['bioproject'] != 'PRJNA288601']),
     ]:
         by_y = collections.defaultdict(list)
         for r in sub_recs:
@@ -918,9 +921,10 @@ def compute_aggregates_and_stats(records, out_dir, meta, audit_d, smoke_limit):
     fp_rows = []
     by_fp = collections.defaultdict(list)
     for r in records:
-        if r['in_layer_A']:
-            by_fp[(r['sampling_frame'], r['period'])].append(r)
-            by_fp[(r['sampling_frame'], 'ALL')].append(r)
+        if r['in_layer_A'] or (meta.get('include_benchmarks') and r.get('in_benchmark_9')):
+            frame = BENCHMARK_9_BROAD_CLASS.get(r['bioproject'], r['sampling_frame']) if r.get('in_benchmark_9') else r['sampling_frame']
+            by_fp[(frame, r['period'])].append(r)
+            by_fp[(frame, 'ALL')].append(r)
     for (fr, per) in sorted(by_fp):
         row = {'sampling_frame': fr, 'period': per}
         row.update(summarize_group(by_fp[(fr, per)]))
@@ -931,10 +935,10 @@ def compute_aggregates_and_stats(records, out_dir, meta, audit_d, smoke_limit):
     # 3. Standardized ENA specimen source summary (fixed multi-category classifier)
     src_rows = []
     for sub_name, sub_recs in [
-        ('C1_all', records),
+        ('C2_expanded' if meta.get('include_benchmarks') else 'C1_all', records),
         ('LayerA_Tier1', [r for r in records if r['in_layer_A']]),
         ('LayerB_Top4', [r for r in records if r['in_layer_B']]),
-        ('C1_excl_PRJNA288601', [r for r in records if r['bioproject'] != 'PRJNA288601']),
+        ('C2_expanded_excl_PRJNA288601' if meta.get('include_benchmarks') else 'C1_excl_PRJNA288601', [r for r in records if r['bioproject'] != 'PRJNA288601']),
     ]:
         by_s = collections.defaultdict(list)
         for r in sub_recs:
@@ -1019,289 +1023,294 @@ def compute_aggregates_and_stats(records, out_dir, meta, audit_d, smoke_limit):
                    'determinable_pct', 'prop', 'ci_lo', 'ci_hi', 'n_distinct_STs', 'n_countries', 'min_year', 'max_year',
                    'early_n', 'mid_n', 'late_n', 'overlap_with_C1_n', 'net_new_C2_n', 'ena_source_valid_pct'])
 
-    # 5. Separate Temporal Exposure Common-Support vs Outcome-Coexistence Diagnostics (Codex M4!)
-    by_bs_st = collections.defaultdict(list)
-    for r in records:
-        if r['proj_status'] == 'unique_bioproject':
-            by_bs_st[(r['bioproject'], r['st'])].append(r)
-
+    # C2 is descriptive only: do not compute expanded-set temporal inference.
+    temporal_support = {}
     support_rows = []
     mixed_n = mixed_yc = mixed_pc = mixed_pcs = 0
-    temporal_support = {}
-    for c_name, p_exp, p_ref in [
-        ('late_ge2022_vs_early_le2018', 'late_ge2022', 'early_le2018'),
-        ('mid_2019_2021_vs_early_le2018', 'mid_2019_2021', 'early_le2018'),
-    ]:
-        both_all = both_no288 = both_shared_ct = both_shared_ct_src = 0
-        inf_all = inf_no288 = 0
-        n_both_all = n_both_no288 = 0
-        bps_all = set()
-        bps_no288 = set()
-        for (bp, st), recs in by_bs_st.items():
-            re_exp = [r for r in recs if r['period'] == p_exp and r['status'] != 'indeterminate']
-            re_ref = [r for r in recs if r['period'] == p_ref and r['status'] != 'indeterminate']
-            if not (re_exp and re_ref):
-                continue
-            both_all += 1
-            n_pair = len(re_exp) + len(re_ref)
-            n_both_all += n_pair
-            bps_all.add(bp)
-            pos_pair = sum(1 for r in (re_exp + re_ref) if r['status'] == 'detected_reported')
-            is_inf = (0 < pos_pair < n_pair)
-            if is_inf:
-                inf_all += 1
-            if bp != 'PRJNA288601':
-                both_no288 += 1
-                n_both_no288 += n_pair
-                bps_no288.add(bp)
+    if not meta.get('include_benchmarks'):
+        # 5. Separate Temporal Exposure Common-Support vs Outcome-Coexistence Diagnostics (Codex M4!)
+        by_bs_st = collections.defaultdict(list)
+        for r in records:
+            if r['proj_status'] == 'unique_bioproject':
+                by_bs_st[(r['bioproject'], r['st'])].append(r)
+
+        support_rows = []
+        mixed_n = mixed_yc = mixed_pc = mixed_pcs = 0
+        temporal_support = {}
+        for c_name, p_exp, p_ref in [
+            ('late_ge2022_vs_early_le2018', 'late_ge2022', 'early_le2018'),
+            ('mid_2019_2021_vs_early_le2018', 'mid_2019_2021', 'early_le2018'),
+        ]:
+            both_all = both_no288 = both_shared_ct = both_shared_ct_src = 0
+            inf_all = inf_no288 = 0
+            n_both_all = n_both_no288 = 0
+            bps_all = set()
+            bps_no288 = set()
+            for (bp, st), recs in by_bs_st.items():
+                re_exp = [r for r in recs if r['period'] == p_exp and r['status'] != 'indeterminate']
+                re_ref = [r for r in recs if r['period'] == p_ref and r['status'] != 'indeterminate']
+                if not (re_exp and re_ref):
+                    continue
+                both_all += 1
+                n_pair = len(re_exp) + len(re_ref)
+                n_both_all += n_pair
+                bps_all.add(bp)
+                pos_pair = sum(1 for r in (re_exp + re_ref) if r['status'] == 'detected_reported')
+                is_inf = (0 < pos_pair < n_pair)
                 if is_inf:
-                    inf_no288 += 1
-            if {r['country'] for r in re_exp} & {r['country'] for r in re_ref}:
-                both_shared_ct += 1
-            if {(r['country'], r['source_bucket']) for r in re_exp if r['has_anatomical_source']} & {(r['country'], r['source_bucket']) for r in re_ref if r['has_anatomical_source']}:
-                both_shared_ct_src += 1
-        temporal_support[c_name] = {
-            'total_bioproject_st_strata': len(by_bs_st),
-            'both_period_strata_all': both_all,
-            'both_period_n_all': n_both_all,
-            'both_period_bioprojects_all': len(bps_all),
-            'both_period_shared_country_strata': both_shared_ct,
-            'both_period_shared_country_anatomical_source_strata': both_shared_ct_src,
-            'informative_discordant_strata_all': inf_all,
-            'both_period_strata_excl_PRJNA288601': both_no288,
-            'both_period_n_excl_PRJNA288601': n_both_no288,
-            'both_period_bioprojects_excl_PRJNA288601': len(bps_no288),
-            'informative_discordant_strata_excl_PRJNA288601': inf_no288,
-        }
+                    inf_all += 1
+                if bp != 'PRJNA288601':
+                    both_no288 += 1
+                    n_both_no288 += n_pair
+                    bps_no288.add(bp)
+                    if is_inf:
+                        inf_no288 += 1
+                if {r['country'] for r in re_exp} & {r['country'] for r in re_ref}:
+                    both_shared_ct += 1
+                if {(r['country'], r['source_bucket']) for r in re_exp if r['has_anatomical_source']} & {(r['country'], r['source_bucket']) for r in re_ref if r['has_anatomical_source']}:
+                    both_shared_ct_src += 1
+            temporal_support[c_name] = {
+                'total_bioproject_st_strata': len(by_bs_st),
+                'both_period_strata_all': both_all,
+                'both_period_n_all': n_both_all,
+                'both_period_bioprojects_all': len(bps_all),
+                'both_period_shared_country_strata': both_shared_ct,
+                'both_period_shared_country_anatomical_source_strata': both_shared_ct_src,
+                'informative_discordant_strata_all': inf_all,
+                'both_period_strata_excl_PRJNA288601': both_no288,
+                'both_period_n_excl_PRJNA288601': n_both_no288,
+                'both_period_bioprojects_excl_PRJNA288601': len(bps_no288),
+                'informative_discordant_strata_excl_PRJNA288601': inf_no288,
+            }
 
-    for (bp, st), recs in sorted(by_bs_st.items()):
-        sg = summarize_group(recs)
-        pos = [r for r in recs if r['status'] == 'detected_reported']
-        neg = [r for r in recs if r['status'] == 'not_detected_reported']
-        yc_shared = len({(r['year'], r['country']) for r in pos} & {(r['year'], r['country']) for r in neg})
-        pc_shared = len({(r['period'], r['country']) for r in pos} & {(r['period'], r['country']) for r in neg})
-        pcs_shared = len(
-            {(r['period'], r['country'], r['source_bucket']) for r in pos if r['has_anatomical_source']}
-            & {(r['period'], r['country'], r['source_bucket']) for r in neg if r['has_anatomical_source']}
-        )
-        p_counts = collections.Counter(r['period'] for r in recs if r['status'] != 'indeterminate')
-        both_el = 1 if (p_counts['early_le2018'] > 0 and p_counts['late_ge2022'] > 0) else 0
-        both_em = 1 if (p_counts['early_le2018'] > 0 and p_counts['mid_2019_2021'] > 0) else 0
-        if pos and neg:
-            mixed_n += 1
-            if yc_shared > 0: mixed_yc += 1
-            if pc_shared > 0: mixed_pc += 1
-            if pcs_shared > 0: mixed_pcs += 1
-        support_rows.append({
-            'BioProject': bp, 'ST': 'ST' + st,
-            'total': sg['total'], 'detected_reported': sg['detected_reported'],
-            'not_detected_reported': sg['not_detected_reported'], 'indeterminate': sg['indeterminate'],
-            'determinable_pct': sg['determinable_pct'],
-            'early_classifiable': p_counts['early_le2018'],
-            'mid_classifiable': p_counts['mid_2019_2021'],
-            'late_classifiable': p_counts['late_ge2022'],
-            'has_both_early_and_late': both_el,
-            'has_both_early_and_mid': both_em,
-            'outcome_coexist_year_country_cells': yc_shared,
-            'outcome_coexist_period_country_cells': pc_shared,
-            'outcome_coexist_period_country_source_cells': pcs_shared,
-            'anatomical_source_missing_n': sum(1 - r['has_anatomical_source'] for r in recs),
-        })
-    write_tsv(out_dir / 'BioProject_ST_aggregate_support.tsv', support_rows,
-              ['BioProject', 'ST', 'total', 'detected_reported', 'not_detected_reported', 'indeterminate', 'determinable_pct',
-               'early_classifiable', 'mid_classifiable', 'late_classifiable', 'has_both_early_and_late', 'has_both_early_and_mid',
-               'outcome_coexist_year_country_cells', 'outcome_coexist_period_country_cells', 'outcome_coexist_period_country_source_cells',
-               'anatomical_source_missing_n'])
-
-    # 6. Top 4 Clones period table
-    cp_rows = []
-    for st in TOP4_CLONES:
-        srecs = [r for r in records if r['st'] == st]
-        for per in ('early_le2018', 'mid_2019_2021', 'late_ge2022', 'ALL'):
-            sub = srecs if per == 'ALL' else [r for r in srecs if r['period'] == per]
-            row = {'ST': 'ST' + st, 'period': per}
-            row.update(summarize_group(sub))
-            cp_rows.append(row)
-    write_tsv(out_dir / 'top4_clones_by_period.tsv', cp_rows,
-              ['ST', 'period', 'total', 'detected_reported', 'not_detected_reported', 'indeterminate', 'classifiable', 'determinable_pct', 'prop', 'ci_lo', 'ci_hi'])
-
-    # 7. Core Statistical Models (with same-support crude, Sato 1989 RD CI, G_eff, cluster bootstrap)
-    MODEL_FIELDS = [
-        'model', 'contrast', 'estimand_scope', 'n_analyzed', 'n_bioprojects', 'effective_n_bioprojects',
-        'top_project_id', 'top_project_weight_share', 'both_arm_strata', 'informative_strata',
-        'same_support_crude_or', 'same_support_crude_ard',
-        'or', 'or_lo', 'or_hi', 'or_note',
-        'ard', 'ard_lo', 'ard_hi', 'std_n_ard',
-        'p_cmh', 'p_rd_sato',
-        'boot_or_lo', 'boot_or_hi', 'boot_ard_lo', 'boot_ard_hi', 'cluster_boot_reliable',
-    ]
-    model_rows = []
-    boot_reps = 200 if smoke_limit else 1000
-
-    for contrast_name, exp_p, ref_p in [
-        ('late_ge2022_vs_early_le2018', 'late_ge2022', 'early_le2018'),
-        ('mid_2019_2021_vs_early_le2018', 'mid_2019_2021', 'early_le2018'),
-    ]:
-        exp_fn = lambda r, ep=exp_p: r['period'] == ep
-        ref_fn = lambda r, rp=ref_p: r['period'] == rp
-        specs = [
-            ('Crude_Pooled_C1', 'exploratory_unadjusted', records, None),
-            ('Crude_LayerA_Tier1', 'exploratory_unadjusted', [r for r in records if r['in_layer_A']], None),
-            ('Crude_LayerB_Top4', 'exploratory_unadjusted', [r for r in records if r['in_layer_B']], None),
-            ('Crude_C1_LeaveOut_PRJNA288601', 'sensitivity', [r for r in records if r['bioproject'] != 'PRJNA288601'], None),
-            ('MH_Stratified_ST', 'primary_stratified', records, lambda r: r['st']),
-            ('MH_Stratified_BioProject', 'primary_stratified', records, lambda r: r['bioproject'] if r['proj_status'] == 'unique_bioproject' else None),
-            ('MH_Stratified_BioProject_x_ST', 'primary_within_project', records, lambda r: (r['bioproject'], r['st']) if r['proj_status'] == 'unique_bioproject' else None),
-            ('MH_Stratified_BioProject_x_ST_x_AnatomicalSource', 'sensitivity_complete_source', [r for r in records if r['has_anatomical_source']], lambda r: (r['bioproject'], r['st'], r['source_bucket']) if r['proj_status'] == 'unique_bioproject' else None),
-            ('MH_BioProject_x_ST_LeaveOut_PRJNA288601', 'primary_sensitivity_leaveout', [r for r in records if r['bioproject'] != 'PRJNA288601'], lambda r: (r['bioproject'], r['st']) if r['proj_status'] == 'unique_bioproject' else None),
-            ('MH_BioProject_x_ST_LeaveOut_PRJNA288601_and_PRJNA1438095', 'sensitivity_leaveout', [r for r in records if r['bioproject'] not in ('PRJNA288601', 'PRJNA1438095')], lambda r: (r['bioproject'], r['st']) if r['proj_status'] == 'unique_bioproject' else None),
-            ('MH_LayerA_Tier1_BP_x_ST', 'sensitivity_layer', [r for r in records if r['in_layer_A']], lambda r: (r['bioproject'], r['st'])),
-            ('MH_LayerB_Top4_BP_x_ST', 'sensitivity_layer', [r for r in records if r['in_layer_B']], lambda r: (r['bioproject'], r['st']) if r['proj_status'] == 'unique_bioproject' else None),
-            ('Crude_AMR_CRE_Tier1', 'exploratory_frame', [r for r in records if r['in_layer_A'] and r['sampling_frame'] == 'AMR_CRE_Surveillance'], None),
-            ('MH_AMR_CRE_Tier1_BP_x_ST', 'exploratory_frame', [r for r in records if r['in_layer_A'] and r['sampling_frame'] == 'AMR_CRE_Surveillance'], lambda r: (r['bioproject'], r['st'])),
-            ('MH_Hospital_EDSHAT_BP_x_ST', 'exploratory_frame', [r for r in records if r['bioproject'] == 'PRJNA475751'], lambda r: (r['bioproject'], r['st'])),
-            ('MH_Carriage_ARCH_BP_x_ST', 'exploratory_frame', [r for r in records if r['bioproject'] == 'PRJNA962904'], lambda r: (r['bioproject'], r['st'])),
-            ('MH_Unverified_BSI_PRJNA1438095_BP_x_ST', 'exploratory_frame', [r for r in records if r['bioproject'] == 'PRJNA1438095'], lambda r: (r['bioproject'], r['st'])),
-        ]
-        for m_name, scope, m_recs, s_fn in specs:
-            rdict = _eval_stratified_model(m_recs, exp_fn, ref_fn, s_fn, n_boot=boot_reps)
-            row = {'model': m_name, 'contrast': contrast_name, 'estimand_scope': scope}
-            row.update(rdict)
-            model_rows.append(row)
-
-    # Marginal IRLS logistic regression with BioProject-cluster sandwich SEs (explicitly NOT within-BioProject FE)
-    def run_marginal_logit(subset_recs, model_label, scope_label):
-        cl_recs = [r for r in subset_recs if r['status'] in ('detected_reported', 'not_detected_reported') and r['proj_status'] == 'unique_bioproject']
-        if len(cl_recs) < 30:
-            return
-        top_sts = [k for k, _ in collections.Counter(r['st'] for r in cl_recs).most_common(12)]
-        frames = [
-            'AMR_CRE_Surveillance', 'Umbrella_HAI_PRJNA288601', 'Carriage_Surveillance_ARCH',
-            'Hospital_HAI_Surveillance_EDSHAT', 'Unverified_BSI_PRJNA1438095',
-        ]
-        frames = [fr for fr in frames if any(r['sampling_frame'] == fr for r in cl_recs)]
-        col_names = ['intercept', 'mid_2019_2021', 'late_ge2022'] + ['ST_' + s for s in top_sts] + ['Frame_' + fr for fr in frames]
-        X, y, cls_ids = [], [], []
-        for r in cl_recs:
-            row_x = [1.0, 1.0 if r['period'] == 'mid_2019_2021' else 0.0, 1.0 if r['period'] == 'late_ge2022' else 0.0]
-            row_x.extend(1.0 if r['st'] == s else 0.0 for s in top_sts)
-            row_x.extend(1.0 if r['sampling_frame'] == fr else 0.0 for fr in frames)
-            X.append(row_x)
-            y.append(1 if r['status'] == 'detected_reported' else 0)
-            cls_ids.append(r['bioproject'])
-        fit = fit_logistic_clustered(X, y, cls_ids, col_names)
-        for c_key, cname in [('late_ge2022', 'late_ge2022_vs_early_le2018'), ('mid_2019_2021', 'mid_2019_2021_vs_early_le2018')]:
-            pr = fit.get('params', {}).get(c_key, {})
-            model_rows.append({
-                'model': model_label,
-                'contrast': cname,
-                'estimand_scope': scope_label,
-                'n_analyzed': fit.get('n', 0),
-                'n_bioprojects': fit.get('n_clusters', 0),
-                'effective_n_bioprojects': fit.get('effective_n_clusters', ''),
-                'top_project_id': fit.get('top_cluster_id', ''),
-                'top_project_weight_share': fit.get('top_cluster_share', ''),
-                'both_arm_strata': '',
-                'informative_strata': '',
-                'same_support_crude_or': '',
-                'same_support_crude_ard': '',
-                'or': pr.get('or'), 'or_lo': pr.get('or_lo'), 'or_hi': pr.get('or_hi'),
-                'or_note': 'marginal_not_within_project_FE',
-                'ard': '', 'ard_lo': '', 'ard_hi': '', 'std_n_ard': '',
-                'p_cmh': '', 'p_rd_sato': pr.get('p_cluster'),
-                'boot_or_lo': '', 'boot_or_hi': '', 'boot_ard_lo': '', 'boot_ard_hi': '',
-                'cluster_boot_reliable': (fit.get('effective_n_clusters', 0) >= 5.0),
-            })
-
-    run_marginal_logit(records, 'Marginal_Logit_Top12ST_Frame_ClusterSE', 'exploratory_marginal')
-    run_marginal_logit([r for r in records if r['bioproject'] != 'PRJNA288601'], 'Marginal_Logit_Top12ST_Frame_LeaveOut_PRJNA288601', 'sensitivity_marginal')
-
-    write_tsv(out_dir / 'temporal_model_comparison.tsv', model_rows, MODEL_FIELDS)
-
-    # 7b. Leave-One-BioProject-Out (LOPO) influence audit for primary MH BP x ST
-    lopo_rows = []
-    for contrast_name, exp_p, ref_p in [
-        ('late_ge2022_vs_early_le2018', 'late_ge2022', 'early_le2018'),
-        ('mid_2019_2021_vs_early_le2018', 'mid_2019_2021', 'early_le2018'),
-    ]:
-        exp_fn = lambda r, ep=exp_p: r['period'] == ep
-        ref_fn = lambda r, rp=ref_p: r['period'] == rp
-        # Identify contributing BioProjects with >= 20 both-arm samples in BP x ST
-        bp_contrib = collections.Counter()
-        by_bpst = collections.defaultdict(lambda: [0, 0])
-        for r in classifiable:
-            if r['proj_status'] == 'unique_bioproject' and (exp_fn(r) or ref_fn(r)):
-                by_bpst[(r['bioproject'], r['st'])][0 if exp_fn(r) else 1] += 1
-        for (bp, st), (n1, n0) in by_bpst.items():
-            if n1 > 0 and n0 > 0:
-                bp_contrib[bp] += (n1 + n0)
-        for bp, bp_n in bp_contrib.most_common(12):
-            if bp_n < 20:
-                continue
-            rdict = _eval_stratified_model(
-                [r for r in records if r['bioproject'] != bp],
-                exp_fn, ref_fn,
-                lambda r: (r['bioproject'], r['st']) if r['proj_status'] == 'unique_bioproject' else None,
-                n_boot=200,
+        for (bp, st), recs in sorted(by_bs_st.items()):
+            sg = summarize_group(recs)
+            pos = [r for r in recs if r['status'] == 'detected_reported']
+            neg = [r for r in recs if r['status'] == 'not_detected_reported']
+            yc_shared = len({(r['year'], r['country']) for r in pos} & {(r['year'], r['country']) for r in neg})
+            pc_shared = len({(r['period'], r['country']) for r in pos} & {(r['period'], r['country']) for r in neg})
+            pcs_shared = len(
+                {(r['period'], r['country'], r['source_bucket']) for r in pos if r['has_anatomical_source']}
+                & {(r['period'], r['country'], r['source_bucket']) for r in neg if r['has_anatomical_source']}
             )
-            row = {'excluded_BioProject': bp, 'excluded_both_arm_n': bp_n, 'contrast': contrast_name}
-            row.update(rdict)
-            lopo_rows.append(row)
-    write_tsv(out_dir / 'leave_one_project_out.tsv', lopo_rows,
-              ['excluded_BioProject', 'excluded_both_arm_n', 'contrast', 'n_analyzed', 'n_bioprojects',
-               'effective_n_bioprojects', 'top_project_id', 'top_project_weight_share',
-               'both_arm_strata', 'informative_strata', 'same_support_crude_ard',
-               'or', 'or_lo', 'or_hi', 'ard', 'ard_lo', 'ard_hi', 'std_n_ard', 'p_cmh', 'p_rd_sato'])
+            p_counts = collections.Counter(r['period'] for r in recs if r['status'] != 'indeterminate')
+            both_el = 1 if (p_counts['early_le2018'] > 0 and p_counts['late_ge2022'] > 0) else 0
+            both_em = 1 if (p_counts['early_le2018'] > 0 and p_counts['mid_2019_2021'] > 0) else 0
+            if pos and neg:
+                mixed_n += 1
+                if yc_shared > 0: mixed_yc += 1
+                if pc_shared > 0: mixed_pc += 1
+                if pcs_shared > 0: mixed_pcs += 1
+            support_rows.append({
+                'BioProject': bp, 'ST': 'ST' + st,
+                'total': sg['total'], 'detected_reported': sg['detected_reported'],
+                'not_detected_reported': sg['not_detected_reported'], 'indeterminate': sg['indeterminate'],
+                'determinable_pct': sg['determinable_pct'],
+                'early_classifiable': p_counts['early_le2018'],
+                'mid_classifiable': p_counts['mid_2019_2021'],
+                'late_classifiable': p_counts['late_ge2022'],
+                'has_both_early_and_late': both_el,
+                'has_both_early_and_mid': both_em,
+                'outcome_coexist_year_country_cells': yc_shared,
+                'outcome_coexist_period_country_cells': pc_shared,
+                'outcome_coexist_period_country_source_cells': pcs_shared,
+                'anatomical_source_missing_n': sum(1 - r['has_anatomical_source'] for r in recs),
+            })
+        write_tsv(out_dir / 'BioProject_ST_aggregate_support.tsv', support_rows,
+                  ['BioProject', 'ST', 'total', 'detected_reported', 'not_detected_reported', 'indeterminate', 'determinable_pct',
+                   'early_classifiable', 'mid_classifiable', 'late_classifiable', 'has_both_early_and_late', 'has_both_early_and_mid',
+                   'outcome_coexist_year_country_cells', 'outcome_coexist_period_country_cells', 'outcome_coexist_period_country_source_cells',
+                   'anatomical_source_missing_n'])
 
-    # 7c. Alternative Window (2012-2024), Alternative Cutoff (>=2020 vs <=2019), & Duplicate-Discordance Sensitivity
-    sens_rows = []
-    w_recs = [r for r in records if 2012 <= r['year'] <= 2024]
-    clean_dup_recs = [r for r in records if not r['dup_metadata_discordant']]
-    sens_specs = [
-        ('Window_2012_2024_Crude', 'late_2022_2024_vs_early_2012_2018', w_recs, lambda r: r['year'] >= 2022, lambda r: r['year'] <= 2018, None),
-        ('Window_2012_2024_MH_BP_x_ST', 'late_2022_2024_vs_early_2012_2018', w_recs, lambda r: r['year'] >= 2022, lambda r: r['year'] <= 2018, lambda r: (r['bioproject'], r['st']) if r['proj_status'] == 'unique_bioproject' else None),
-        ('Window_2012_2024_MH_BP_x_ST_LeaveOut_PRJNA288601', 'late_2022_2024_vs_early_2012_2018', [r for r in w_recs if r['bioproject'] != 'PRJNA288601'], lambda r: r['year'] >= 2022, lambda r: r['year'] <= 2018, lambda r: (r['bioproject'], r['st']) if r['proj_status'] == 'unique_bioproject' else None),
-        ('Cutoff_ge2020_vs_pre2020_Crude', 'ge2020_vs_le2019', records, lambda r: r['year'] >= 2020, lambda r: r['year'] <= 2019, None),
-        ('Cutoff_ge2020_vs_pre2020_MH_BP_x_ST', 'ge2020_vs_le2019', records, lambda r: r['year'] >= 2020, lambda r: r['year'] <= 2019, lambda r: (r['bioproject'], r['st']) if r['proj_status'] == 'unique_bioproject' else None),
-        ('Cutoff_ge2020_vs_pre2020_MH_BP_x_ST_LeaveOut_PRJNA288601', 'ge2020_vs_le2019', [r for r in records if r['bioproject'] != 'PRJNA288601'], lambda r: r['year'] >= 2020, lambda r: r['year'] <= 2019, lambda r: (r['bioproject'], r['st']) if r['proj_status'] == 'unique_bioproject' else None),
-        ('Excl_DupDiscordant_MH_BP_x_ST', 'late_ge2022_vs_early_le2018', clean_dup_recs, lambda r: r['period'] == 'late_ge2022', lambda r: r['period'] == 'early_le2018', lambda r: (r['bioproject'], r['st']) if r['proj_status'] == 'unique_bioproject' else None),
-        ('Excl_DupDiscordant_LeaveOut_PRJNA288601', 'late_ge2022_vs_early_le2018', [r for r in clean_dup_recs if r['bioproject'] != 'PRJNA288601'], lambda r: r['period'] == 'late_ge2022', lambda r: r['period'] == 'early_le2018', lambda r: (r['bioproject'], r['st']) if r['proj_status'] == 'unique_bioproject' else None),
-    ]
-    for s_name, c_name, s_recs, e_fn, r_fn, st_fn in sens_specs:
-        rdict = _eval_stratified_model(s_recs, e_fn, r_fn, st_fn, n_boot=boot_reps)
-        row = {'model': s_name, 'contrast': c_name, 'estimand_scope': 'sensitivity'}
-        row.update(rdict)
-        sens_rows.append(row)
-    write_tsv(out_dir / 'sensitivity_windows_and_cutoffs.tsv', sens_rows, MODEL_FIELDS)
+        # 6. Top 4 Clones period table
+        cp_rows = []
+        for st in TOP4_CLONES:
+            srecs = [r for r in records if r['st'] == st]
+            for per in ('early_le2018', 'mid_2019_2021', 'late_ge2022', 'ALL'):
+                sub = srecs if per == 'ALL' else [r for r in srecs if r['period'] == per]
+                row = {'ST': 'ST' + st, 'period': per}
+                row.update(summarize_group(sub))
+                cp_rows.append(row)
+        write_tsv(out_dir / 'top4_clones_by_period.tsv', cp_rows,
+                  ['ST', 'period', 'total', 'detected_reported', 'not_detected_reported', 'indeterminate', 'classifiable', 'determinable_pct', 'prop', 'ci_lo', 'ci_hi'])
 
-    # 8. Within-Clone Temporal Models for ST258, ST11, ST147, ST307 (WITH Leave-PRJNA288601-Out!)
-    clone_model_rows = []
-    for st in TOP4_CLONES:
-        srecs = [r for r in records if r['st'] == st]
-        srecs_no288 = [r for r in srecs if r['bioproject'] != 'PRJNA288601']
+        # 7. Core Statistical Models (with same-support crude, Sato 1989 RD CI, G_eff, cluster bootstrap)
+        MODEL_FIELDS = [
+            'model', 'contrast', 'estimand_scope', 'n_analyzed', 'n_bioprojects', 'effective_n_bioprojects',
+            'top_project_id', 'top_project_weight_share', 'both_arm_strata', 'informative_strata',
+            'same_support_crude_or', 'same_support_crude_ard',
+            'or', 'or_lo', 'or_hi', 'or_note',
+            'ard', 'ard_lo', 'ard_hi', 'std_n_ard',
+            'p_cmh', 'p_rd_sato',
+            'boot_or_lo', 'boot_or_hi', 'boot_ard_lo', 'boot_ard_hi', 'cluster_boot_reliable',
+        ]
+        model_rows = []
+        boot_reps = 200 if smoke_limit else 1000
+
         for contrast_name, exp_p, ref_p in [
             ('late_ge2022_vs_early_le2018', 'late_ge2022', 'early_le2018'),
             ('mid_2019_2021_vs_early_le2018', 'mid_2019_2021', 'early_le2018'),
         ]:
-            e_fn = lambda r, ep=exp_p: r['period'] == ep
-            r_fn = lambda r, rp=ref_p: r['period'] == rp
-            for est_name, sub_r, s_fn in [
-                ('Crude', srecs, None),
-                ('MH_by_BioProject', srecs, lambda r: r['bioproject'] if r['proj_status'] == 'unique_bioproject' else None),
-                ('MH_by_BioProject_LeaveOut_PRJNA288601', srecs_no288, lambda r: r['bioproject'] if r['proj_status'] == 'unique_bioproject' else None),
-                ('MH_by_BioProject_x_AnatomicalSource', [r for r in srecs if r['has_anatomical_source']], lambda r: (r['bioproject'], r['source_bucket']) if r['proj_status'] == 'unique_bioproject' else None),
+            exp_fn = lambda r, ep=exp_p: r['period'] == ep
+            ref_fn = lambda r, rp=ref_p: r['period'] == rp
+            specs = [
+                ('Crude_Pooled_C1', 'exploratory_unadjusted', records, None),
+                ('Crude_LayerA_Tier1', 'exploratory_unadjusted', [r for r in records if r['in_layer_A']], None),
+                ('Crude_LayerB_Top4', 'exploratory_unadjusted', [r for r in records if r['in_layer_B']], None),
+                ('Crude_C1_LeaveOut_PRJNA288601', 'sensitivity', [r for r in records if r['bioproject'] != 'PRJNA288601'], None),
+                ('MH_Stratified_ST', 'primary_stratified', records, lambda r: r['st']),
+                ('MH_Stratified_BioProject', 'primary_stratified', records, lambda r: r['bioproject'] if r['proj_status'] == 'unique_bioproject' else None),
+                ('MH_Stratified_BioProject_x_ST', 'primary_within_project', records, lambda r: (r['bioproject'], r['st']) if r['proj_status'] == 'unique_bioproject' else None),
+                ('MH_Stratified_BioProject_x_ST_x_AnatomicalSource', 'sensitivity_complete_source', [r for r in records if r['has_anatomical_source']], lambda r: (r['bioproject'], r['st'], r['source_bucket']) if r['proj_status'] == 'unique_bioproject' else None),
+                ('MH_BioProject_x_ST_LeaveOut_PRJNA288601', 'primary_sensitivity_leaveout', [r for r in records if r['bioproject'] != 'PRJNA288601'], lambda r: (r['bioproject'], r['st']) if r['proj_status'] == 'unique_bioproject' else None),
+                ('MH_BioProject_x_ST_LeaveOut_PRJNA288601_and_PRJNA1438095', 'sensitivity_leaveout', [r for r in records if r['bioproject'] not in ('PRJNA288601', 'PRJNA1438095')], lambda r: (r['bioproject'], r['st']) if r['proj_status'] == 'unique_bioproject' else None),
+                ('MH_LayerA_Tier1_BP_x_ST', 'sensitivity_layer', [r for r in records if r['in_layer_A']], lambda r: (r['bioproject'], r['st'])),
+                ('MH_LayerB_Top4_BP_x_ST', 'sensitivity_layer', [r for r in records if r['in_layer_B']], lambda r: (r['bioproject'], r['st']) if r['proj_status'] == 'unique_bioproject' else None),
+                ('Crude_AMR_CRE_Tier1', 'exploratory_frame', [r for r in records if r['in_layer_A'] and r['sampling_frame'] == 'AMR_CRE_Surveillance'], None),
+                ('MH_AMR_CRE_Tier1_BP_x_ST', 'exploratory_frame', [r for r in records if r['in_layer_A'] and r['sampling_frame'] == 'AMR_CRE_Surveillance'], lambda r: (r['bioproject'], r['st'])),
+                ('MH_Hospital_EDSHAT_BP_x_ST', 'exploratory_frame', [r for r in records if r['bioproject'] == 'PRJNA475751'], lambda r: (r['bioproject'], r['st'])),
+                ('MH_Carriage_ARCH_BP_x_ST', 'exploratory_frame', [r for r in records if r['bioproject'] == 'PRJNA962904'], lambda r: (r['bioproject'], r['st'])),
+                ('MH_Unverified_BSI_PRJNA1438095_BP_x_ST', 'exploratory_frame', [r for r in records if r['bioproject'] == 'PRJNA1438095'], lambda r: (r['bioproject'], r['st'])),
+            ]
+            for m_name, scope, m_recs, s_fn in specs:
+                rdict = _eval_stratified_model(m_recs, exp_fn, ref_fn, s_fn, n_boot=boot_reps)
+                row = {'model': m_name, 'contrast': contrast_name, 'estimand_scope': scope}
+                row.update(rdict)
+                model_rows.append(row)
+
+        # Marginal IRLS logistic regression with BioProject-cluster sandwich SEs (explicitly NOT within-BioProject FE)
+        def run_marginal_logit(subset_recs, model_label, scope_label):
+            cl_recs = [r for r in subset_recs if r['status'] in ('detected_reported', 'not_detected_reported') and r['proj_status'] == 'unique_bioproject']
+            if len(cl_recs) < 30:
+                return
+            top_sts = [k for k, _ in collections.Counter(r['st'] for r in cl_recs).most_common(12)]
+            frames = [
+                'AMR_CRE_Surveillance', 'Umbrella_HAI_PRJNA288601', 'Carriage_Surveillance_ARCH',
+                'Hospital_HAI_Surveillance_EDSHAT', 'Unverified_BSI_PRJNA1438095',
+            ]
+            frames = [fr for fr in frames if any(r['sampling_frame'] == fr for r in cl_recs)]
+            col_names = ['intercept', 'mid_2019_2021', 'late_ge2022'] + ['ST_' + s for s in top_sts] + ['Frame_' + fr for fr in frames]
+            X, y, cls_ids = [], [], []
+            for r in cl_recs:
+                row_x = [1.0, 1.0 if r['period'] == 'mid_2019_2021' else 0.0, 1.0 if r['period'] == 'late_ge2022' else 0.0]
+                row_x.extend(1.0 if r['st'] == s else 0.0 for s in top_sts)
+                row_x.extend(1.0 if r['sampling_frame'] == fr else 0.0 for fr in frames)
+                X.append(row_x)
+                y.append(1 if r['status'] == 'detected_reported' else 0)
+                cls_ids.append(r['bioproject'])
+            fit = fit_logistic_clustered(X, y, cls_ids, col_names)
+            for c_key, cname in [('late_ge2022', 'late_ge2022_vs_early_le2018'), ('mid_2019_2021', 'mid_2019_2021_vs_early_le2018')]:
+                pr = fit.get('params', {}).get(c_key, {})
+                model_rows.append({
+                    'model': model_label,
+                    'contrast': cname,
+                    'estimand_scope': scope_label,
+                    'n_analyzed': fit.get('n', 0),
+                    'n_bioprojects': fit.get('n_clusters', 0),
+                    'effective_n_bioprojects': fit.get('effective_n_clusters', ''),
+                    'top_project_id': fit.get('top_cluster_id', ''),
+                    'top_project_weight_share': fit.get('top_cluster_share', ''),
+                    'both_arm_strata': '',
+                    'informative_strata': '',
+                    'same_support_crude_or': '',
+                    'same_support_crude_ard': '',
+                    'or': pr.get('or'), 'or_lo': pr.get('or_lo'), 'or_hi': pr.get('or_hi'),
+                    'or_note': 'marginal_not_within_project_FE',
+                    'ard': '', 'ard_lo': '', 'ard_hi': '', 'std_n_ard': '',
+                    'p_cmh': '', 'p_rd_sato': pr.get('p_cluster'),
+                    'boot_or_lo': '', 'boot_or_hi': '', 'boot_ard_lo': '', 'boot_ard_hi': '',
+                    'cluster_boot_reliable': (fit.get('effective_n_clusters', 0) >= 5.0),
+                })
+
+        run_marginal_logit(records, 'Marginal_Logit_Top12ST_Frame_ClusterSE', 'exploratory_marginal')
+        run_marginal_logit([r for r in records if r['bioproject'] != 'PRJNA288601'], 'Marginal_Logit_Top12ST_Frame_LeaveOut_PRJNA288601', 'sensitivity_marginal')
+
+        write_tsv(out_dir / 'temporal_model_comparison.tsv', model_rows, MODEL_FIELDS)
+
+        # 7b. Leave-One-BioProject-Out (LOPO) influence audit for primary MH BP x ST
+        lopo_rows = []
+        for contrast_name, exp_p, ref_p in [
+            ('late_ge2022_vs_early_le2018', 'late_ge2022', 'early_le2018'),
+            ('mid_2019_2021_vs_early_le2018', 'mid_2019_2021', 'early_le2018'),
+        ]:
+            exp_fn = lambda r, ep=exp_p: r['period'] == ep
+            ref_fn = lambda r, rp=ref_p: r['period'] == rp
+            # Identify contributing BioProjects with >= 20 both-arm samples in BP x ST
+            bp_contrib = collections.Counter()
+            by_bpst = collections.defaultdict(lambda: [0, 0])
+            for r in classifiable:
+                if r['proj_status'] == 'unique_bioproject' and (exp_fn(r) or ref_fn(r)):
+                    by_bpst[(r['bioproject'], r['st'])][0 if exp_fn(r) else 1] += 1
+            for (bp, st), (n1, n0) in by_bpst.items():
+                if n1 > 0 and n0 > 0:
+                    bp_contrib[bp] += (n1 + n0)
+            for bp, bp_n in bp_contrib.most_common(12):
+                if bp_n < 20:
+                    continue
+                rdict = _eval_stratified_model(
+                    [r for r in records if r['bioproject'] != bp],
+                    exp_fn, ref_fn,
+                    lambda r: (r['bioproject'], r['st']) if r['proj_status'] == 'unique_bioproject' else None,
+                    n_boot=200,
+                )
+                row = {'excluded_BioProject': bp, 'excluded_both_arm_n': bp_n, 'contrast': contrast_name}
+                row.update(rdict)
+                lopo_rows.append(row)
+        write_tsv(out_dir / 'leave_one_project_out.tsv', lopo_rows,
+                  ['excluded_BioProject', 'excluded_both_arm_n', 'contrast', 'n_analyzed', 'n_bioprojects',
+                   'effective_n_bioprojects', 'top_project_id', 'top_project_weight_share',
+                   'both_arm_strata', 'informative_strata', 'same_support_crude_ard',
+                   'or', 'or_lo', 'or_hi', 'ard', 'ard_lo', 'ard_hi', 'std_n_ard', 'p_cmh', 'p_rd_sato'])
+
+        # 7c. Alternative Window (2012-2024), Alternative Cutoff (>=2020 vs <=2019), & Duplicate-Discordance Sensitivity
+        sens_rows = []
+        w_recs = [r for r in records if 2012 <= r['year'] <= 2024]
+        clean_dup_recs = [r for r in records if not r['dup_metadata_discordant']]
+        sens_specs = [
+            ('Window_2012_2024_Crude', 'late_2022_2024_vs_early_2012_2018', w_recs, lambda r: r['year'] >= 2022, lambda r: r['year'] <= 2018, None),
+            ('Window_2012_2024_MH_BP_x_ST', 'late_2022_2024_vs_early_2012_2018', w_recs, lambda r: r['year'] >= 2022, lambda r: r['year'] <= 2018, lambda r: (r['bioproject'], r['st']) if r['proj_status'] == 'unique_bioproject' else None),
+            ('Window_2012_2024_MH_BP_x_ST_LeaveOut_PRJNA288601', 'late_2022_2024_vs_early_2012_2018', [r for r in w_recs if r['bioproject'] != 'PRJNA288601'], lambda r: r['year'] >= 2022, lambda r: r['year'] <= 2018, lambda r: (r['bioproject'], r['st']) if r['proj_status'] == 'unique_bioproject' else None),
+            ('Cutoff_ge2020_vs_pre2020_Crude', 'ge2020_vs_le2019', records, lambda r: r['year'] >= 2020, lambda r: r['year'] <= 2019, None),
+            ('Cutoff_ge2020_vs_pre2020_MH_BP_x_ST', 'ge2020_vs_le2019', records, lambda r: r['year'] >= 2020, lambda r: r['year'] <= 2019, lambda r: (r['bioproject'], r['st']) if r['proj_status'] == 'unique_bioproject' else None),
+            ('Cutoff_ge2020_vs_pre2020_MH_BP_x_ST_LeaveOut_PRJNA288601', 'ge2020_vs_le2019', [r for r in records if r['bioproject'] != 'PRJNA288601'], lambda r: r['year'] >= 2020, lambda r: r['year'] <= 2019, lambda r: (r['bioproject'], r['st']) if r['proj_status'] == 'unique_bioproject' else None),
+            ('Excl_DupDiscordant_MH_BP_x_ST', 'late_ge2022_vs_early_le2018', clean_dup_recs, lambda r: r['period'] == 'late_ge2022', lambda r: r['period'] == 'early_le2018', lambda r: (r['bioproject'], r['st']) if r['proj_status'] == 'unique_bioproject' else None),
+            ('Excl_DupDiscordant_LeaveOut_PRJNA288601', 'late_ge2022_vs_early_le2018', [r for r in clean_dup_recs if r['bioproject'] != 'PRJNA288601'], lambda r: r['period'] == 'late_ge2022', lambda r: r['period'] == 'early_le2018', lambda r: (r['bioproject'], r['st']) if r['proj_status'] == 'unique_bioproject' else None),
+        ]
+        for s_name, c_name, s_recs, e_fn, r_fn, st_fn in sens_specs:
+            rdict = _eval_stratified_model(s_recs, e_fn, r_fn, st_fn, n_boot=boot_reps)
+            row = {'model': s_name, 'contrast': c_name, 'estimand_scope': 'sensitivity'}
+            row.update(rdict)
+            sens_rows.append(row)
+        write_tsv(out_dir / 'sensitivity_windows_and_cutoffs.tsv', sens_rows, MODEL_FIELDS)
+
+        # 8. Within-Clone Temporal Models for ST258, ST11, ST147, ST307 (WITH Leave-PRJNA288601-Out!)
+        clone_model_rows = []
+        for st in TOP4_CLONES:
+            srecs = [r for r in records if r['st'] == st]
+            srecs_no288 = [r for r in srecs if r['bioproject'] != 'PRJNA288601']
+            for contrast_name, exp_p, ref_p in [
+                ('late_ge2022_vs_early_le2018', 'late_ge2022', 'early_le2018'),
+                ('mid_2019_2021_vs_early_le2018', 'mid_2019_2021', 'early_le2018'),
             ]:
-                rd = _eval_stratified_model(sub_r, e_fn, r_fn, s_fn, n_boot=boot_reps)
-                row = {'ST': 'ST' + st, 'contrast': contrast_name, 'estimator': est_name}
-                row.update(rd)
-                clone_model_rows.append(row)
-    write_tsv(out_dir / 'top4_clones_temporal_models.tsv', clone_model_rows,
-              ['ST', 'contrast', 'estimator', 'n_analyzed', 'n_bioprojects', 'effective_n_bioprojects',
-               'top_project_id', 'top_project_weight_share', 'both_arm_strata', 'informative_strata',
-               'same_support_crude_or', 'same_support_crude_ard',
-               'or', 'or_lo', 'or_hi', 'or_note',
-               'ard', 'ard_lo', 'ard_hi', 'std_n_ard',
-               'p_cmh', 'p_rd_sato', 'boot_ard_lo', 'boot_ard_hi', 'cluster_boot_reliable'])
+                e_fn = lambda r, ep=exp_p: r['period'] == ep
+                r_fn = lambda r, rp=ref_p: r['period'] == rp
+                for est_name, sub_r, s_fn in [
+                    ('Crude', srecs, None),
+                    ('MH_by_BioProject', srecs, lambda r: r['bioproject'] if r['proj_status'] == 'unique_bioproject' else None),
+                    ('MH_by_BioProject_LeaveOut_PRJNA288601', srecs_no288, lambda r: r['bioproject'] if r['proj_status'] == 'unique_bioproject' else None),
+                    ('MH_by_BioProject_x_AnatomicalSource', [r for r in srecs if r['has_anatomical_source']], lambda r: (r['bioproject'], r['source_bucket']) if r['proj_status'] == 'unique_bioproject' else None),
+                ]:
+                    rd = _eval_stratified_model(sub_r, e_fn, r_fn, s_fn, n_boot=boot_reps)
+                    row = {'ST': 'ST' + st, 'contrast': contrast_name, 'estimator': est_name}
+                    row.update(rd)
+                    clone_model_rows.append(row)
+        write_tsv(out_dir / 'top4_clones_temporal_models.tsv', clone_model_rows,
+                  ['ST', 'contrast', 'estimator', 'n_analyzed', 'n_bioprojects', 'effective_n_bioprojects',
+                   'top_project_id', 'top_project_weight_share', 'both_arm_strata', 'informative_strata',
+                   'same_support_crude_or', 'same_support_crude_ard',
+                   'or', 'or_lo', 'or_hi', 'or_note',
+                   'ard', 'ard_lo', 'ard_hi', 'std_n_ard',
+                   'p_cmh', 'p_rd_sato', 'boot_ard_lo', 'boot_ard_hi', 'cluster_boot_reliable'])
 
     # Save JSON summaries
     stats_summary = {
@@ -1326,6 +1335,13 @@ def compute_aggregates_and_stats(records, out_dir, meta, audit_d, smoke_limit):
     (out_dir / 'statistical_summary.json').write_text(json.dumps(stats_summary, indent=2), encoding='utf-8')
 
     manifest = dict(meta)
+    manifest['selected_total'] = n_tot
+    manifest['selected_classifiable_total'] = n_cls
+    manifest['selected_status_counts'] = dict(st_counts)
+    manifest['analysis_scope'] = 'descriptive_external_reference' if meta.get('include_benchmarks') else 'C1_primary'
+    manifest['c1_union_total'] = sum(1 for r in records if r['in_layer_A'] or r['in_layer_B'])
+    manifest['cohort_field_scope'] = 'selected_* denotes current selection; c1_* denotes original two-layer union'
+
     manifest.update({
         'completed_utc': dt.datetime.now(dt.timezone.utc).isoformat(),
         'smoke_test_limit': smoke_limit,
@@ -1344,6 +1360,20 @@ def compute_aggregates_and_stats(records, out_dir, meta, audit_d, smoke_limit):
         'details_concordance_audit': audit_d,
         'privacy_and_scope_guard': 'Aggregate-only public outputs; no accession-level iuc tables, no iuc subtypes, no virulence combinations, no functional predictions.',
     })
+    if meta.get('include_benchmarks'):
+        primary_records = [r for r in records if r['in_layer_A'] or r['in_layer_B']]
+        primary_status = collections.Counter(r['status'] for r in primary_records)
+        primary_total = len(primary_records)
+        manifest.update({
+            'c1_selected_total': primary_total,
+            'c1_classifiable_total': primary_status['detected_reported'] + primary_status['not_detected_reported'],
+            'c1_status_counts': dict(primary_status),
+            'c1_indeterminate_reasons': dict(collections.Counter(r['call_reason'] for r in primary_records if r['status']=='indeterminate')),
+            'c1_ena_source_frac': sum(r['has_source'] for r in primary_records)/float(max(1,primary_total)),
+            'c1_ena_anatomical_source_frac': sum(r['has_anatomical_source'] for r in primary_records)/float(max(1,primary_total)),
+            'c1_ena_host_frac': sum(r['has_host'] for r in primary_records)/float(max(1,primary_total)),
+            'c1_dup_discordant_n': sum(r['dup_metadata_discordant'] for r in primary_records),
+        })
     (out_dir / 'run_manifest.json').write_text(json.dumps(manifest, indent=2), encoding='utf-8')
     return manifest, stats_summary
 
@@ -1441,6 +1471,8 @@ def main():
         ap.error('Invalid --cache-id')
     cache_dir = iuc_root / 'cache' / cache_name
     out_dir = iuc_root / 'results' / args.run_id
+    if (out_dir / 'run_manifest.json').exists():
+        raise FileExistsError('Completed results are frozen. Use a new --run-id; report-only rebuilds belong in a separate revision directory.')
     cache_dir.mkdir(parents=True, exist_ok=True)
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -1479,6 +1511,13 @@ def main():
         enriched.append(rec)
 
     print('[STATS] Computing audited aggregates, Sato-1989 MH, same-support baselines, LOPO & window sensitivities...', flush=True)
+    from revision_reporting import production_provenance
+    # Snapshot actual source/cache bytes for future runs only. No private paths exported.
+    meta['production_provenance'] = production_provenance(
+        HERE, {'metadata_screen': pw_screen,
+               'ena_read_run': cache_dir / 'ena_read_run_kp573.tsv',
+               'ena_sample': cache_dir / 'ena_sample_kp573.tsv'},
+        cache_name, {'reports_sqlite': db_path})
     manifest, stats_summary = compute_aggregates_and_stats(enriched, out_dir, meta, audit_d, args.smoke_test)
 
     print('[DELIVERABLES] Building upgraded figures, English draft, Chinese summary & HTML report...', flush=True)

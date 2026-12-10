@@ -643,7 +643,7 @@ def try_build_figures(res_dir, manifest, stats_summary):
     return exported, ''
 
 
-def create_deliverables(res_dir):
+def legacy_create_deliverables(res_dir):
     res_dir = Path(res_dir)
     manifest = json.loads((res_dir / 'run_manifest.json').read_text(encoding='utf-8-sig'))
     stats = json.loads((res_dir / 'statistical_summary.json').read_text(encoding='utf-8-sig'))
@@ -1084,6 +1084,8 @@ def create_deliverables(res_dir):
 
     return {'figures_built': len(figures), 'figure_note': fig_note, 'deliverables_dir': str(out)}
 
+
+from revision_reporting import create_deliverables
 
 if __name__ == '__main__':
     import argparse
