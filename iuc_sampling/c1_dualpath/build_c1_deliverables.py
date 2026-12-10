@@ -102,10 +102,28 @@ def try_build_figures(res_dir, manifest, stats_summary):
     def add_panel_label(ax, letter):
         ax.text(-0.14, 1.06, letter, transform=ax.transAxes, fontsize=12, fontweight='bold', va='top', ha='left')
 
+    MODEL_LABELS = {
+        'Crude_Pooled_C1': 'Crude pooled (Option C1)',
+        'MH_Stratified_ST': 'MH stratified: ST',
+        'MH_Stratified_BioProject': 'MH stratified: BioProject',
+        'MH_Stratified_BioProject_x_ST': 'MH stratified: BioProject x ST',
+        'MH_Stratified_BioProject_x_ST_x_Source': 'MH: BioProject x ST x Source',
+        'MH_BioProject_x_ST_LeaveOut_PRJNA288601': 'Leave-out PRJNA288601 (BP x ST)',
+        'Crude_General_Clinical_Tier1': 'General clinical (crude)',
+        'MH_General_Clinical_Tier1_BP_x_ST': 'General clinical (BP x ST)',
+        'Crude_AMR_CRE_Tier1': 'AMR/CRE Tier-1 (crude)',
+        'MH_AMR_CRE_Tier1_BP_x_ST': 'AMR/CRE Tier-1 (BP x ST)',
+        'Clustered_Logit_BioProject_ST_Adjusted': 'Clustered logit (BP-robust)',
+    }
+
+    def pretty_model(name):
+        return MODEL_LABELS.get(name, name.replace('_', ' '))
+
     with plt.rc_context(rc):
+        from matplotlib.ticker import FuncFormatter
         # -------- FIGURE 1: Denominator, Deduplication, Source Backfill & Clonal Shift --------
-        fig, axes = plt.subplots(2, 2, figsize=(11.5, 8.6))
-        plt.subplots_adjust(wspace=0.34, hspace=0.36)
+        fig, axes = plt.subplots(2, 2, figsize=(11.8, 8.6))
+        plt.subplots_adjust(wspace=0.38, hspace=0.38)
 
         # Panel a: Screening & deduplication funnel
         ax = axes[0, 0]
@@ -131,7 +149,8 @@ def try_build_figures(res_dir, manifest, stats_summary):
         ax.set_yticks(y_pos)
         ax.set_yticklabels(stages)
         ax.set_xlabel('Number of records')
-        ax.set_xlim(0, max(vals) * 1.24 if vals else 10)
+        ax.set_xlim(0, max(vals) * 1.26 if vals else 10)
+        ax.xaxis.set_major_formatter(FuncFormatter(lambda x, pos: ('%dk' % int(x / 1000)) if x >= 1000 else str(int(x))))
         for b, v in zip(bars, vals):
             ax.text(v + max(vals) * 0.015, b.get_y() + b.get_height() / 2.0, '{:,}'.format(v), va='center', fontsize=8.5)
 
@@ -211,8 +230,8 @@ def try_build_figures(res_dir, manifest, stats_summary):
         )
 
         # -------- FIGURE 2: Crude vs Adjusted Temporal Effect & Sampling Frame / Source --------
-        fig, axes = plt.subplots(2, 2, figsize=(11.8, 8.8))
-        plt.subplots_adjust(wspace=0.36, hspace=0.38)
+        fig, axes = plt.subplots(2, 2, figsize=(12.8, 9.0))
+        plt.subplots_adjust(wspace=0.58, hspace=0.38)
 
         # Panel a: Annual crude iuc detection trajectory (2012-2025)
         ax = axes[0, 0]
@@ -245,11 +264,11 @@ def try_build_figures(res_dir, manifest, stats_summary):
             ax.axvline(1.0, ls='--', color='#666666', lw=1.0)
             ax.set_xscale('log')
             ax.set_yticks(ys_f)
-            ax.set_yticklabels([r['model'] for r in f_rows])
+            ax.set_yticklabels([pretty_model(r['model']) for r in f_rows], fontsize=8.3)
             ax.set_xlabel('Odds ratio (>=2022 vs <=2018, log scale)')
             all_hi = max(float(r['or_hi']) for r in f_rows)
             all_lo = min(float(r['or_lo']) for r in f_rows)
-            ax.set_xlim(max(0.05, all_lo * 0.65), all_hi * 4.2)
+            ax.set_xlim(max(0.05, all_lo * 0.65), all_hi * 7.5)
         else:
             ax.text(0.5, 0.5, 'No estimable OR contrasts', ha='center', va='center')
 
@@ -333,7 +352,8 @@ def try_build_figures(res_dir, manifest, stats_summary):
         ax.set_xticks(range(4))
         ax.set_xticklabels(['ST' + s for s in clones])
         ax.set_ylabel('Reported iuc detection (%, 95% CI)')
-        ax.legend(frameon=False, ncol=3, loc='upper right')
+        ax.set_ylim(0, 76)
+        ax.legend(frameon=False, ncol=3, loc='upper left')
 
         # Panel b: Within-clone crude vs BioProject-stratified MH risk difference (ARD, percentage points)
         ax = axes[0, 1]
@@ -389,6 +409,7 @@ def try_build_figures(res_dir, manifest, stats_summary):
             ax.set_xticks(ix)
             ax.set_xticklabels([r['ST'] for r in inf_rows])
             ax.set_ylabel('Number of BioProjects')
+            ax.set_ylim(0, max(both_arm + [1]) * 1.32)
             ax.legend(frameon=False, loc='upper right')
 
         save_fig(
@@ -402,25 +423,25 @@ def try_build_figures(res_dir, manifest, stats_summary):
         )
 
         # -------- FIGURE 4: Common Support, BioProject Heterogeneity & Sensitivity --------
-        fig, axes = plt.subplots(2, 2, figsize=(11.8, 8.8))
-        plt.subplots_adjust(wspace=0.36, hspace=0.38)
+        fig, axes = plt.subplots(2, 2, figsize=(12.6, 9.0))
+        plt.subplots_adjust(wspace=0.48, hspace=0.38)
 
-        # Panel a: Nested common-support funnel across BioProject x ST strata
+        # Panel a: Monotonic nested common-support funnel across BioProject x ST strata
         ax = axes[0, 0]
         add_panel_label(ax, 'a')
         cs = stats_summary.get('common_support', {})
         cs_labels = [
             'Total BioProject x ST\nstrata',
             'Mixed iuc+/iuc-\nstrata',
-            'Shared year &\ncountry cell',
             'Shared period &\ncountry cell',
+            'Shared exact year &\ncountry cell',
             'Shared period,\ncountry & source',
         ]
         cs_vals = [
             cs.get('total_bioproject_st_strata', 0),
             cs.get('mixed_status_strata', 0),
-            cs.get('mixed_with_shared_year_country', 0),
             cs.get('mixed_with_shared_period_country', 0),
+            cs.get('mixed_with_shared_year_country', 0),
             cs.get('mixed_with_shared_period_country_source', 0),
         ]
         cy = list(range(len(cs_labels)))[::-1]
@@ -446,9 +467,16 @@ def try_build_figures(res_dir, manifest, stats_summary):
             for yi, pr, lo, hi, col in zip(py, p_pr, p_elo, p_ehi, p_cols):
                 ax.errorbar(pr, yi, xerr=[[lo], [hi]], fmt='o', color=col, capsize=2, markersize=5)
             ax.set_yticks(py)
-            ax.set_yticklabels(['%s (n=%s)' % (r['BioProject'], r['classifiable']) for r in p_plot], fontsize=7.5)
+            ax.set_yticklabels(['%s (n=%s)' % (r['BioProject'], r['classifiable']) for r in p_plot], fontsize=7.8)
             ax.set_xlabel('Reported iuc detection (%, 95% CI)')
             ax.set_xlim(-2, 105)
+            from matplotlib.lines import Line2D
+            handles = [
+                Line2D([0], [0], marker='o', color='w', markerfacecolor='#009E73', markersize=6, label='General clinical/invasive'),
+                Line2D([0], [0], marker='o', color='w', markerfacecolor='#0072B2', markersize=6, label='CDC HAI-Seq umbrella'),
+                Line2D([0], [0], marker='o', color='w', markerfacecolor='#D55E00', markersize=6, label='AMR/CRE & other'),
+            ]
+            ax.legend(handles=handles, frameon=False, loc='lower right', fontsize=8)
 
         # Panel c: Sensitivity grid for ARD (percentage points)
         ax = axes[1, 0]
@@ -462,7 +490,7 @@ def try_build_figures(res_dir, manifest, stats_summary):
                 ax.errorbar(a, yi, xerr=[[max(0.0, a - lo)], [max(0.0, hi - a)]], fmt='s', color=col, capsize=3)
             ax.axvline(0.0, ls='--', color='#666666', lw=1.0)
             ax.set_yticks(sy)
-            ax.set_yticklabels([r['model'] for r in s_ard], fontsize=8)
+            ax.set_yticklabels([pretty_model(r['model']) for r in s_ard], fontsize=8.3)
             ax.set_xlabel('Absolute risk difference >=2022 vs <=2018 (pp)')
 
         # Panel d: Indeterminate boundary sensitivity summary

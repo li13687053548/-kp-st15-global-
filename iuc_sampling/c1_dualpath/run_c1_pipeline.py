@@ -54,8 +54,8 @@ PW_BASE = 'https://pathogen.watch'
 BIOSAMPLE_RE = re.compile(r'^SAM[END][A-Z]?\d+$')
 BIOPROJECT_RE = re.compile(r'^PRJ[END][A-Z]\d+$')
 PLACEHOLDER_RE = re.compile(
-    r'^(?:|na|n/a|none|null|unknown|missing|not\s+applicable|not\s+available|'
-    r'not\s+collected|not\s+provided|not\s+determined|not\s+reported|unspecified|'
+    r'^(?:|na|n/a|none|null|unknown|missing(?:\s*:\s*.*)?|not\s+(?:applicable|available|'
+    r'collected|provided|determined|reported)(?:\s*:\s*.*)?|unspecified|'
     r'other|nd|n\.d\.|-+|_+|\?+|restricted\s+access)$',
     re.I,
 )
@@ -106,17 +106,17 @@ def standardize_source(raw_src):
     s = clean_val(raw_src).lower()
     if not s:
         return 'Missing'
-    if re.search(r'\b(blood|bactera?emia|csf|cerebrospinal|ascit|pleural|peritoneal|joint|synovial|sterile|sepsis|fluid)\b', s):
+    if re.search(r'\b(blood\w*|bactera?emi\w*|csf|cerebrospinal|ascit\w*|pleural|peritoneal|joint|synovial|sterile|sepsis|body\s+fluid|bile|pericard\w*)\b', s):
         return 'Bloodstream_Sterile'
-    if re.search(r'\b(sputum|trachea|bronch|bal\b|lung|respirat|throat|nasopharyng|oropharyng|pharyng|airway|endotracheal|pleura|pneumonia)\b', s):
+    if re.search(r'\b(sputum|trache\w*|bronch\w*|bal|lung|respirat\w*|throat|nasopharyng\w*|oropharyng\w*|pharyng\w*|airway|endotracheal|pneumonia|pulmonary|pleura\w*)\b', s):
         return 'Respiratory'
-    if re.search(r'\b(urin|uti\b|bladder|catheter.*urin|midstream|kidney)\b', s):
+    if re.search(r'\b(urin\w*|uti|bladder|midstream|kidney|renal)\b', s):
         return 'Urinary'
-    if re.search(r'\b(rectal|stool|f[ae]c[ae]|gut|intestin|bowel|anal|perianal|coloniz|carriage|swab.*rect|gastro)\b', s):
+    if re.search(r'\b(rectal\w*|stool\w*|f[ae]c[ae]\w*|gut|intestin\w*|bowel|anal|perianal|coloniz\w*|carriage|gastro\w*|cloaca\w*|caec\w*|cec\w*)\b', s):
         return 'Rectal_Fecal_Carriage'
-    if re.search(r'\b(wound|abscess|pus|tissue|skin|ulcer|burn|surgical|biopsy|bone|soft tissue|drain|exudate|lesion)\b', s):
+    if re.search(r'\b(wound\w*|abscess\w*|pus|tissue\w*|skin|ulcer\w*|burn\w*|surgical|biopsy|bone|drain\w*|exudate|lesion\w*|swab.*wound|soft\s+tissue)\b', s):
         return 'Wound_Tissue_Abscess'
-    if re.search(r'\b(water|wastewater|sewage|soil|river|lake|sink|hospital env|surface|environment|food|meat|chicken|pork|beef|milk|dairy|poultry|pig|swine|cattle|bovine|dog|canine|cat|feline|equine|horse|avian|animal|veterinary|farm|slaughter)\b', s):
+    if re.search(r'\b(water|wastewater|sewage|soil|river|lake|sink|surface|environment\w*|food|meat|chicken|pork|beef|milk|dairy|poultry|pig|swine|cattle|bovine|cow|dog|canine|cat|feline|equine|horse|avian|animal|veterinary|farm|slaughter)\b', s):
         return 'Animal_Environment_Food'
     return 'Other_Clinical_Unspecified'
 
@@ -929,7 +929,12 @@ def run_self_check():
     assert classify_broad_iuc(fixture('-', ''))[0] == 'indeterminate'
     assert classify_broad_iuc({})[0] == 'indeterminate'
     assert standardize_source('missing') == 'Missing'
+    assert standardize_source('missing: third party data') == 'Missing'
     assert standardize_source('Blood culture') == 'Bloodstream_Sterile'
+    assert standardize_source('urine') == 'Urinary'
+    assert standardize_source('urinary tract') == 'Urinary'
+    assert standardize_source('tracheal aspirate') == 'Respiratory'
+    assert standardize_source('feces') == 'Rectal_Fecal_Carriage'
     assert standardize_source('rectal swab') == 'Rectal_Fecal_Carriage'
     msg = stats_self_tests()
     print('PASS: Option C1 parser, source standardization, and statistical engine verified.')
