@@ -1,0 +1,144 @@
+{
+  "scope": "microbial_genomics_figure_refinement_aggregate_only",
+  "created_utc": "2026-12-10T05:23:44.060688+00:00",
+  "rendering_environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.22621-SP0",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "pillow": "13.0.0"
+  },
+  "frozen_inputs_unchanged": true,
+  "input_fingerprints": {
+    "iuc_sampling\\results\\c1_dualpath_v2\\run_manifest.json": {
+      "sha256": "87c5454dcdfe00aa4715a5e34f75cf7567031cb7786acca5c6001b1a2fc60e2f",
+      "bytes": 2976
+    },
+    "iuc_sampling\\results\\c1_dualpath_v2\\statistical_summary.json": {
+      "sha256": "d55403f3d168b9837f037e187b754a1b7f13e5fddf082a4853daf381716435a7",
+      "bytes": 1995
+    },
+    "iuc_sampling\\results\\c1_dualpath_v2\\temporal_model_comparison.tsv": {
+      "sha256": "38ce73785a399c3bc150773dec3139e9377a0a84c106c2c0f8a6b87e3751d81e",
+      "bytes": 13454
+    },
+    "iuc_sampling\\results\\c1_dualpath_v2\\sensitivity_windows_and_cutoffs.tsv": {
+      "sha256": "8473e138bb80869be582ae08e99c3b3f4087f15e114e8605db44be5c523012e4",
+      "bytes": 3292
+    },
+    "iuc_sampling\\results\\c1_dualpath_v2\\by_frame_period_summary.tsv": {
+      "sha256": "0a45404bc8aea6a699ca56e6e4709bb8ffebe50a340b84f2d61e4a50d5c1133e",
+      "bytes": 3353
+    },
+    "iuc_sampling\\results\\c1_dualpath_v2\\tier1_bioproject_summary.tsv": {
+      "sha256": "de0c1155714b5433d560bf5f6155e5882bfaa81086a08e2a390b28b45d6e9587",
+      "bytes": 2501
+    },
+    "iuc_sampling\\results\\c1_dualpath_v2\\by_year_summary.tsv": {
+      "sha256": "204fda5e1fd779259329299858587c9f1e2a14374e8a47e7b9f020e8e2d8456d",
+      "bytes": 7899
+    },
+    "iuc_sampling\\results\\c2_benchmark_v2\\run_manifest.json": {
+      "sha256": "c5c31052741ef6dd4dde1507c7318040a19b02ac23b7b78951a6641da19a5f15",
+      "bytes": 3157
+    },
+    "iuc_sampling\\results\\c2_benchmark_v2\\benchmark_9cohorts_summary.tsv": {
+      "sha256": "1d2dbedd37fbf9d246293fd3b44ac0f02498991d30df5743ebd6b7af920deced",
+      "bytes": 1670
+    }
+  },
+  "outputs": [
+    {
+      "file": "Figure1_denominators.png",
+      "sha256": "2b7a41c50f5c375f3312f760fee6946c9ac5b2c78ba413a098b2f8b02b90e560",
+      "bytes": 607189,
+      "dimensions": [
+        5187,
+        3202
+      ],
+      "dpi": [
+        600.0,
+        600.0
+      ]
+    },
+    {
+      "file": "Figure1_denominators.pdf",
+      "sha256": "608c001338903e0b1f7007136606e70bc2ba79f939ddc5d659d1b859ba845cb9",
+      "bytes": 70146
+    },
+    {
+      "file": "Figure1_denominators.svg",
+      "sha256": "ac923557821a4e84d7ab41772db3f5afc39c0163c886c53b3cfa87c3ea03bfeb",
+      "bytes": 30576
+    },
+    {
+      "file": "Figure2_same_support.png",
+      "sha256": "833d18c0874809418ac665bc1d20b3fc311e26ad234ae2fe2fda44a2352933e8",
+      "bytes": 804159,
+      "dimensions": [
+        5558,
+        3490
+      ],
+      "dpi": [
+        600.0,
+        600.0
+      ]
+    },
+    {
+      "file": "Figure2_same_support.pdf",
+      "sha256": "64ded2e155f7ea29c16a12fc25be5938e4866fe2e7056d35d4aab9dd0ef507ff",
+      "bytes": 87303
+    },
+    {
+      "file": "Figure2_same_support.svg",
+      "sha256": "a5e9cad73f14f44c7b9ca911e2a2fce6c33e2e3d32ed30aefc8517ebee2aad56",
+      "bytes": 81137
+    },
+    {
+      "file": "Figure3_sampling_frames.png",
+      "sha256": "756a573b46fe0b4a0bfcb8db5c661070d8556d2f9780b5410b8ec1b15a26f338",
+      "bytes": 1070906,
+      "dimensions": [
+        5460,
+        3625
+      ],
+      "dpi": [
+        600.0,
+        600.0
+      ]
+    },
+    {
+      "file": "Figure3_sampling_frames.pdf",
+      "sha256": "9f4b89b3e610aad2435f5f3d2bafff4fdca4534bc5b593f2ba6cec575756ddfb",
+      "bytes": 80879
+    },
+    {
+      "file": "Figure3_sampling_frames.svg",
+      "sha256": "b083cb52d8ba017e3b24306b8d2ba658632a3e4ac81b9a0fee12dff1b164eff0",
+      "bytes": 69250
+    },
+    {
+      "file": "Figure4_temporal_support.png",
+      "sha256": "07e6692b3068658363f04d82b545e0a9fbaff1a974a49d0c6791618af831d2d7",
+      "bytes": 1052599,
+      "dimensions": [
+        4643,
+        4303
+      ],
+      "dpi": [
+        600.0,
+        600.0
+      ]
+    },
+    {
+      "file": "Figure4_temporal_support.pdf",
+      "sha256": "19df09fac72cf4f8da71e78fb3370720334abc83bbe4f4ab6783a4d15e6b6856",
+      "bytes": 86559
+    },
+    {
+      "file": "Figure4_temporal_support.svg",
+      "sha256": "5f8100c0cc2c2b553aa42bbb1e88c4762fc2e4e938dbc471d6dfe4a996eb1375",
+      "bytes": 63054
+    }
+  ]
+}
