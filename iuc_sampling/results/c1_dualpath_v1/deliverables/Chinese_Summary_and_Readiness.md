@@ -12,11 +12,11 @@
 | 未校正全集合（Crude） | 8.99 (95% CI 8.32-9.72) | +29.9 pp (95% CI +28.9 to +30.8 pp) | <0.001 | — |
 | 按 ST 分层（MH by ST） | 7.98 (95% CI 7.17-8.89) | +21.2 pp (95% CI +20.3 to +22.0 pp) | <0.001 | 64 |
 | **同 BioProject × 同 ST（核心 MH）** | **7.23 (95% CI 4.93-10.61)** | **+9.8 pp (95% CI +8.9 to +10.8 pp)** | **<0.001** | **63** |
-| 同 BioProject × ST × 标本大类（MH） | 10.65 (95% CI 6.40-17.70) | +11.2 pp (95% CI +10.2 to +12.2 pp) | <0.001 | 74 |
+| 同 BioProject × ST × 标本大类（MH） | 11.06 (95% CI 6.60-18.53) | +11.9 pp (95% CI +10.9 to +13.0 pp) | <0.001 | 81 |
 | BioProject 聚类稳健多因素 Logistic | 5.65 (95% CI 2.92-10.90) | — | <0.001 | — |
 | 剔除最大项目 PRJNA288601（敏感性） | 1.45 (95% CI 0.79-2.67) | +1.9 pp (95% CI -0.6 to +4.4 pp) | 0.209 | 20 |
 
 ## 三、交付物与合规边界
 - 全部对外输出均为**聚合统计表、模型结果、发表级图表与论文初稿**，不含任何菌株级 accession 清单、不含 `iuc` 亚型/毒力组合/功能预测。
 - 原始逐条解析缓存仅保存在本地 gitignore 目录 `iuc_sampling/cache/`，绝不提交至 GitHub。
-- 图件状态：已生成 4 张 300-DPI PNG + Type-42 PDF + SVG
+- 图件状态：服务器缺 matplotlib，未出图：matplotlib unavailable (No module named 'matplotlib'); figures can be rendered locally after git pull.
